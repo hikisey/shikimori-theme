@@ -1984,47 +1984,6 @@ html body .activity .graph.bar.vertical:not(#u) {
         z-index: 2;
     }
 }
-
-/* v2.0.1: пустая область слева под «Временем за контентом» — родная сетка сайта
-   (две колонки-float, слева короче, «Достижения» начинаются только после ряда).
-   На широком экране достижения поднимаются в левую колонку под график. Телефон не трогаем. */
-@media screen and (min-width: 1200px) {
-    html body.p-profiles-show.x1200 .profile-content {
-        display: grid;
-        grid-template-columns: 55% 41%;
-        column-gap: 4%;
-        align-items: start;
-    }
-    html body.p-profiles-show.x1200 .profile-content > .cc-2 {
-        display: contents;
-    }
-    html body.p-profiles-show.x1200 .profile-content .c-column.c-left {
-        float: none !important;
-        width: auto !important;
-        margin-right: 0 !important;
-        min-width: 0;
-        grid-column: 1;
-        grid-row: 1;
-    }
-    html body.p-profiles-show.x1200 .profile-content .c-column.c-right {
-        float: none !important;
-        width: auto !important;
-        margin-right: 0 !important;
-        min-width: 0;
-        grid-column: 2;
-        grid-row: 1 / span 2;
-    }
-    /* ряд 1 = высота левой колонки, ряд 2 = достижения под графиком;
-       правая колонка растягивается на оба ряда, дырка слева закрывается */
-    html body.p-profiles-show.x1200 .profile-content > .block.achievements {
-        grid-column: 1;
-        grid-row: 2;
-        width: auto;
-        margin-top: 1.25rem;
-        min-width: 0;
-    }
-}
-
 /* v2.0.1: «в сети: …» больше не наезжает на иконки под аватаром.
    Раньше top: 172px попадал в ряд кнопок (аватар 160 + отступ + иконки ~30).
    Своя строка под иконками, по центру колонки аватара, приглушённый цвет. */
@@ -2070,4 +2029,66 @@ html body .activity .graph.bar.vertical:not(#u) {
         pointer-events: auto;
         line-height: 1.4;
     }
+}
+
+/* v2.0.2: «Избранное» — на всю ширину профиля, заголовок по центру,
+   карточки в адаптивной сетке. Друзья и клубы остаются справа от графика.
+   Сетку достижений под графиком из v2.0.1 убрали: под избранным в правой
+   колонке оставалась ещё большая пустота. */
+@media screen and (min-width: 1024px) {
+    html body.p-profiles-show .profile-content .c-column.c-right {
+        display: contents;
+    }
+    html body.p-profiles-show .profile-content .c-column.c-right > .cc-2a {
+        float: right;
+        width: 41%;
+        margin-right: 0;
+        box-sizing: border-box;
+    }
+    html body.p-profiles-show .profile-content .c-column.c-right > .block:has(.cc-favourites) {
+        float: none;
+        clear: both;
+        width: 100%;
+        max-width: 100%;
+        margin-top: 1.5rem;
+        box-sizing: border-box;
+    }
+}
+
+html body.p-profiles-show .block:has(.cc-favourites) > .subheadline {
+    text-align: center;
+}
+html body.p-profiles-show .block:has(.cc-favourites) > .subheadline > a {
+    display: inline-block;
+    text-align: center;
+}
+
+html body.p-profiles-show .cc-favourites:not(#u) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+html body.p-profiles-show .cc-favourites .c-column:not(#u),
+html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 7):not(#u),
+html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 9):not(#u) {
+    display: block;
+    float: none;
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+html body.p-profiles-show .cc-favourites .c-column :is(.cover, .image-decor, .image-cutter):not(#u) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 225 / 318;
+    max-height: none;
+}
+html body.p-profiles-show .cc-favourites .c-column .image-cutter img:not(#u) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }

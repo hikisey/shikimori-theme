@@ -1,4 +1,4 @@
-/* shiki glass v2.0.1 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.0.2 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p2: ""; }
 
 .b-log_entry a .id-label,
@@ -3296,42 +3296,6 @@ html body .activity .graph.bar.vertical:not(#u) {
         z-index: 2;
     }
 }
-
-@media screen and (min-width: 1200px) {
-    html body.p-profiles-show.x1200 .profile-content {
-        display: grid;
-        grid-template-columns: 55% 41%;
-        column-gap: 4%;
-        align-items: start;
-    }
-    html body.p-profiles-show.x1200 .profile-content > .cc-2 {
-        display: contents;
-    }
-    html body.p-profiles-show.x1200 .profile-content .c-column.c-left {
-        float: none !important;
-        width: auto !important;
-        margin-right: 0 !important;
-        min-width: 0;
-        grid-column: 1;
-        grid-row: 1;
-    }
-    html body.p-profiles-show.x1200 .profile-content .c-column.c-right {
-        float: none !important;
-        width: auto !important;
-        margin-right: 0 !important;
-        min-width: 0;
-        grid-column: 2;
-        grid-row: 1 / span 2;
-    }
-    html body.p-profiles-show.x1200 .profile-content > .block.achievements {
-        grid-column: 1;
-        grid-row: 2;
-        width: auto;
-        margin-top: 1.25rem;
-        min-width: 0;
-    }
-}
-
 @media screen and (min-width: 768px) {
     .p-profiles .profile-head .c-brief header.head .misc {
         position: absolute;
@@ -3373,6 +3337,64 @@ html body .activity .graph.bar.vertical:not(#u) {
         pointer-events: auto;
         line-height: 1.4;
     }
+}
+
+@media screen and (min-width: 1024px) {
+    html body.p-profiles-show .profile-content .c-column.c-right {
+        display: contents;
+    }
+    html body.p-profiles-show .profile-content .c-column.c-right > .cc-2a {
+        float: right;
+        width: 41%;
+        margin-right: 0;
+        box-sizing: border-box;
+    }
+    html body.p-profiles-show .profile-content .c-column.c-right > .block:has(.cc-favourites) {
+        float: none;
+        clear: both;
+        width: 100%;
+        max-width: 100%;
+        margin-top: 1.5rem;
+        box-sizing: border-box;
+    }
+}
+
+html body.p-profiles-show .block:has(.cc-favourites) > .subheadline {
+    text-align: center;
+}
+html body.p-profiles-show .block:has(.cc-favourites) > .subheadline > a {
+    display: inline-block;
+    text-align: center;
+}
+
+html body.p-profiles-show .cc-favourites:not(#u) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+html body.p-profiles-show .cc-favourites .c-column:not(#u),
+html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 7):not(#u),
+html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 9):not(#u) {
+    display: block;
+    float: none;
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+html body.p-profiles-show .cc-favourites .c-column :is(.cover, .image-decor, .image-cutter):not(#u) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 225 / 318;
+    max-height: none;
+}
+html body.p-profiles-show .cc-favourites .c-column .image-cutter img:not(#u) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .b-db_entry-note .name-container .note .relation,
@@ -5164,61 +5186,4 @@ select:not(#u):not(.c-filter-select) { width: auto !important; max-width: 100%; 
         display: none !important;
     }
     section.l-page aside.l-menu .c-ms-options:not(#u) { margin-top: 0 !important; }
-}
-
-@media screen and (max-width: 767px) {
-    section.l-page aside.l-menu .c-ms-search:not(#u) {
-        display: block;
-        width: 100% !important;
-        height: 40px !important;
-        margin: 0 !important;
-        padding: 0 14px !important;
-        box-sizing: border-box !important;
-        background: rgba(var(--glass-light), .03) !important;
-        border: 0 !important;
-        border-bottom: 1px solid rgba(var(--glass-light), .08) !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        color: rgb(var(--text)) !important;
-        outline: none !important;
-    }
-    section.l-page aside.l-menu .c-ms-search:not(#u)::placeholder { color: rgba(var(--text), .5); }
-    section.l-page aside.l-menu .c-ms-options:not(#u) {
-        margin-top: 0 !important;
-        max-height: 220px;
-        overflow-y: auto;
-    }
-    section.l-page.l-page aside.l-menu:not(#u) {
-        max-height: min(72svh, calc(100svh - 170px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))) !important;
-    }
-    section.l-page.l-page aside.l-menu {
-        background:
-            linear-gradient(160deg, rgba(var(--glass-light), 0.09) 0%, rgba(var(--glass-light), 0.03) 30%, rgba(var(--glass-light), 0) 60%),
-            color-mix(in srgb, var(--glass-deep) 80%, transparent) !important;
-        backdrop-filter: blur(calc(var(--glass-blur) * 3.6)) saturate(130%);
-        -webkit-backdrop-filter: blur(18px) saturate(130%);
-        padding: 0 16px 18px !important;
-    }
-    section.l-page.l-page aside.l-menu .c-filters-head {
-        margin: 0 -16px 14px !important;
-        padding: 15px 16px 12px !important;
-        background: color-mix(in srgb, var(--glass-deep) 70%, transparent);
-        font-size: 15px;
-        letter-spacing: .04em;
-    }
-    section.l-page.l-page aside.l-menu .c-ms-field {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        margin: 0 0 14px !important;
-        padding: 0 !important;
-    }
-    section.l-page.l-page aside.l-menu .c-ms-field:last-child { margin-bottom: 0 !important; }
-    section.l-page.l-page aside.l-menu .c-ms-title {
-        margin: 0 !important;
-        padding: 0 2px !important;
-        font-size: 14px !important;
-        line-height: 18px !important;
-        color: rgb(var(--text-2)) !important;
-    }
 }

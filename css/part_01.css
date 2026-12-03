@@ -1,4 +1,4 @@
-/* shiki glass v2.0.1 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.0.2 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p1: ""; }
 
 html {
@@ -4057,7 +4057,7 @@ header.head :is(h1, h2) {
 }
 
 @media screen and (min-width: 1024px) {
-    :is(.b-comment, .b-topic, .b-message, .b-dialog):not(.aside-expanded) > .inner:has(> aside.markers > .b-new_marker.active) > aside.buttons {
+    :is(.b-comment, .b-topic, .b-message, .b-dialog):not(.aside-expanded) > .inner:has(> aside.markers > .b-new_marker.active:not(.off)) > aside.buttons {
         right: 80px;
     }
 }

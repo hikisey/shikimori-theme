@@ -277,7 +277,9 @@
    Место задано заранее, по классу метки, а не по наведению — при наведении ничего не сдвигается.
    .active остаётся и у прочитанной (.active.off), так что после прочтения кнопки тоже не прыгают */
 @media screen and (min-width: 1024px) {
-    :is(.b-comment, .b-topic, .b-message, .b-dialog):not(.aside-expanded) > .inner:has(> aside.markers > .b-new_marker.active) > aside.buttons {
+    /* только непрочитанная «новое»: у прочитанной (.active.off) метка скрыта,
+       иначе корзина зависала на 80px от края и название наезжало на неё */
+    :is(.b-comment, .b-topic, .b-message, .b-dialog):not(.aside-expanded) > .inner:has(> aside.markers > .b-new_marker.active:not(.off)) > aside.buttons {
         right: 80px;
     }
 }

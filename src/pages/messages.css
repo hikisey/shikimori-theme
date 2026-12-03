@@ -590,3 +590,27 @@ body.p-user_history .l-page {
         box-shadow: inset 0 0 0 1px rgba(var(--accent), .35);
     }
 }
+
+/* v2.0.2: корзина в «Новостях сайта» — у правого верхнего угла карточки;
+   у названия запас справа, чтобы длинный заголовок переносился до иконки. */
+.b-message.b-generated_news:not(.aside-expanded) > .inner > aside.buttons {
+    top: 6px;
+    right: 8px;
+}
+.b-message.b-generated_news:not(.aside-expanded) > .inner > aside.buttons > div {
+    margin-right: 0;
+}
+@media screen and (min-width: 1024px) {
+    .b-message.b-generated_news:not(.aside-expanded) > .inner:has(> aside.markers > .b-new_marker.active:not(.off)) > aside.buttons {
+        right: 86px;
+    }
+}
+.b-message.b-generated_news > .inner header .name-date {
+    padding-right: 2.75rem;
+    box-sizing: border-box;
+}
+@media screen and (min-width: 1024px) {
+    .b-message.b-generated_news > .inner:has(> aside.markers > .b-new_marker.active:not(.off)) header .name-date {
+        padding-right: 7.5rem;
+    }
+}
