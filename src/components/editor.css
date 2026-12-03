@@ -514,6 +514,12 @@ a.b-link.bubbled-processed {
     }
 }
 
+/* v2.0.1: сайт вешает .is-collapse, когда блок уже раскрыт — подпись меняется на «свернуть».
+   Раньше content: «далее» !important перекрывал это, и кнопка не менялась. */
+.b-height_shortener.is-collapse .expand:after {
+    content: "свернуть" !important;
+}
+
 .b-height_shortener .expand {
     font-size: 0;
     height: 17px;
@@ -1007,6 +1013,8 @@ html body .b-comments_select-panel button:disabled:not(#u) {
     border: 1px solid rgba(var(--accent), .45);
     color: rgba(var(--accent), 1);
     vertical-align: 1px;
+    /* v2.0.1: зазор между меткой «rip» и временем комментария */
+    margin-right: 10px;
 }
 
 .b-bb_codes-examples .result a:hover {

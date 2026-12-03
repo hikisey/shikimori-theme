@@ -578,3 +578,15 @@ body.p-user_history .l-page {
     padding-top: 2px;
     padding-bottom: 2px;
 }
+
+/* v2.0.1: наведение на новость — стекло и акцент, без сдвига и без тёмной плашки под карточкой */
+@media (hover: hover) and (pointer: fine) {
+    .b-message.b-generated_news > .inner {
+        border-radius: var(--plate-radius-lg);
+        transition: background-color .25s ease, box-shadow .25s ease;
+    }
+    .b-message.b-generated_news > .inner:hover {
+        background: color-mix(in srgb, var(--glass-deep) 42%, transparent);
+        box-shadow: inset 0 0 0 1px rgba(var(--accent), .35);
+    }
+}

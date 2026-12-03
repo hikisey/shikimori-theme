@@ -1,5 +1,10 @@
-/* shiki glass v2.0.0 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.0.1 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p1: ""; }
+
+html {
+    background-color: #0d1220;
+    color-scheme: dark;
+}
 
 @media screen and (min-width: 1px) {
     html:root {
@@ -8,14 +13,14 @@ html:root { --sg-p1: ""; }
 
         --bg-color: var(--page-bg, 75, 95, 123);
         --bg-color-mobile: var(--page-bg-mobile, 62, 74, 92);
-        --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.0/themes/moon/bg.webp");
-        --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.0/themes/moon/bg_m.webp");
+        --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.1/themes/moon/bg.webp");
+        --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.1/themes/moon/bg_m.webp");
         --bg-zoom: 1;
         --bg-blur: 0px;
         --bg-blur-mobile: 1.5px;
         --bg-dim: .4;
         --bg-brightness-mobile: .9;
-        --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.0/themes/moon/banner.webp");
+        --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.1/themes/moon/banner.webp");
         --profile-banner-height: 300px;
         --profile-banner-height-mobile: 170px;
         --profile-banner-position: center;
@@ -5520,10 +5525,4 @@ a.b-link.bubbled-processed {
 
 .b-comment-info.b-comment {
     color: rgba(var(--text-2), 0.75);
-}
-
-.b-log_entry a .id-label,
-.b-log_entry .link .id-label {
-    color: rgba(var(--accent), var(--hundred));
-    transition: var(--ease-base);
 }

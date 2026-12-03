@@ -1107,3 +1107,93 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
         margin: 0 0 5px;
     }
 }
+
+/* v2.0.1: кнопка «+» добавить тег и окно со списком тегов — стекло и акцент
+   (сайт красит чип в бирюзовый, окно и кнопки — в белый) */
+.tag-chip,
+.tag-chip.add-tag-chip {
+    background: color-mix(in srgb, var(--glass-deep) 72%, transparent);
+    border: 1px solid rgba(var(--accent), .35);
+    color: rgb(var(--accent));
+}
+.tag-chip.assigned {
+    background: color-mix(in srgb, var(--accent) 28%, transparent);
+    border-color: rgba(var(--accent), .55);
+    color: rgb(var(--text-strong));
+}
+@media (hover: hover) and (pointer: fine) {
+    .tag-chip:hover,
+    .tag-chip.add-tag-chip:hover,
+    .tag-chip.toggleable:hover {
+        background: color-mix(in srgb, var(--accent) 22%, transparent);
+        border-color: rgba(var(--accent), .6);
+        color: rgb(var(--accent));
+    }
+}
+.b-custom_list_popup,
+.b-add_tag_popup {
+    background: color-mix(in srgb, var(--glass-deep) 92%, transparent);
+    color: rgb(var(--text));
+    border: 1px solid rgba(var(--accent), .3);
+    border-radius: var(--plate-radius);
+    padding: 14px 16px;
+    box-shadow: var(--plate-shadow);
+}
+.b-custom_list_popup .box_hint {
+    background: color-mix(in srgb, var(--glass-deep) 70%, transparent);
+    border-color: rgba(var(--accent), .35);
+    color: rgb(var(--text-2));
+}
+.b-custom_list_popup .box_hint_popup {
+    background: color-mix(in srgb, var(--glass-deep) 92%, transparent);
+    border-color: rgba(var(--accent), .3);
+    color: rgb(var(--text));
+}
+.b-custom_list_popup h3,
+.b-add_tag_popup h3 {
+    color: rgb(var(--text-strong));
+}
+.b-custom_list_popup input[type="text"],
+.b-custom_list_popup select,
+.b-custom_list_popup .custom_list-color_input {
+    background: color-mix(in srgb, var(--glass-deep) 80%, transparent);
+    border: 1px solid rgba(var(--glass-light), .12);
+    color: rgb(var(--text));
+}
+.b-custom_list_popup .btn-rip-save,
+.b-custom_list_popup .popup-buttons .b-button,
+.b-add_tag_popup .create-new-tag-trigger,
+.b-custom_list_popup .create-new-tag-trigger {
+    background: color-mix(in srgb, var(--accent) 40%, transparent);
+    border: 1px solid rgba(var(--accent), .55);
+    color: rgb(var(--text-strong));
+    box-shadow: none;
+    border-radius: 6px;
+}
+.b-custom_list_popup .cancel {
+    background: color-mix(in srgb, var(--glass-deep) 70%, transparent);
+    border: 1px solid rgba(var(--glass-light), .22);
+    color: rgb(var(--text));
+    border-radius: 6px;
+}
+@media (hover: hover) and (pointer: fine) {
+    .b-custom_list_popup .btn-rip-save:hover,
+    .b-add_tag_popup .create-new-tag-trigger:hover,
+    .b-custom_list_popup .create-new-tag-trigger:hover {
+        background: color-mix(in srgb, var(--accent) 40%, transparent);
+        transform: none;
+        box-shadow: none;
+    }
+    .b-custom_list_popup .cancel:hover {
+        background: color-mix(in srgb, var(--glass-deep) 85%, transparent);
+    }
+}
+
+/* v2.0.1: консенсус раскрывается и закрывается плавно (где браузер умеет
+   анимировать height: auto). Вернуть прокрутку к началу блока CSS не может —
+   для этого нужен скрипт сайта. */
+.b-consensus .consensus-content {
+    interpolate-size: allow-keywords;
+    transition: height .35s ease;
+    overflow: hidden;
+}

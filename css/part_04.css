@@ -1,6 +1,100 @@
-/* shiki glass v2.0.0 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.0.1 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p4: ""; }
 
+.k-0-1 .b-catalog_entry .cover .misc,
+.k-0-1 .b-catalog_entry .cover .title,
+.k-0-1 .b-catalog_entry .cover .misc span.right {
+    display: none !important;
+}
+
+.k-0-1 .Anime-v-0-1 {
+    transition: 0s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
+    transform: scale(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .k-0-1 .Anime-v-0-1:hover {
+        transform: scale(1.025);
+    }
+}
+
+@media screen and (min-width: 50px) {
+    .Anime-v-0-1 {
+        width: calc(100% / 1 - 1 * 1%);
+    }
+}
+
+@media screen and (min-width: 300px) {
+    .Anime-v-0-1 {
+        width: calc(100% / 2 - 1 * 1%);
+    }
+}
+
+@media screen and (min-width: 500px) {
+    .Anime-v-0-1 {
+        width: calc(100% / 3 - 1 * 1%);
+    }
+}
+
+@media screen and (min-width: 680px) {
+    .Anime-v-0-1 {
+        width: calc(100% / 5 - 1 * 1%);
+    }
+}
+
+@media screen and (min-width: 767px) {
+    .Anime-v-0-1 {
+        width: calc(100% / 6 - 1 * 1%);
+    }
+}
+
+@media screen and (min-width: 1080px) {
+    .Anime-v-0-1 {
+        width: calc(100% / 7 - 1 * 1%);
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .Anime-v-0-1 {
+        width: calc(100% / 8 - 1 * 1%);
+    }
+}
+
+@media screen and (max-width: 250px) {
+    .about .Razmer-v2-row-1 .Animes_Mangas-1 .b-catalog_entry .cover .misc {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 1023px) {
+    .Ssylki-Characters .Text-1 {
+        visibility: hidden;
+    }
+    .Ssylki-Characters .Text-1:after {
+        visibility: visible;
+    }
+}
+
+@media screen and (max-width: 248px) {
+    div.Ssylki-anime .Text-2 {
+        opacity: 0;
+    }
+}
+
+.b-catalog_entry .cover:hover .title {
+    color: rgba(var(--accent), var(--hundred));
+    text-decoration: none;
+}
+.b-catalog_entry .cover .misc span {
+    color: rgba(var(--text-2), var(--hundred));
+}
+.b-catalog_entry,
+.b-catalog_entry .cover .image-decor,
+.b-catalog_entry .cover .image-decor img,
+.b-catalog_entry .cover .image-cutter,
+.b-catalog_entry .cover .image-cutter img {
+    transition: 0s ease-out, box-shadow .2s ease-out, transform .2s ease-out;
+}
 .b-catalog_entry .cover .image-decor .image-cutter {
     display: block;
     line-height: 0;
@@ -70,7 +164,7 @@ html:root { --sg-p4: ""; }
 
 :root {
     --theme-name: "shiki glass";
-    --theme-version: "2.0.0";
+    --theme-version: "2.0.1";
 }
 
 .l-footer:before {
@@ -528,8 +622,13 @@ header.head h2 a.back {
     .l-content.swiss .b-catalog_entry:hover,
     .b-catalog-entry-embedded .b-catalog_entry:hover {
         background: transparent !important;
-        transform: scale(1);
+        transform: none;
         box-shadow: none;
+    }
+    .b-message .b-catalog_entry:hover::before,
+    .l-content.swiss .b-catalog_entry:hover::before,
+    .b-catalog-entry-embedded .b-catalog_entry:hover::before {
+        opacity: 0;
     }
 }
 
@@ -3703,6 +3802,32 @@ html {
     .b-useful_card.b-useful_card:not(#u) .author:hover {
         background-color: rgba(var(--glass), 0.6);
         color: rgba(var(--link), 1);
+    }
+}
+
+.b-custom_list_popup .btn-rip-save,
+.b-custom_list_popup .popup-buttons .b-button,
+.b-add_tag_popup .create-new-tag-trigger,
+.b-custom_list_popup .create-new-tag-trigger {
+    background: color-mix(in srgb, var(--accent) 40%, transparent) !important;
+    border: 1px solid rgba(var(--accent), .55) !important;
+    color: rgb(var(--text-strong)) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+.b-custom_list_popup .cancel {
+    background: color-mix(in srgb, var(--glass-deep) 70%, transparent) !important;
+    border: 1px solid rgba(var(--glass-light), .22) !important;
+    color: rgb(var(--text)) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+    .b-custom_list_popup .btn-rip-save:hover,
+    .b-custom_list_popup .popup-buttons .b-button:hover,
+    .b-add_tag_popup .create-new-tag-trigger:hover,
+    .b-custom_list_popup .create-new-tag-trigger:hover {
+        background: color-mix(in srgb, var(--accent) 52%, transparent) !important;
+        transform: none !important;
+        box-shadow: none !important;
     }
 }
 

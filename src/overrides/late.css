@@ -459,8 +459,14 @@ header.head h2 a.back {
     .l-content.swiss .b-catalog_entry:hover,
     .b-catalog-entry-embedded .b-catalog_entry:hover {
         background: transparent !important;
-        transform: scale(1);
+        transform: none;
         box-shadow: none;
+    }
+    /* v2.0.1: тень карточки на ::before (v1.7.23) давала тёмную плашку под новостью */
+    .b-message .b-catalog_entry:hover::before,
+    .l-content.swiss .b-catalog_entry:hover::before,
+    .b-catalog-entry-embedded .b-catalog_entry:hover::before {
+        opacity: 0;
     }
 }
 
@@ -3816,5 +3822,33 @@ html {
     .b-useful_card.b-useful_card:not(#u) .author:hover {
         background-color: rgba(var(--glass), 0.6);
         color: rgba(var(--link), 1);
+    }
+}
+
+/* v2.0.1: кнопки окна «добавить тэг» / свой список — стекло и акцент
+   (общее .b-button из этого файла перекрывало фон в pages/anime.css) */
+.b-custom_list_popup .btn-rip-save,
+.b-custom_list_popup .popup-buttons .b-button,
+.b-add_tag_popup .create-new-tag-trigger,
+.b-custom_list_popup .create-new-tag-trigger {
+    background: color-mix(in srgb, var(--accent) 40%, transparent) !important;
+    border: 1px solid rgba(var(--accent), .55) !important;
+    color: rgb(var(--text-strong)) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+.b-custom_list_popup .cancel {
+    background: color-mix(in srgb, var(--glass-deep) 70%, transparent) !important;
+    border: 1px solid rgba(var(--glass-light), .22) !important;
+    color: rgb(var(--text)) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+    .b-custom_list_popup .btn-rip-save:hover,
+    .b-custom_list_popup .popup-buttons .b-button:hover,
+    .b-add_tag_popup .create-new-tag-trigger:hover,
+    .b-custom_list_popup .create-new-tag-trigger:hover {
+        background: color-mix(in srgb, var(--accent) 52%, transparent) !important;
+        transform: none !important;
+        box-shadow: none !important;
     }
 }

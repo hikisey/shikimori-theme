@@ -1,5 +1,42 @@
-/* shiki glass v2.0.0 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.0.1 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p3: ""; }
+
+section.l-page aside.l-menu .c-filters:has(.c-filter-select:focus) .c-ms-dropdown:not(#u),
+section.l-page aside.l-menu .c-filters:has(.c-score-input:focus) .c-ms-dropdown:not(#u) {
+    transform: var(--drop-shift) !important;
+    opacity: 0 !important;
+    visibility: hidden;
+    margin-top: 0 !important;
+    transition: margin-top var(--drop-time) var(--drop-ease-close),
+                transform var(--drop-time) var(--drop-ease-close),
+                opacity var(--drop-time) var(--drop-fade-close),
+                border-width var(--drop-time) step-end,
+                visibility 0s linear var(--drop-time) !important;
+}
+
+@media screen and (max-width: 767px) and (hover: none) and (pointer: coarse) {
+    section.l-page.l-page aside.l-menu:has(.c-ms[data-search_url] > .c-ms-dropdown:not([hidden])),
+    section.l-page.l-page aside.l-menu:has(.c-ms > .c-ms-dropdown:not([hidden]) .c-ms-option:nth-of-type(16)) {
+        padding-bottom: var(--sheet-typing-room) !important;
+    }
+    section.l-page.l-page aside.l-menu:has(.c-ms-search:focus) {
+        scroll-snap-type: y proximity;
+        scroll-padding-top: var(--sheet-head);
+    }
+    section.l-page aside.l-menu .c-ms-field:has(.c-ms-search:focus) {
+        scroll-snap-align: start;
+    }
+    section.l-page aside.l-menu .c-ms-search:not(#u) {
+        scroll-margin-top: calc(var(--sheet-head) + 76px);
+        scroll-margin-bottom: var(--sheet-typing-room);
+    }
+    section.l-page aside.l-menu .c-ms:is([data-search_url], :has(.c-ms-option:nth-of-type(16))) .c-ms-options:not(#u) {
+        max-height: var(--drop-max-typing);
+    }
+    section.l-page aside.l-menu .c-ms-control:not(#u):active {
+        transform: none !important;
+    }
+}
 
 @supports (appearance: base-select) and selector(:open) {
     @media not ((hover: none) and (pointer: coarse)) {
@@ -664,6 +701,17 @@ body.p-user_history .l-page {
 .b-dialog > .inner header .name-date {
     padding-top: 2px;
     padding-bottom: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .b-message.b-generated_news > .inner {
+        border-radius: var(--plate-radius-lg);
+        transition: background-color .25s ease, box-shadow .25s ease;
+    }
+    .b-message.b-generated_news > .inner:hover {
+        background: color-mix(in srgb, var(--glass-deep) 42%, transparent);
+        box-shadow: inset 0 0 0 1px rgba(var(--accent), .35);
+    }
 }
 
 .b-db_entry-variant-list_item > .info .b-user_rate .b-add_to_list .trigger,
@@ -5291,99 +5339,4 @@ div.Ssylki-anime:hover .Text-2 {
     transition: opacity 0.4s;
     -webkit-transition: opacity 0.4s;
     pointer-events: none;
-}
-
-.k-0-1 .b-catalog_entry .cover .misc,
-.k-0-1 .b-catalog_entry .cover .title,
-.k-0-1 .b-catalog_entry .cover .misc span.right {
-    display: none !important;
-}
-
-.k-0-1 .Anime-v-0-1 {
-    transition: 0s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
-    transform: scale(1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .k-0-1 .Anime-v-0-1:hover {
-        transform: scale(1.025);
-    }
-}
-
-@media screen and (min-width: 50px) {
-    .Anime-v-0-1 {
-        width: calc(100% / 1 - 1 * 1%);
-    }
-}
-
-@media screen and (min-width: 300px) {
-    .Anime-v-0-1 {
-        width: calc(100% / 2 - 1 * 1%);
-    }
-}
-
-@media screen and (min-width: 500px) {
-    .Anime-v-0-1 {
-        width: calc(100% / 3 - 1 * 1%);
-    }
-}
-
-@media screen and (min-width: 680px) {
-    .Anime-v-0-1 {
-        width: calc(100% / 5 - 1 * 1%);
-    }
-}
-
-@media screen and (min-width: 767px) {
-    .Anime-v-0-1 {
-        width: calc(100% / 6 - 1 * 1%);
-    }
-}
-
-@media screen and (min-width: 1080px) {
-    .Anime-v-0-1 {
-        width: calc(100% / 7 - 1 * 1%);
-    }
-}
-
-@media screen and (min-width: 1200px) {
-    .Anime-v-0-1 {
-        width: calc(100% / 8 - 1 * 1%);
-    }
-}
-
-@media screen and (max-width: 250px) {
-    .about .Razmer-v2-row-1 .Animes_Mangas-1 .b-catalog_entry .cover .misc {
-        display: none;
-    }
-}
-
-@media screen and (max-width: 1023px) {
-    .Ssylki-Characters .Text-1 {
-        visibility: hidden;
-    }
-    .Ssylki-Characters .Text-1:after {
-        visibility: visible;
-    }
-}
-
-@media screen and (max-width: 248px) {
-    div.Ssylki-anime .Text-2 {
-        opacity: 0;
-    }
-}
-
-.b-catalog_entry .cover:hover .title {
-    color: rgba(var(--accent), var(--hundred));
-    text-decoration: none;
-}
-.b-catalog_entry .cover .misc span {
-    color: rgba(var(--text-2), var(--hundred));
-}
-.b-catalog_entry,
-.b-catalog_entry .cover .image-decor,
-.b-catalog_entry .cover .image-decor img,
-.b-catalog_entry .cover .image-cutter,
-.b-catalog_entry .cover .image-cutter img {
-    transition: 0s ease-out, box-shadow .2s ease-out, transform .2s ease-out;
 }

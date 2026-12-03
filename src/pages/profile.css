@@ -913,11 +913,35 @@ div.compatibility > span.link-replacement > .text.full:before {
     container-type: inline-size;
     overflow: hidden;
 }
+/* ссылка на весь пункт истории, чтобы название было кликабельным */
+.p-profiles .profile-head .c-history .entry a {
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+}
+/* v2.0.1: не показывать английское имя при наведении (прежнее правило
+   display:inline-block на всех span внутри .title открывало .name-en).
+   Всплывающую подсказку title у ссылки CSS убрать не может. */
+/* .p-profiles висит на body, поэтому без пробела перед ним (или селектор
+   от .profile-head): «body[…] .p-profiles» ничего не находит. */
 @media (hover: hover) and (pointer: fine) {
-    .p-profiles .profile-head .c-history .entry:hover .title > span {
+    .p-profiles .profile-head .c-history .entry:hover .title > .name-ru {
         display: inline-block;
         white-space: nowrap;
         animation: history-marquee 7s ease-in-out infinite alternate;
+    }
+    .p-profiles .profile-head .c-history .entry:hover .title > .name-en {
+        display: none !important;
+        animation: none !important;
+    }
+    body[data-localized_names="en"] .profile-head .c-history .entry:hover .title > .name-en {
+        display: inline-block !important;
+        white-space: nowrap;
+        animation: history-marquee 7s ease-in-out infinite alternate;
+    }
+    body[data-localized_names="en"] .profile-head .c-history .entry:hover .title > .name-ru {
+        display: none !important;
+        animation: none !important;
     }
 }
 @keyframes history-marquee {

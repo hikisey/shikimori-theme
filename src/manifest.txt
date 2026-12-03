@@ -1,4 +1,5 @@
 # порядок подключения модулей: сверху вниз = порядок каскада
+base/early.css
 tokens/palette.css
 tokens/components.css
 base/fonts.css

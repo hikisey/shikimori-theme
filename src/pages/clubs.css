@@ -46,16 +46,13 @@
     .p-profiles .profile-head .c-history .entry:hover,
     .p-topics .l-menu .reviews .entry:hover,
     .p-topics .l-menu .clubs .entry:hover {
-        transform: translateY(-2px) !important; /* без scale: масштаб размывал картинку и текст до конца анимации */
-        padding-left: 2px;
-        padding-right: 5px;
+        /* v2.0.1: без translate и смены отступов — наведение не двигает блок, название остаётся кликабельным */
         text-decoration: none !important;
         border: none !important;
-        background: color-mix(in srgb, var(--glass-shadow) 15%, transparent);
+        background: color-mix(in srgb, var(--accent) 12%, transparent);
         border-radius: var(--plate-radius);
-        box-shadow: var(--plate-shadow) !important;
-        transition: var(--ease-fast), width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s, min-height 0s,
-        background 0.2s;
+        box-shadow: inset 0 0 0 1px rgba(var(--accent), .28);
+        transition: background-color .2s ease, box-shadow .2s ease;
     }
     .b-club .logo:hover {
         border: 2px solid rgba(var(--accent), 1);
