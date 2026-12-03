@@ -1,5 +1,80 @@
-/* shiki glass v2.0.2 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.0.3 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p3: ""; }
+
+@media screen and (max-width: 767px) {
+    section.l-page.menu-expanded aside.l-menu {
+        display: block !important;
+    }
+    section.l-page.l-page aside.l-menu {
+        position: fixed !important;
+        z-index: 950 !important;
+        top: max(16px, env(safe-area-inset-top, 0px)) !important;
+        bottom: max(16px, env(safe-area-inset-bottom, 0px)) !important;
+        left: 16px !important;
+        right: 16px !important;
+        width: min(calc(100vw - 32px), 440px) !important;
+        max-width: none !important;
+        height: auto !important;
+        max-height: 70vh;
+        max-height: min(72dvh, calc(100dvh - 170px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))) !important;
+        margin: auto !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
+        background:
+            linear-gradient(160deg, rgba(var(--glass-light), 0.13) 0%, rgba(var(--glass-light), 0.04) 32%, rgba(var(--glass-light), 0) 60%),
+            color-mix(in srgb, var(--glass-bar) 50%, transparent) !important;
+        -webkit-backdrop-filter: blur(12px) saturate(125%);
+        border: 1px solid rgba(var(--glass-light), 0.14) !important;
+        border-radius: 22px !important;
+        outline: none !important;
+        box-shadow:
+            inset 0 1px 0 rgba(var(--glass-light), 0.22),
+            inset 0 0 0 1px color-mix(in srgb, var(--accent-dim) 38%, transparent),
+            0 0 0 1px color-mix(in srgb, var(--accent-dim) 25%, transparent),
+            0 20px 50px color-mix(in srgb, var(--glass-shadow) 55%, transparent) !important;
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in srgb, var(--accent-dim) 60%, transparent) transparent;
+    }
+    section.l-page.l-page aside.l-menu .c-filters {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    section.l-page.l-page aside.l-menu .c-filters-head {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: color-mix(in srgb, var(--glass-bar) 45%, transparent);
+        backdrop-filter: blur(calc(var(--glass-blur) * 1.6)) saturate(115%);
+        -webkit-backdrop-filter: blur(8px) saturate(115%);
+        border-bottom: 1px solid color-mix(in srgb, var(--accent-dim) 45%, transparent);
+        border-radius: 0 !important;
+        width: auto !important;
+        max-width: none !important;
+        box-shadow: none !important;
+        color: rgb(var(--accent));
+    }
+    section.l-page.l-page aside.l-menu {
+        --field-bg: color-mix(in srgb, var(--glass-deep) 50%, transparent);
+        --field-font: 16px;
+        --field-height: 40px;
+    }
+    section.l-page aside.l-menu .c-ms-control:not(#u) { height: auto !important; min-height: 40px !important; padding-top: 6px !important; padding-bottom: 6px !important; }
+    section.l-page aside.l-menu .c-ms-chip { font-size: 14px !important; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    select:not(#u).c-filter-select { display: block !important; width: 100% !important; }
+}
+
+@media screen and (max-width: 767px) and (hover: none) and (pointer: coarse) {
+    section.l-page aside.l-menu .c-ms:not([data-search_url]):not(:has(.c-ms-option:nth-of-type(16))) .c-ms-search {
+        display: none !important;
+    }
+    section.l-page aside.l-menu .c-ms-options:not(#u) { margin-top: 0 !important; }
+}
 
 @media screen and (max-width: 767px) {
     section.l-page aside.l-menu .c-ms-search:not(#u) {
@@ -2753,6 +2828,60 @@ body.p-dialogs .b-options-floated {
     filter: none !important;
 }
 
+@media (hover: hover) and (pointer: fine) {
+    #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
+        position: relative;
+        overflow: hidden;
+        display: inline-block;
+        vertical-align: top;
+        transition: box-shadow 0.3s ease, filter 0.3s ease-in-out;
+    }
+    #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover {
+        box-shadow: -20px 20px 0 -17px color-mix(in srgb, var(--tone-3e3e3e) 85%, transparent),
+           20px -20px 0 -17px var(--tone-383838), 20px 20px 0 -20px rgba(var(--shade), 0.8),
+           0 0 0 2px rgba(var(--shade), 0.8);
+    }
+    #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover img,
+    body#profiles_show .cc-franchises .b-badge:hover img {
+        box-shadow: none;
+    }
+    #profiles_show .achievements .cc-franchises .b-badge img {
+        display: block;
+        width: 100%;
+        transition: transform 0.3s ease, filter 0.3s ease;
+        transform: translate3d(0, 0, 0);
+        backface-visibility: hidden;
+    }
+    #profiles_show .achievements .cc-franchises .b-badge::after {
+        content: attr(title);
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2;
+        padding: 10px 8px 7px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+        color: #fff;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.25;
+        text-align: center;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+        backface-visibility: hidden;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #profiles_show .achievements .cc-franchises .b-badge:hover img {
+        transform: scale(1.06);
+        filter: brightness(1.08) saturate(1.08);
+    }
+    #profiles_show .achievements .cc-franchises .b-badge:hover::after {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
 .p-contests .results .cc-result .c-rounds .label {
     color: rgba(var(--accent), 1);
 }
@@ -4991,252 +5120,4 @@ div.Ssylki-anime-v-1:hover::before {
 
 div.Ssylki-anime-v-1:hover .Fon {
     opacity: 1;
-}
-
-.Ssylki-anime-v-1 .Fon::after {
-    position: absolute;
-    content: "";
-    background-image: url("//moe.shikimori.one/system/user_images/original/208335/1426717.jpg");
-    width: 100%;
-    height: 100%;
-    filter: blur(4px) contrast(105%) grayscale(50%);
-    box-shadow: inset 0 0 15px 5px rgba(var(--shade), 0.502);
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    border-radius: 0.2rem 0.2rem 0 0;
-    z-index: -1;
-}
-
-.Ssylki-anime-v-1 .progress {
-    position: absolute;
-    z-index: 31;
-    right: 0.5rem;
-    bottom: 0.3rem;
-    font-weight: bold;
-    text-shadow: 1px 0 2px rgba(var(--shade), 0.8), -1px 0 2px rgba(var(--shade), 0.8), 0 1px 2px rgba(var(--shade), 0.8), 0 -1px 2px rgba(var(--shade), 0.8);
-    background: var(--tone-171616);
-    border-radius: 100rem;
-    width: 36px;
-    height: 36px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: solid 2px var(--tone-373737);
-    transform: rotateZ(-25deg);
-    opacity: 80%;
-    overflow: hidden;
-    transition: opacity 0.4s;
-    -webkit-transition: opacity 0.4s;
-    pointer-events: none;
-}
-
-div.Ssylki-anime-v-1:hover .progress {
-    opacity: 0;
-}
-
-@media screen and (min-width: 50px) {
-    .Ssylki-anime-v-1 {
-        width: calc(100% / 1 - 1 * 1%);
-    }
-}
-
-@media screen and (min-width: 600px) {
-    .Ssylki-anime-v-1 {
-        width: calc(100% / 2 - 1 * 1%);
-    }
-}
-
-@media screen and (min-width: 800px) {
-    .Ssylki-anime-v-1 {
-        width: calc(100% / 3 - 1 * 1%);
-    }
-}
-
-@media screen and (min-width: 1200px) {
-    .Ssylki-anime-v-1 {
-        width: calc(100% / 4 - 1 * 1%);
-        margin: 5px 0.37% 3.5rem 0.37%;
-    }
-}
-
-.Ssylki-Characters,
-.Ssylki-Characters strong,
-.Ssylki-Characters .b-link,
-.Ssylki-Characters .Text-1,
-.Ssylki-Characters .Text-1:after {
-    clip-path: polygon(50% 0 , 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
-}
-
-.Ssylki-3 {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 100%;
-    max-width: 1400px;
-    margin: auto;
-    pointer-events: none;
-}
-
-.Ssylki-Characters {
-    display: inline-flex;
-    width: calc(100% / 7);
-    margin: -1.6% -0.5%;
-    padding: 0.7%;
-    overflow: hidden;
-    background-color: var(--plate-bg);
-    background-image: url("/\x/dere.shikimori.one/system/images/original/113449.gif?1614959521");
-    background-size: contain;
-    pointer-events: all;
-    transform: rotate(360deg);
-    transition: 0s ease, transform var(--ease-base), background var(--ease-base);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    div.Ssylki-Characters:hover {
-        transform: rotate(-360deg);
-        background-image: url("/\x/dere.shikimori.one/system/images/original/111569.gif?1610135594");
-    }
-}
-
-.Ssylki-Characters .b-link {
-    position: absolute;
-    display: flex;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    min-height: 2.5rem;
-    line-height: 1.45;
-    z-index: 15;
-}
-
-.Ssylki-Characters strong {
-    position: relative;
-    display: block;
-    width: 100%;
-    padding-bottom: 100%;
-    z-index: 5;
-    overflow: hidden;
-}
-
-.Ssylki-Characters .Text-1 {
-    position: absolute;
-    margin: auto;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    text-align: center;
-    justify-content: center;
-    align-items: center;
-    display: flex;
-    padding: 0 25%;
-    line-height: 1.45;
-    font-size: 24px;
-    color: #f58ebb;
-    text-shadow: 1px 0 2px rgba(var(--shade), 0.8), -1px 0 2px rgba(var(--shade), 0.8), 0 1px 2px rgba(var(--shade), 0.8), 0 -1px 2px rgba(var(--shade), 0.8);
-    z-index: 6;
-    pointer-events: none;
-    font-family: cursive;
-    opacity: 0;
-    transition: opacity 0.3s ease-in-out;
-}
-
-div.Ssylki-Characters:hover .Text-1 {
-    opacity: 0.9;
-}
-
-.Ssylki-Characters .Text-1:after {
-    position: absolute;
-    content: url("/\x/i.ibb.co/tD9K2Lq/Dno-fon.jpg");
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: calc(100% - 9.5%);
-    height: calc(100% - 9.5%);
-    margin: auto;
-    filter: blur(4px);
-    z-index: -1;
-    opacity: 0;
-    transition: opacity 0.3s ease-in-out;
-}
-
-div.Ssylki-Characters:hover .Text-1:after {
-    opacity: 1;
-}
-
-.Ssylki-Characters > strong > a::before {
-    content: "";
-    position: absolute;
-    right: 0;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 100%;
-    filter: contrast(103%) grayscale(5%);
-    margin: auto;
-    background-color: var(--tone-151414);
-    background-repeat: no-repeat !important;
-    border-radius: 0.2rem 0.2rem 0 0;
-    transition: filter var(--ease-base);
-}
-
-.Ssylki-0 {
-    position: relative;
-    margin: 5px 5px 5px 2px;
-}
-
-.Ssylki-anime {
-    position: relative;
-    display: inline-flex;
-    width: calc(100% / 6);
-    vertical-align: top;
-    height: 100%;
-    padding: 6px 6px 6px 8px;
-    transition: 0s ease, transform var(--ease-base);
-    overflow: hidden;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    div.Ssylki-anime:hover {
-        transform: translateY(-5px);
-    }
-}
-
-.Ssylki-anime .b-link {
-    position: absolute;
-    display: flex;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    min-height: 2.5rem;
-    line-height: 1.45;
-    overflow: hidden;
-    z-index: 15;
-    transition: opacity 0.25s ease-in-out;
-}
-
-div.Ssylki-anime:hover .b-link.b-link {
-    opacity: 1;
-}
-
-.Ssylki-anime strong:not(._)::before {
-    content: "";
-    background: linear-gradient(1145deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
-    position: absolute;
-    background-size: 600%;
-    z-index: -1;
-    filter: blur(2.8px);
-    animation: glowing 20s linear infinite;
-    transition: opacity 0.25s ease-in-out;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    top: 0;
-    opacity: 0;
-    border-radius: 0.5rem;
 }

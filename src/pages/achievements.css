@@ -1269,3 +1269,58 @@ body.p-dialogs .b-options-floated {
     transform: none !important;
     filter: none !important;
 }
+
+/* v2.0.3: франшизы в профиле — обводка и название плавно, лёгкий зум картинки внутри рамки */
+@media (hover: hover) and (pointer: fine) {
+    #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
+        position: relative;
+        overflow: hidden;
+        display: inline-block;
+        vertical-align: top;
+        transition: box-shadow 0.3s ease, filter 0.3s ease-in-out;
+    }
+    #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover {
+        box-shadow: -20px 20px 0 -17px color-mix(in srgb, var(--tone-3e3e3e) 85%, transparent),
+           20px -20px 0 -17px var(--tone-383838), 20px 20px 0 -20px rgba(var(--shade), 0.8),
+           0 0 0 2px rgba(var(--shade), 0.8);
+    }
+    #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover img,
+    body#profiles_show .cc-franchises .b-badge:hover img {
+        box-shadow: none;
+    }
+    #profiles_show .achievements .cc-franchises .b-badge img {
+        display: block;
+        width: 100%;
+        transition: transform 0.3s ease, filter 0.3s ease;
+        transform: translate3d(0, 0, 0);
+        backface-visibility: hidden;
+    }
+    #profiles_show .achievements .cc-franchises .b-badge::after {
+        content: attr(title);
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2;
+        padding: 10px 8px 7px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+        color: #fff;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.25;
+        text-align: center;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+        backface-visibility: hidden;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #profiles_show .achievements .cc-franchises .b-badge:hover img {
+        transform: scale(1.06);
+        filter: brightness(1.08) saturate(1.08);
+    }
+    #profiles_show .achievements .cc-franchises .b-badge:hover::after {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}

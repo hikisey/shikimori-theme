@@ -1,4 +1,4 @@
-/* shiki glass v2.0.2 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.0.3 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p2: ""; }
 
 .b-log_entry a .id-label,
@@ -3340,21 +3340,40 @@ html body .activity .graph.bar.vertical:not(#u) {
 }
 
 @media screen and (min-width: 1024px) {
+    html body.p-profiles-show .profile-content > .cc-2 {
+        display: grid;
+        grid-template-columns: 55% 41%;
+        column-gap: 4%;
+        row-gap: 20px;
+        align-items: start;
+    }
+    html body.p-profiles-show .profile-content .c-column.c-left {
+        grid-column: 1;
+        grid-row: 1;
+        float: none !important;
+        width: auto !important;
+        margin-right: 0 !important;
+        margin-bottom: 0 !important;
+    }
     html body.p-profiles-show .profile-content .c-column.c-right {
         display: contents;
     }
     html body.p-profiles-show .profile-content .c-column.c-right > .cc-2a {
-        float: right;
-        width: 41%;
-        margin-right: 0;
+        grid-column: 2;
+        grid-row: 1;
+        float: none !important;
+        width: auto !important;
+        margin: 0 !important;
         box-sizing: border-box;
     }
     html body.p-profiles-show .profile-content .c-column.c-right > .block:has(.cc-favourites) {
+        grid-column: 1 / -1;
+        grid-row: 2;
         float: none;
-        clear: both;
-        width: 100%;
+        clear: none;
+        width: auto;
         max-width: 100%;
-        margin-top: 1.5rem;
+        margin-top: 0;
         box-sizing: border-box;
     }
 }
@@ -3368,9 +3387,10 @@ html body.p-profiles-show .block:has(.cc-favourites) > .subheadline > a {
 }
 
 html body.p-profiles-show .cc-favourites:not(#u) {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    align-content: start;
     gap: 10px;
     width: 100%;
 }
@@ -3379,8 +3399,10 @@ html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 7):not(#u),
 html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 9):not(#u) {
     display: block;
     float: none;
-    width: auto;
-    max-width: 100%;
+    flex: 0 1 160px;
+    width: 160px;
+    min-width: 120px;
+    max-width: 160px;
     margin: 0;
     padding: 0;
 }
@@ -3395,6 +3417,106 @@ html body.p-profiles-show .cc-favourites .c-column .image-cutter img:not(#u) {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .p-profiles-show .cc-favourites .c-column.b-catalog_entry {
+        position: relative;
+    }
+    .p-profiles-show .cc-favourites .c-column.b-catalog_entry::before {
+        transition: opacity 0.28s ease;
+    }
+    .p-profiles-show .cc-favourites a.cover {
+        position: relative;
+        overflow: hidden;
+        container-type: inline-size;
+    }
+    .p-profiles-show .cc-favourites a.cover:not(:has(.title))::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2;
+        height: 2.2em;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+        pointer-events: none;
+        opacity: 0;
+    }
+    .p-profiles-show .cc-favourites a.cover:not(:has(.title)):hover::before {
+        opacity: 1;
+    }
+    .p-profiles-show .cc-favourites a.cover .title,
+    .p-profiles-show .cc-favourites a.cover:not(:has(.title))::after {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 3;
+        display: block;
+        overflow: hidden;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 8px 8px 7px;
+        color: #fff !important;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.3;
+        white-space: nowrap;
+        text-align: left;
+        text-decoration: none;
+        pointer-events: none;
+        opacity: 0;
+        background: none;
+        filter: none !important;
+        -webkit-filter: none !important;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        transform: translate3d(0, 0, 0);
+        transition: none;
+    }
+    .p-profiles-show .cc-favourites a.cover .title {
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+        container-type: inline-size;
+    }
+    .p-profiles-show .cc-favourites a.cover:not(:has(.title))::after {
+        content: attr(title);
+        width: max-content;
+        max-width: none;
+        right: auto;
+    }
+    .p-profiles-show .cc-favourites a.cover:hover .title,
+    .p-profiles-show .cc-favourites a.cover:not(:has(.title)):hover::after {
+        opacity: 1;
+    }
+    .p-profiles-show .cc-favourites a.cover:hover .title > span {
+        display: inline-block;
+        will-change: transform;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        filter: none !important;
+        transition: none;
+        animation: fav-marquee max(1.2s, calc((100cqw + 80px) / 90px * 1s)) linear infinite alternate;
+    }
+    .p-profiles-show .cc-favourites a.cover:not(:has(.title)):hover::after {
+        will-change: transform;
+        animation: fav-marquee-attr max(1.2s, calc((100cqw + 80px) / 90px * 1s)) linear infinite alternate;
+    }
+}
+
+@keyframes fav-marquee {
+    0%, 12% { transform: translate3d(0, 0, 0); }
+    88%, 100% { transform: translate3d(min(0px, calc(100cqw - 100%)), 0, 0); }
+}
+@keyframes fav-marquee-attr {
+    0%, 12% { transform: translate3d(0, 0, 0); }
+    88%, 100% { transform: translate3d(min(0px, calc(100cqw - 100%)), 0, 0); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html body.p-profiles-show .cc-friends .b-user img {
+        transition: transform 0.15s ease, border-color 0.15s ease;
+    }
 }
 
 .b-db_entry-note .name-container .note .relation,
@@ -5111,79 +5233,4 @@ select:not(#u):not(.c-filter-select) { width: auto !important; max-width: 100%; 
         font: bold 20px var(--font-family) !important;
         width: 50px;
     }
-}
-
-@media screen and (max-width: 767px) {
-    section.l-page.menu-expanded aside.l-menu {
-        display: block !important;
-    }
-    section.l-page.l-page aside.l-menu {
-        position: fixed !important;
-        z-index: 950 !important;
-        top: max(16px, env(safe-area-inset-top, 0px)) !important;
-        bottom: max(16px, env(safe-area-inset-bottom, 0px)) !important;
-        left: 16px !important;
-        right: 16px !important;
-        width: min(calc(100vw - 32px), 440px) !important;
-        max-width: none !important;
-        height: auto !important;
-        max-height: 70vh;
-        max-height: min(72dvh, calc(100dvh - 170px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))) !important;
-        margin: auto !important;
-        box-sizing: border-box !important;
-        overflow-x: hidden !important;
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch;
-        touch-action: pan-y;
-        background:
-            linear-gradient(160deg, rgba(var(--glass-light), 0.13) 0%, rgba(var(--glass-light), 0.04) 32%, rgba(var(--glass-light), 0) 60%),
-            color-mix(in srgb, var(--glass-bar) 50%, transparent) !important;
-        -webkit-backdrop-filter: blur(12px) saturate(125%);
-        border: 1px solid rgba(var(--glass-light), 0.14) !important;
-        border-radius: 22px !important;
-        outline: none !important;
-        box-shadow:
-            inset 0 1px 0 rgba(var(--glass-light), 0.22),
-            inset 0 0 0 1px color-mix(in srgb, var(--accent-dim) 38%, transparent),
-            0 0 0 1px color-mix(in srgb, var(--accent-dim) 25%, transparent),
-            0 20px 50px color-mix(in srgb, var(--glass-shadow) 55%, transparent) !important;
-        scrollbar-width: thin;
-        scrollbar-color: color-mix(in srgb, var(--accent-dim) 60%, transparent) transparent;
-    }
-    section.l-page.l-page aside.l-menu .c-filters {
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-    section.l-page.l-page aside.l-menu .c-filters-head {
-        position: sticky;
-        top: 0;
-        z-index: 2;
-        background: color-mix(in srgb, var(--glass-bar) 45%, transparent);
-        backdrop-filter: blur(calc(var(--glass-blur) * 1.6)) saturate(115%);
-        -webkit-backdrop-filter: blur(8px) saturate(115%);
-        border-bottom: 1px solid color-mix(in srgb, var(--accent-dim) 45%, transparent);
-        border-radius: 0 !important;
-        width: auto !important;
-        max-width: none !important;
-        box-shadow: none !important;
-        color: rgb(var(--accent));
-    }
-    section.l-page.l-page aside.l-menu {
-        --field-bg: color-mix(in srgb, var(--glass-deep) 50%, transparent);
-        --field-font: 16px;
-        --field-height: 40px;
-    }
-    section.l-page aside.l-menu .c-ms-control:not(#u) { height: auto !important; min-height: 40px !important; padding-top: 6px !important; padding-bottom: 6px !important; }
-    section.l-page aside.l-menu .c-ms-chip { font-size: 14px !important; }
-}
-
-@media (hover: none) and (pointer: coarse) {
-    select:not(#u).c-filter-select { display: block !important; width: 100% !important; }
-}
-
-@media screen and (max-width: 767px) and (hover: none) and (pointer: coarse) {
-    section.l-page aside.l-menu .c-ms:not([data-search_url]):not(:has(.c-ms-option:nth-of-type(16))) .c-ms-search {
-        display: none !important;
-    }
-    section.l-page aside.l-menu .c-ms-options:not(#u) { margin-top: 0 !important; }
 }
