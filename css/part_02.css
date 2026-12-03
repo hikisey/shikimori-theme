@@ -2271,10 +2271,19 @@ div.compatibility > span.link-replacement > .text.full:before {
     container-type: inline-size;
     overflow: hidden;
 }
+.p-profiles .profile-head .c-history .entry {
+    position: relative;
+}
 .p-profiles .profile-head .c-history .entry a {
+    display: block;
     cursor: pointer;
     position: relative;
     z-index: 1;
+}
+.p-profiles .profile-head .c-history .entry a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
 }
 @media (hover: hover) and (pointer: fine) {
     .p-profiles .profile-head .c-history .entry:hover .title > .name-ru {
@@ -3278,6 +3287,92 @@ html body .activity .graph.bar.vertical:not(#u) {
 
 .p-profiles .profile-head .c-info .c-additionals div a {
     color: rgba(var(--link), 1);
+}
+
+@media screen and (min-width: 1024px) {
+    html body.p-profiles-show .profile-head .c-history,
+    html body.p-profiles-show .profile-head .c-history.x2,
+    html body.p-profiles-show .profile-head .c-history.x3 {
+        z-index: 2;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    html body.p-profiles-show.x1200 .profile-content {
+        display: grid;
+        grid-template-columns: 55% 41%;
+        column-gap: 4%;
+        align-items: start;
+    }
+    html body.p-profiles-show.x1200 .profile-content > .cc-2 {
+        display: contents;
+    }
+    html body.p-profiles-show.x1200 .profile-content .c-column.c-left {
+        float: none !important;
+        width: auto !important;
+        margin-right: 0 !important;
+        min-width: 0;
+        grid-column: 1;
+        grid-row: 1;
+    }
+    html body.p-profiles-show.x1200 .profile-content .c-column.c-right {
+        float: none !important;
+        width: auto !important;
+        margin-right: 0 !important;
+        min-width: 0;
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+    html body.p-profiles-show.x1200 .profile-content > .block.achievements {
+        grid-column: 1;
+        grid-row: 2;
+        width: auto;
+        margin-top: 1.25rem;
+        min-width: 0;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .p-profiles .profile-head .c-brief header.head .misc {
+        position: absolute;
+        left: 0;
+        width: 190px;
+        max-width: 190px;
+        top: calc(10px + 160px + 48px);
+        margin: 0;
+        padding: 6px 8px 0;
+        text-align: center;
+        font-size: 11px !important;
+        line-height: 1.35;
+        color: rgb(var(--text-2)) !important;
+        z-index: 2;
+        pointer-events: none;
+        white-space: normal;
+    }
+    .p-profiles .profile-head .c-brief header.head .misc span {
+        color: inherit !important;
+        width: auto;
+        display: inline;
+    }
+    html body.p-profiles-show .profile-head:has(.c-brief header.head .misc) {
+        padding-bottom: 3rem;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    html body.p-profiles .profile-head .c-brief header.head .misc {
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 6px 0 0 !important;
+        padding: 0 !important;
+        text-align: center;
+        color: rgb(var(--text-2)) !important;
+        pointer-events: auto;
+        line-height: 1.4;
+    }
 }
 
 .b-db_entry-note .name-container .note .relation,
@@ -5126,73 +5221,4 @@ select:not(#u):not(.c-filter-select) { width: auto !important; max-width: 100%; 
         line-height: 18px !important;
         color: rgb(var(--text-2)) !important;
     }
-}
-
-@media screen and (max-width: 767px) {
-    section.l-page.l-page aside.l-menu {
-        opacity: 0;
-        transform: none !important;
-        animation: none;
-        transition: opacity var(--sheet-time) ease,
-                    display var(--sheet-time) allow-discrete;
-    }
-    section.l-page.menu-expanded aside.l-menu {
-        opacity: 1;
-        transform: none !important;
-        animation: shiki-sheet-fade var(--sheet-time) ease backwards;
-        touch-action: pan-y;
-    }
-}
-
-section.l-page aside.l-menu .c-ms-dropdown:not(#u) {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    right: auto !important;
-}
-section.l-page aside.l-menu .c-ms {
-    display: grid !important;
-    grid-template-rows: min-content 0fr;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    transition: grid-template-rows var(--drop-time) var(--drop-ease-close);
-}
-section.l-page aside.l-menu .c-ms:has(> .c-ms-dropdown:not([hidden])) {
-    grid-template-rows: min-content 1fr;
-    transition: grid-template-rows var(--drop-time) var(--drop-ease);
-}
-section.l-page aside.l-menu .c-ms-dropdown:not(#u),
-section.l-page aside.l-menu .c-ms-dropdown[hidden]:not(#u) {
-    display: block !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: hidden !important;
-    overflow: clip !important;
-    margin-top: 0 !important;
-    border-width: 0 !important;
-    clip-path: none !important;
-    transform: var(--drop-shift) !important;
-    animation: none !important;
-    opacity: 0 !important;
-    visibility: hidden;
-    transition: margin-top var(--drop-time) var(--drop-ease-close),
-                transform var(--drop-time) var(--drop-ease-close),
-                opacity var(--drop-time) var(--drop-fade-close),
-                border-width var(--drop-time) step-end,
-                visibility 0s linear var(--drop-time) !important;
-}
-section.l-page aside.l-menu .c-ms-dropdown:not([hidden]):not(#u) {
-    margin-top: var(--drop-gap) !important;
-    border-width: 1px !important;
-    transform: none !important;
-    opacity: 1 !important;
-    visibility: visible;
-    transition: margin-top var(--drop-time) var(--drop-ease),
-                transform var(--drop-time) var(--drop-ease),
-                opacity 0s, border-width 0s, visibility 0s !important;
-}
-section.l-page aside.l-menu .c-filters:has(.c-filter-select:focus) .c-ms,
-section.l-page aside.l-menu .c-filters:has(.c-score-input:focus) .c-ms {
-    grid-template-rows: min-content 0fr;
-    transition: grid-template-rows var(--drop-time) var(--drop-ease-close);
 }

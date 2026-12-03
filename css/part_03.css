@@ -1,6 +1,74 @@
 /* shiki glass v2.0.1 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p3: ""; }
 
+@media screen and (max-width: 767px) {
+    section.l-page.l-page aside.l-menu {
+        opacity: 0;
+        transform: none !important;
+        animation: none;
+        transition: opacity var(--sheet-time) ease,
+                    display var(--sheet-time) allow-discrete;
+    }
+    section.l-page.menu-expanded aside.l-menu {
+        opacity: 1;
+        transform: none !important;
+        animation: shiki-sheet-fade var(--sheet-time) ease backwards;
+        touch-action: pan-y;
+    }
+}
+
+section.l-page aside.l-menu .c-ms-dropdown:not(#u) {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+}
+section.l-page aside.l-menu .c-ms {
+    display: grid !important;
+    grid-template-rows: min-content 0fr;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    transition: grid-template-rows var(--drop-time) var(--drop-ease-close);
+}
+section.l-page aside.l-menu .c-ms:has(> .c-ms-dropdown:not([hidden])) {
+    grid-template-rows: min-content 1fr;
+    transition: grid-template-rows var(--drop-time) var(--drop-ease);
+}
+section.l-page aside.l-menu .c-ms-dropdown:not(#u),
+section.l-page aside.l-menu .c-ms-dropdown[hidden]:not(#u) {
+    display: block !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: hidden !important;
+    overflow: clip !important;
+    margin-top: 0 !important;
+    border-width: 0 !important;
+    clip-path: none !important;
+    transform: var(--drop-shift) !important;
+    animation: none !important;
+    opacity: 0 !important;
+    visibility: hidden;
+    transition: margin-top var(--drop-time) var(--drop-ease-close),
+                transform var(--drop-time) var(--drop-ease-close),
+                opacity var(--drop-time) var(--drop-fade-close),
+                border-width var(--drop-time) step-end,
+                visibility 0s linear var(--drop-time) !important;
+}
+section.l-page aside.l-menu .c-ms-dropdown:not([hidden]):not(#u) {
+    margin-top: var(--drop-gap) !important;
+    border-width: 1px !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible;
+    transition: margin-top var(--drop-time) var(--drop-ease),
+                transform var(--drop-time) var(--drop-ease),
+                opacity 0s, border-width 0s, visibility 0s !important;
+}
+section.l-page aside.l-menu .c-filters:has(.c-filter-select:focus) .c-ms,
+section.l-page aside.l-menu .c-filters:has(.c-score-input:focus) .c-ms {
+    grid-template-rows: min-content 0fr;
+    transition: grid-template-rows var(--drop-time) var(--drop-ease-close);
+}
 section.l-page aside.l-menu .c-filters:has(.c-filter-select:focus) .c-ms-dropdown:not(#u),
 section.l-page aside.l-menu .c-filters:has(.c-score-input:focus) .c-ms-dropdown:not(#u) {
     transform: var(--drop-shift) !important;
@@ -5232,111 +5300,4 @@ div.Ssylki-anime:hover .Text-2 {
     position: relative;
     margin: 0;
     text-align: center;
-}
-
-.Anime-v-0-1 {
-    position: relative;
-    display: inline-flex;
-    vertical-align: top;
-    height: 100%;
-    padding: 5px;
-    overflow: visible;
-    margin: 5px 0.5% 3.5rem 0.5%;
-}
-
-.Anime-v-0-1 strong {
-    width: 100%;
-    border-radius: 0.25rem;
-    position: relative;
-    z-index: 5;
-    padding-bottom: 0;
-}
-
-.Anime-v-0-1 .Text-g1 {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 4;
-    margin: auto;
-    height: calc(100% + 2.325rem);
-    border: solid 0  transparent;
-    text-align: center;
-    display: grid;
-    align-items: center;
-    justify-content: center;
-    white-space: normal;
-    text-shadow: 1px 0 2px rgba(var(--shade), 0.8), -1px 0 2px rgba(var(--shade), 0.8), 0 1px 2px rgba(var(--shade), 0.8),
-    0 -1px 2px rgba(var(--shade), 0.8);
-    box-shadow: 0 2px 6px 0  rgba(var(--shade), 0.251);
-    background: rgba(var(--glass), 0.15);
-    line-height: 1.5;
-    font-size: 1em;
-    color: #cce0d1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-weight: bold;
-    padding: 150% 0.15rem 0;
-    border-radius: 0.65rem;
-}
-
-.Anime-v-0-1 .Text-g1 .b-link {
-    padding: 20px;
-}
-
-.Anime-v-0-1 .Evaluation-v-v0 {
-    position: absolute;
-    top: 0.9rem;
-    left: -0.5rem;
-    padding: 7px 10px;
-    border-radius: 0 5px 5px 0;
-    font-size: 14px;
-    line-height: 1.25;
-    pointer-events: none;
-    z-index: 8;
-    opacity: 90%;
-    text-align: center;
-    background: var(--tone-212121);
-    border-color: #b9815c;
-    box-shadow: 0 1px 2px 0 rgba(var(--shade), 0.2196);
-    color: #d9c9e0;
-    text-shadow: 0 1px 2px rgba(var(--shade), 0.502);
-    transition: opacity 0.4s ease-in-out;
-}
-
-.Anime-v-0-1 .Evaluation-v-v0::before {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 0;
-    border: 6.6px solid transparent;
-    border-top-color: inherit;
-    border-left-width: 8px;
-    border-right-width: 0 ;
-    filter: brightness(0.6);
-    z-index: -1;
-}
-
-.Anime-v-0-1 .progress-d-0-1 {
-    position: absolute;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    left: 0.5rem;
-    bottom: 0.5rem;
-    width: 36px;
-    height: 36px;
-    opacity: 80%;
-    z-index: 31;
-    transform: rotateZ(-25deg);
-    border-radius: 100rem;
-    border: solid 2px var(--tone-373737);
-    font-weight: bold;
-    text-shadow: 1px 0 2px rgba(var(--shade), 0.8), -1px 0 2px rgba(var(--shade), 0.8), 0 1px 2px rgba(var(--shade), 0.8),
-    0 -1px 2px rgba(var(--shade), 0.8);
-    background: var(--tone-171616);
-    overflow: hidden;
-    transition: opacity 0.4s;
-    -webkit-transition: opacity 0.4s;
-    pointer-events: none;
 }
