@@ -914,10 +914,20 @@ div.compatibility > span.link-replacement > .text.full:before {
     overflow: hidden;
 }
 /* ссылка на весь пункт истории, чтобы название было кликабельным */
+.p-profiles .profile-head .c-history .entry {
+    position: relative;
+}
 .p-profiles .profile-head .c-history .entry a {
+    display: block;
     cursor: pointer;
     position: relative;
     z-index: 1;
+}
+/* невидимый слой на всю строку: клик по названию, постеру и пустым местам ведёт в <a> */
+.p-profiles .profile-head .c-history .entry a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
 }
 /* v2.0.1: не показывать английское имя при наведении (прежнее правило
    display:inline-block на всех span внутри .title открывало .name-en).
@@ -1962,4 +1972,102 @@ html body .activity .graph.bar.vertical:not(#u) {
 
 .p-profiles .profile-head .c-info .c-additionals div a {
     color: rgba(var(--link), 1);
+}
+
+/* v2.0.1: колонка «История» в DOM идёт раньше .c-brief, а .c-brief на ПК
+   растянут на всю ширину шапки (z-index: 1, как и история). Из-за этого
+   .c-brief перехватывает клики по названию в истории. */
+@media screen and (min-width: 1024px) {
+    html body.p-profiles-show .profile-head .c-history,
+    html body.p-profiles-show .profile-head .c-history.x2,
+    html body.p-profiles-show .profile-head .c-history.x3 {
+        z-index: 2;
+    }
+}
+
+/* v2.0.1: пустая область слева под «Временем за контентом» — родная сетка сайта
+   (две колонки-float, слева короче, «Достижения» начинаются только после ряда).
+   На широком экране достижения поднимаются в левую колонку под график. Телефон не трогаем. */
+@media screen and (min-width: 1200px) {
+    html body.p-profiles-show.x1200 .profile-content {
+        display: grid;
+        grid-template-columns: 55% 41%;
+        column-gap: 4%;
+        align-items: start;
+    }
+    html body.p-profiles-show.x1200 .profile-content > .cc-2 {
+        display: contents;
+    }
+    html body.p-profiles-show.x1200 .profile-content .c-column.c-left {
+        float: none !important;
+        width: auto !important;
+        margin-right: 0 !important;
+        min-width: 0;
+        grid-column: 1;
+        grid-row: 1;
+    }
+    html body.p-profiles-show.x1200 .profile-content .c-column.c-right {
+        float: none !important;
+        width: auto !important;
+        margin-right: 0 !important;
+        min-width: 0;
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+    /* ряд 1 = высота левой колонки, ряд 2 = достижения под графиком;
+       правая колонка растягивается на оба ряда, дырка слева закрывается */
+    html body.p-profiles-show.x1200 .profile-content > .block.achievements {
+        grid-column: 1;
+        grid-row: 2;
+        width: auto;
+        margin-top: 1.25rem;
+        min-width: 0;
+    }
+}
+
+/* v2.0.1: «в сети: …» больше не наезжает на иконки под аватаром.
+   Раньше top: 172px попадал в ряд кнопок (аватар 160 + отступ + иконки ~30).
+   Своя строка под иконками, по центру колонки аватара, приглушённый цвет. */
+@media screen and (min-width: 768px) {
+    .p-profiles .profile-head .c-brief header.head .misc {
+        position: absolute;
+        left: 0;
+        width: 190px;
+        max-width: 190px;
+        top: calc(10px + 160px + 48px);
+        margin: 0;
+        padding: 6px 8px 0;
+        text-align: center;
+        font-size: 11px !important;
+        line-height: 1.35;
+        color: rgb(var(--text-2)) !important;
+        z-index: 2;
+        pointer-events: none;
+        white-space: normal;
+    }
+    .p-profiles .profile-head .c-brief header.head .misc span {
+        color: inherit !important;
+        width: auto;
+        display: inline;
+    }
+    /* место под строку статуса, чтобы она не заезжала на «Время за контентом» */
+    html body.p-profiles-show .profile-head:has(.c-brief header.head .misc) {
+        padding-bottom: 3rem;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    html body.p-profiles .profile-head .c-brief header.head .misc {
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 6px 0 0 !important;
+        padding: 0 !important;
+        text-align: center;
+        color: rgb(var(--text-2)) !important;
+        pointer-events: auto;
+        line-height: 1.4;
+    }
 }
