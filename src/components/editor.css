@@ -1000,21 +1000,28 @@ html body .b-comments_select-panel button:disabled:not(#u) {
 /* у своих комментариев rip ставит .b-from_rip_marker, у пришедших с шикимори — .b-shiki_sync_marker */
 .b-comment:has(> .inner > .markers > .b-from_rip_marker) > .inner > header .name::after {
     content: "rip";
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     margin-left: 7px;
+    /* v2.0.1: зазор между меткой «rip» и временем комментария */
+    margin-right: 10px;
     padding: 0 6px;
     font-size: 9px;
     font-weight: 700;
     letter-spacing: .5px;
     text-transform: uppercase;
-    line-height: 15px;
+    line-height: 1;
+    height: 15px;
+    box-sizing: border-box;
     border-radius: 6px;
     background: rgba(var(--accent), .18);
     border: 1px solid rgba(var(--accent), .45);
     color: rgba(var(--accent), 1);
-    vertical-align: 1px;
-    /* v2.0.1: зазор между меткой «rip» и временем комментария */
-    margin-right: 10px;
+    /* vertical-align: 1px оставлял чип ниже строки имени (Comfortaa).
+       middle + 0.5px: середина чипа совпадает со строкой имени (~0.1–0.2px). */
+    vertical-align: middle;
+    transform: translateY(-0.5px);
 }
 
 .b-bb_codes-examples .result a:hover {
