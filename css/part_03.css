@@ -1,51 +1,5 @@
-/* shiki glass v2.0.5 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.0.6 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p3: ""; }
-
-@media screen and (max-width: 1023px) {
-    .p-animes_collection-index.x1200 .cc-entries {
-        padding: 0  12px 0  4px;
-    }
-    ul.b-block_list {
-        height: auto !important;
-        text-align: left !important;
-        line-height: 30px;
-        font-size: 15px !important;
-    }
-    .b-collection-filters .b-block_list li.selected:before,
-    .b-collection-filters .block-list li:before,
-    .b-collection-filters .b-block_list li:before {
-        margin: 0  28px 2px 1px;
-        line-height: 30px;
-        font-size: 25px;
-    }
-    .b-block_list {
-        display: inline-block;
-        width: 100%;
-        text-align: center;
-        margin-top: 10px;
-    }
-}
-
-@media screen and (max-width: 767px) {
-    .b-block_list {
-        display: block;
-        width: 100%;
-        text-align: center;
-        margin-top: 6px;
-        position: relative;
-        overflow: hidden;
-        height: 44px !important;
-    }
-    section.l-page.l-page aside.l-menu {
-        background-color: color-mix(in srgb, var(--glass-deep) 80%, transparent);
-    }
-    section.l-page aside.l-menu {
-        display: none;
-    }
-    .p-animes_collection-index.x1200 .cc-entries {
-        padding: 0 ;
-    }
-}
 
 @media screen and (min-width: 600px) and (max-width: 735px) {
     span.switcher.switcher.b-tooltipped.popularity,
@@ -1715,9 +1669,11 @@ body.p-achievements.p-profiles img {
     margin-bottom: 0;
 }
 
-#profiles_show .b-achievement.is-badge .c-image {
+#profiles_show .b-achievement.is-badge .c-image,
+#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
     border-radius: 14.5px;
     overflow: hidden;
+    isolation: isolate;
 }
 
 #profiles_show .b-achievement .c-image .inner,
@@ -1733,20 +1689,31 @@ body.p-achievements.p-profiles img {
     }
 }
 
-#profiles_show .b-achievement.is-badge::before {
-    display: inline-flex;
+#profiles_show .b-achievement.is-badge::before,
+#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge::before {
+    display: inline-flex !important;
     justify-content: space-around;
     align-items: center;
+    position: absolute;
+    top: auto;
     left: 0;
     right: 0;
     bottom: 0;
+    z-index: 2;
     width: 100%;
+    height: 20px;
     margin: 0 auto;
     padding: 8px;
+    box-sizing: border-box;
+    box-shadow: none;
     background-color: color-mix(in srgb, var(--glass-deep) 50%, transparent);
     border-radius: 0 0 15px 15px;
+    color: rgb(var(--text-strong));
+    font-size: 11px;
+    font-weight: 600;
     text-align: center;
     pointer-events: none;
+    visibility: visible;
     opacity: 0;
     line-height: 10px;
     transition: 0s, padding 0.4s, opacity 0.4s, filter 0.4s, height 0.4s;
@@ -1755,7 +1722,15 @@ body.p-achievements.p-profiles img {
     word-break: break-word;
 }
 
-#profiles_show .b-achievement.is-badge:hover:before {
+#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge[title]::before {
+    content: attr(title);
+}
+#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge[original-title]::before {
+    content: attr(original-title);
+}
+
+#profiles_show .b-achievement.is-badge:hover:before,
+#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover:before {
     height: 100%;
     border-radius: 14.5px;
     opacity: 1;
@@ -1811,13 +1786,6 @@ body.p-achievements.p-profiles img {
 
 #profiles_show .achievements .cc-2 > .c-column:nth-child(3) {
     width: 100%;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .p-profiles-show a.b-badge:hover:before {
-        box-shadow: 0 0 3px 3px rgba(var(--shade), 0.3);
-        background: color-mix(in srgb, var(--glass-deep) 50%, transparent);
-    }
 }
 
 @media screen and (min-width: 768px) {
@@ -2563,8 +2531,7 @@ body.p-achievements.p-profiles .l-top_menu-v2 .submenu > a.active {
     #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
         width: 22%;
         margin: 3px 3.6% 0 0;
-        right: -5.65px;
-        transition: filter 0.25s ease-in-out;
+        right: auto;
     }
     #profiles_show .block.achievements {
         display: inline-block;
@@ -2581,9 +2548,11 @@ body.p-achievements.p-profiles .l-top_menu-v2 .submenu > a.active {
             transform: scale(1.15);
         }
     }
-    #profiles_show .b-achievement.is-badge .c-image {
+    #profiles_show .b-achievement.is-badge .c-image,
+    #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
         border-radius: 0.5rem;
         overflow: hidden;
+        isolation: isolate;
     }
     #profiles_show .achievements .c-column:nth-child(1) .cc-achievements .b-achievement,
     #profiles_show .achievements .c-column:nth-child(2) .cc-achievements .b-achievement {
@@ -2607,9 +2576,6 @@ body.p-achievements.p-profiles .l-top_menu-v2 .submenu > a.active {
                20px -20px 0 -17px var(--tone-383838), 20px 20px 0 -20px rgba(var(--shade), 0.8),
                0 0 0 2px rgba(var(--shade), 0.8);
         }
-    }
-    #profiles_show .achievements .cc-franchises .b-badge::before {
-        visibility: hidden;
     }
 }
 
@@ -2649,7 +2615,7 @@ body.p-achievements.p-profiles .l-top_menu-v2 .submenu > a.active {
     #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
         width: 21.6055%;
         margin: 3px 2.85% -2.35% 0.5%;
-        right: -4px;
+        right: auto;
     }
     #profiles_show .achievements .cc-2 > .c-column:nth-child(4) {
         margin-top: -5px;
@@ -2734,7 +2700,8 @@ body#clubs_edit .b-options-floated a:active:after {
         width: 17%;
         margin: 2px 8px;
     }
-    #profiles_show .b-achievement.is-badge:before {
+    #profiles_show .b-achievement.is-badge:before,
+    #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:before {
         height: 100%;
         border-radius: 15px;
         opacity: 1;
@@ -2916,58 +2883,23 @@ body.p-dialogs .b-options-floated {
     filter: none !important;
 }
 
-#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
-    position: relative;
-    overflow: hidden;
-}
 #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge img {
     display: block;
+    position: static;
     width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: none;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
     box-shadow: none;
-    filter: none;
-}
-#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge::after {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 2;
-    display: inline-flex;
-    justify-content: space-around;
-    align-items: center;
-    width: 100%;
-    height: 20px;
-    margin: 0 auto;
-    padding: 8px;
-    box-sizing: border-box;
-    overflow: hidden;
-    background-color: color-mix(in srgb, var(--glass-deep) 50%, transparent);
-    border-radius: 0 0 0.5rem 0.5rem;
-    color: rgb(var(--text-strong));
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 12px;
-    text-align: center;
-    text-overflow: clip;
-    text-shadow: 0 1px 3px rgba(var(--shade), 0.8);
-    white-space: normal;
-    word-break: break-word;
-    pointer-events: none;
-    opacity: 0;
-    transition: 0s, padding 0.4s, opacity 0.4s, filter 0.4s, height 0.4s;
-}
-#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge[title]::after {
-    content: attr(title);
-}
-#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge[original-title]::after {
-    content: attr(original-title);
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center;
 }
 @media (hover: hover) and (pointer: fine) {
-    #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover::after {
-        height: 100%;
-        border-radius: 0.5rem;
-        opacity: 1;
-    }
     body#profiles_show:has(.cc-franchises .b-badge:hover) .tipsy {
         display: none !important;
     }
@@ -5131,4 +5063,51 @@ div.Ssylki-anime-v-1:hover::before {
     border-radius: 0.2rem;
     margin: auto;
     display: none;
+}
+
+.Ssylki-anime-v-1 > strong > a::before {
+    content: "";
+    position: absolute;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    right: 0;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    filter: contrast(102%) grayscale(15%);
+    margin: auto;
+    background-color: var(--tone-151414);
+    background-repeat: no-repeat;
+    background-position: 50% 20%;
+    background-size: cover;
+    border-radius: 0.2rem 0.2rem 0 0;
+    transition: filter 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: inset 0 0 15px 5px rgba(var(--shade), 0.5);
+}
+
+.Ssylki-anime-v-1 .Text-dno-ramka {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    margin: auto;
+    height: calc(100% + 3rem);
+    border: solid 2px transparent;
+    text-align: center;
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    white-space: normal;
+    text-shadow: 1px 0 2px rgba(var(--shade), 0.8), -1px 0 2px rgba(var(--shade), 0.8), 0 1px 2px rgba(var(--shade), 0.8), 0 -1px 2px rgba(var(--shade), 0.8);
+    box-shadow: 0 2px 6px 0  rgba(var(--shade), 0.251);
+    background: rgba(var(--glass), 0.15);
+    line-height: 1.5;
+    font-size: 15px;
+    color: #cce0d1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: bold;
+    padding: 59% 0.15rem 0;
+    border-radius: 0.25rem;
 }

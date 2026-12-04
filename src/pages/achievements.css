@@ -66,9 +66,11 @@ body.p-achievements.p-profiles img {
     margin-bottom: 0;
 }
 
-#profiles_show .b-achievement.is-badge .c-image {
+#profiles_show .b-achievement.is-badge .c-image,
+#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
     border-radius: 14.5px;
     overflow: hidden;
+    isolation: isolate;
 }
 
 #profiles_show .b-achievement .c-image .inner,
@@ -84,20 +86,31 @@ body.p-achievements.p-profiles img {
     }
 }
 
-#profiles_show .b-achievement.is-badge::before {
-    display: inline-flex;
+#profiles_show .b-achievement.is-badge::before,
+#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge::before {
+    display: inline-flex !important;
     justify-content: space-around;
     align-items: center;
+    position: absolute;
+    top: auto;
     left: 0;
     right: 0;
     bottom: 0;
+    z-index: 2;
     width: 100%;
+    height: 20px;
     margin: 0 auto;
     padding: 8px;
+    box-sizing: border-box;
+    box-shadow: none;
     background-color: color-mix(in srgb, var(--glass-deep) 50%, transparent);
     border-radius: 0 0 15px 15px;
+    color: rgb(var(--text-strong));
+    font-size: 11px;
+    font-weight: 600;
     text-align: center;
     pointer-events: none;
+    visibility: visible;
     opacity: 0;
     line-height: 10px;
     transition: 0s, padding 0.4s, opacity 0.4s, filter 0.4s, height 0.4s;
@@ -106,7 +119,16 @@ body.p-achievements.p-profiles img {
     word-break: break-word;
 }
 
-#profiles_show .b-achievement.is-badge:hover:before {
+/* у франшиз нет data-hint: название в title, после JS сайта — в original-title */
+#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge[title]::before {
+    content: attr(title);
+}
+#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge[original-title]::before {
+    content: attr(original-title);
+}
+
+#profiles_show .b-achievement.is-badge:hover:before,
+#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover:before {
     height: 100%;
     border-radius: 14.5px;
     opacity: 1;
@@ -162,13 +184,6 @@ body.p-achievements.p-profiles img {
 
 #profiles_show .achievements .cc-2 > .c-column:nth-child(3) {
     width: 100%;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .p-profiles-show a.b-badge:hover:before {
-        box-shadow: 0 0 3px 3px rgba(var(--shade), 0.3);
-        background: color-mix(in srgb, var(--glass-deep) 50%, transparent);
-    }
 }
 
 @media screen and (min-width: 768px) {
@@ -919,8 +934,7 @@ body.p-achievements.p-profiles .l-top_menu-v2 .submenu > a.active {
     #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
         width: 22%;
         margin: 3px 3.6% 0 0;
-        right: -5.65px; 
-        transition: filter 0.25s ease-in-out; 
+        right: auto;
     }
     #profiles_show .block.achievements {
         display: inline-block;
@@ -937,9 +951,11 @@ body.p-achievements.p-profiles .l-top_menu-v2 .submenu > a.active {
             transform: scale(1.15);
         }
     }
-    #profiles_show .b-achievement.is-badge .c-image {
+    #profiles_show .b-achievement.is-badge .c-image,
+    #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
         border-radius: 0.5rem;
         overflow: hidden;
+        isolation: isolate;
     }
     #profiles_show .achievements .c-column:nth-child(1) .cc-achievements .b-achievement,
     #profiles_show .achievements .c-column:nth-child(2) .cc-achievements .b-achievement {
@@ -964,9 +980,6 @@ body.p-achievements.p-profiles .l-top_menu-v2 .submenu > a.active {
                20px -20px 0 -17px var(--tone-383838), 20px 20px 0 -20px rgba(var(--shade), 0.8),
                0 0 0 2px rgba(var(--shade), 0.8);
         }
-    }
-    #profiles_show .achievements .cc-franchises .b-badge::before {
-        visibility: hidden;
     }
 }
 
@@ -1008,7 +1021,7 @@ body.p-achievements.p-profiles .l-top_menu-v2 .submenu > a.active {
     #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
         width: 21.6055%;
         margin: 3px 2.85% -2.35% 0.5%;
-        right: -4px;
+        right: auto;
     }
     #profiles_show .achievements .cc-2 > .c-column:nth-child(4) {
         margin-top: -5px;
@@ -1096,7 +1109,8 @@ body#clubs_edit .b-options-floated a:active:after {
         width: 17%;
         margin: 2px 8px;
     }
-    #profiles_show .b-achievement.is-badge:before {
+    #profiles_show .b-achievement.is-badge:before,
+    #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:before {
         height: 100%;
         border-radius: 15px;
         opacity: 1;
@@ -1280,61 +1294,27 @@ body.p-dialogs .b-options-floated {
     filter: none !important;
 }
 
-/* v2.0.5: франшизы в профиле — как у жанров и авторов (общие правила выше: зум .4s, контур .2s);
-   здесь только то, чего у франшиз нет в разметке: подпись поверх картинки.
-   Шикимори убирает title у ссылки и хранит его в original-title, поэтому подпись берётся из обоих */
-#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
-    position: relative;
-    overflow: hidden;
-}
+/* v2.0.6: картинка франшизы заполняет кадр как .c-image > img у жанров/авторов.
+   Старое правило в layout/page.css (width:107%; height:76%; padding; тень на img)
+   сдвигало рисунок вверх-вправо и оставляло тёмную «подложку». Зум, контур и
+   подпись — в общих селекторах вместе с .inner / .is-badge / .c-image выше. */
 #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge img {
     display: block;
+    position: static;
     width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: none;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
     box-shadow: none;
-    filter: none;
-}
-#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge::after {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 2;
-    display: inline-flex;
-    justify-content: space-around;
-    align-items: center;
-    width: 100%;
-    height: 20px;
-    margin: 0 auto;
-    padding: 8px;
-    box-sizing: border-box;
-    overflow: hidden;
-    background-color: color-mix(in srgb, var(--glass-deep) 50%, transparent);
-    border-radius: 0 0 0.5rem 0.5rem;
-    color: rgb(var(--text-strong));
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 12px;
-    text-align: center;
-    text-overflow: clip;
-    text-shadow: 0 1px 3px rgba(var(--shade), 0.8);
-    white-space: normal;
-    word-break: break-word;
-    pointer-events: none;
-    opacity: 0;
-    transition: 0s, padding 0.4s, opacity 0.4s, filter 0.4s, height 0.4s;
-}
-#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge[title]::after {
-    content: attr(title);
-}
-#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge[original-title]::after {
-    content: attr(original-title);
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center;
 }
 @media (hover: hover) and (pointer: fine) {
-    #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover::after {
-        height: 100%;
-        border-radius: 0.5rem;
-        opacity: 1;
-    }
     /* всплывающая подсказка сайта (tipsy) над карточкой не нужна: название уже на карточке */
     body#profiles_show:has(.cc-franchises .b-badge:hover) .tipsy {
         display: none !important;

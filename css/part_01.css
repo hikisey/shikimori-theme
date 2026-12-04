@@ -1,4 +1,4 @@
-/* shiki glass v2.0.5 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.0.6 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p1: ""; }
 
 html {
@@ -13,14 +13,14 @@ html {
 
         --bg-color: var(--page-bg, 75, 95, 123);
         --bg-color-mobile: var(--page-bg-mobile, 62, 74, 92);
-        --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.5/themes/moon/bg.webp");
-        --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.5/themes/moon/bg_m.webp");
+        --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.6/themes/moon/bg.webp");
+        --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.6/themes/moon/bg_m.webp");
         --bg-zoom: 1;
         --bg-blur: 0px;
         --bg-blur-mobile: 1.5px;
         --bg-dim: .4;
         --bg-brightness-mobile: .9;
-        --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.5/themes/moon/banner.webp");
+        --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.6/themes/moon/banner.webp");
         --profile-banner-height: 300px;
         --profile-banner-height-mobile: 170px;
         --profile-banner-position: center;
@@ -2315,11 +2315,6 @@ body#profiles_show .b-achievement.badge {
     border-radius: 9px;
 }
 
-body#profiles_show .cc-franchises .b-badge img,
-body#profiles_show .cc-franchises .b-badge .no-image {
-    border-radius: 6px;
-}
-
 body#dashboards_show .b-catalog_entry.b-catalog_entry {
     background: none;
 }
@@ -2393,24 +2388,6 @@ body#dashboards_show .b-catalog_entry.b-catalog_entry {
 @media screen and (min-width: 1025px) and (max-width: 1199px) {
     .x1200 .l-page {
         margin-top: 0;
-    }
-}
-
-@media screen and (min-width: 1024px) {
-    body#profiles_show .cc-franchises .b-badge img {
-        box-shadow: 0 0 0 2px rgba(var(--glass), 0.6);
-        padding: 2px;
-        position: relative;
-        height: 76%;
-        width: 107%;
-        max-width: 100rem;
-        max-height: 100rem;
-        min-width: 2rem;
-        min-height: 2rem;
-        border-radius: 0.5rem;
-        object-fit: cover;
-        object-position: center;
-        transition: 0s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
     }
 }
 
@@ -5517,4 +5494,36 @@ a.b-link.bubbled-processed {
     position: relative;
     width: 65px;
     top: 4.5px;
+}
+
+.b-log_entry.b-abuse_request .marker.b-summary_marker {
+    top: 4.5px;
+    position: relative;
+    width: 50px;
+}
+
+.b-log_entry.b-abuse_request .marker.b-abuse_marker {
+    top: 4.5px;
+    position: relative;
+    width: 55px;
+    left: -3px;
+}
+
+.b-comment:hover header .hash {
+    color: rgba(var(--accent), var(--hundred)) !important;
+}
+
+.b-comment-info.b-comment {
+    color: rgba(var(--text-2), 0.75);
+}
+
+.b-log_entry a .id-label,
+.b-log_entry .link .id-label {
+    color: rgba(var(--accent), var(--hundred));
+    transition: var(--ease-base);
+}
+
+.b-log_entry a:hover .id-label,
+.b-log_entry .link:hover .id-label {
+    color: rgba(var(--accent), var(--hundred));
 }

@@ -485,11 +485,6 @@ body#profiles_show .b-achievement.badge {
     border-radius: 9px;
 }
 
-body#profiles_show .cc-franchises .b-badge img,
-body#profiles_show .cc-franchises .b-badge .no-image {
-    border-radius: 6px;
-}
-
 body#dashboards_show .b-catalog_entry.b-catalog_entry {
     background: none;
 }
@@ -570,24 +565,6 @@ body#dashboards_show .b-catalog_entry.b-catalog_entry {
 @media screen and (min-width: 1025px) and (max-width: 1199px) {
     .x1200 .l-page {
         margin-top: 0;
-    }
-}
-
-@media screen and (min-width: 1024px) {
-    body#profiles_show .cc-franchises .b-badge img {
-        box-shadow: 0 0 0 2px rgba(var(--glass), 0.6);
-        padding: 2px;
-        position: relative;
-        height: 76%;
-        width: 107%;
-        max-width: 100rem;
-        max-height: 100rem;
-        min-width: 2rem;
-        min-height: 2rem;
-        border-radius: 0.5rem;
-        object-fit: cover;
-        object-position: center;
-        transition: 0s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
     }
 }
 

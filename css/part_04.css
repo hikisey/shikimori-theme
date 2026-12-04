@@ -1,52 +1,5 @@
-/* shiki glass v2.0.5 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.0.6 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p4: ""; }
-
-.Ssylki-anime-v-1 > strong > a::before {
-    content: "";
-    position: absolute;
-    width: calc(100% - 4px);
-    height: calc(100% - 4px);
-    right: 0;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    filter: contrast(102%) grayscale(15%);
-    margin: auto;
-    background-color: var(--tone-151414);
-    background-repeat: no-repeat;
-    background-position: 50% 20%;
-    background-size: cover;
-    border-radius: 0.2rem 0.2rem 0 0;
-    transition: filter 0.4s ease, box-shadow 0.4s ease;
-    box-shadow: inset 0 0 15px 5px rgba(var(--shade), 0.5);
-}
-
-.Ssylki-anime-v-1 .Text-dno-ramka {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 4;
-    margin: auto;
-    height: calc(100% + 3rem);
-    border: solid 2px transparent;
-    text-align: center;
-    display: grid;
-    align-items: center;
-    justify-content: center;
-    white-space: normal;
-    text-shadow: 1px 0 2px rgba(var(--shade), 0.8), -1px 0 2px rgba(var(--shade), 0.8), 0 1px 2px rgba(var(--shade), 0.8), 0 -1px 2px rgba(var(--shade), 0.8);
-    box-shadow: 0 2px 6px 0  rgba(var(--shade), 0.251);
-    background: rgba(var(--glass), 0.15);
-    line-height: 1.5;
-    font-size: 15px;
-    color: #cce0d1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-weight: bold;
-    padding: 59% 0.15rem 0;
-    border-radius: 0.25rem;
-}
 
 .Ssylki-anime-v-1 .Fon {
     position: absolute;
@@ -739,7 +692,7 @@ div.Ssylki-anime:hover .Text-2 {
 
 :root {
     --theme-name: "shiki glass";
-    --theme-version: "2.0.5";
+    --theme-version: "2.0.6";
 }
 
 .l-footer:before {

@@ -1,37 +1,5 @@
-/* shiki glass v2.0.5 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.0.6 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p2: ""; }
-
-.b-log_entry.b-abuse_request .marker.b-summary_marker {
-    top: 4.5px;
-    position: relative;
-    width: 50px;
-}
-
-.b-log_entry.b-abuse_request .marker.b-abuse_marker {
-    top: 4.5px;
-    position: relative;
-    width: 55px;
-    left: -3px;
-}
-
-.b-comment:hover header .hash {
-    color: rgba(var(--accent), var(--hundred)) !important;
-}
-
-.b-comment-info.b-comment {
-    color: rgba(var(--text-2), 0.75);
-}
-
-.b-log_entry a .id-label,
-.b-log_entry .link .id-label {
-    color: rgba(var(--accent), var(--hundred));
-    transition: var(--ease-base);
-}
-
-.b-log_entry a:hover .id-label,
-.b-log_entry .link:hover .id-label {
-    color: rgba(var(--accent), var(--hundred));
-}
 
 .b-comments .comments-collapser:after {
     content: '\f139';
@@ -5243,5 +5211,51 @@ select:not(#u):not(.c-filter-select) { width: auto !important; max-width: 100%; 
         content: "===";
         font: bold 20px var(--font-family) !important;
         width: 51px;
+    }
+}
+
+@media screen and (max-width: 1023px) {
+    .p-animes_collection-index.x1200 .cc-entries {
+        padding: 0  12px 0  4px;
+    }
+    ul.b-block_list {
+        height: auto !important;
+        text-align: left !important;
+        line-height: 30px;
+        font-size: 15px !important;
+    }
+    .b-collection-filters .b-block_list li.selected:before,
+    .b-collection-filters .block-list li:before,
+    .b-collection-filters .b-block_list li:before {
+        margin: 0  28px 2px 1px;
+        line-height: 30px;
+        font-size: 25px;
+    }
+    .b-block_list {
+        display: inline-block;
+        width: 100%;
+        text-align: center;
+        margin-top: 10px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .b-block_list {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-top: 6px;
+        position: relative;
+        overflow: hidden;
+        height: 44px !important;
+    }
+    section.l-page.l-page aside.l-menu {
+        background-color: color-mix(in srgb, var(--glass-deep) 80%, transparent);
+    }
+    section.l-page aside.l-menu {
+        display: none;
+    }
+    .p-animes_collection-index.x1200 .cc-entries {
+        padding: 0 ;
     }
 }
