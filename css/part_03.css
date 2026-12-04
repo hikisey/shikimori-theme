@@ -1,4 +1,4 @@
-/* shiki glass v2.0.7 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.0.8 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p3: ""; }
 
 @media screen and (min-width: 600px) and (max-width: 735px) {
@@ -1707,7 +1707,7 @@ body.p-achievements.p-profiles img {
     box-sizing: border-box;
     box-shadow: none;
     background-color: color-mix(in srgb, var(--glass-deep) 50%, transparent);
-    border-radius: 0 0 15px 15px;
+    border-radius: 0;
     color: rgb(var(--text-strong));
     font-size: 11px;
     font-weight: 600;
@@ -1731,14 +1731,14 @@ body.p-achievements.p-profiles img {
 
 #profiles_show .b-achievement.is-badge:hover:before {
     height: 100%;
-    border-radius: 14.5px;
+    border-radius: 0;
     opacity: 1;
 }
 
 @media (hover: hover) and (pointer: fine) {
     #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover:before {
         height: 100%;
-        border-radius: 14.5px;
+        border-radius: 0;
         opacity: 1;
     }
 }
@@ -2689,7 +2689,7 @@ body#clubs_edit .b-options-floated a:active:after {
     }
     #profiles_show .b-achievement.is-badge:before {
         height: 100%;
-        border-radius: 15px;
+        border-radius: 0;
         opacity: 1;
     }
 }
