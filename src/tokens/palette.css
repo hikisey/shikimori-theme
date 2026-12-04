@@ -20,14 +20,14 @@
         /* ---------- ФОН ---------- */
         --bg-color: var(--page-bg, 75, 95, 123);         /* цвет под обоями на ПК (виден, пока обои грузятся) */
         --bg-color-mobile: var(--page-bg-mobile, 62, 74, 92); /* то же на телефоне */
-        --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.4/themes/moon/bg.webp"); /* обои на ПК */
-        --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.4/themes/moon/bg_m.webp"); /* обои на телефоне */
+        --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.5/themes/moon/bg.webp"); /* обои на ПК */
+        --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.5/themes/moon/bg_m.webp"); /* обои на телефоне */
         --bg-zoom: 1;                                /* приближение обоев на ПК (1 — без зума) */
         --bg-blur: 0px;                                 /* размытие обоев на ПК */
         --bg-blur-mobile: 1.5px;                        /* размытие обоев на телефоне */
         --bg-dim: .4;                                   /* затемнение обоев (0 — нет, 1 — чёрный) */
         --bg-brightness-mobile: .9;                     /* яркость обоев на телефоне (1 — как есть) */
-        --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.4/themes/moon/banner.webp");                         /* баннер профиля: url("…") */
+        --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.5/themes/moon/banner.webp");                         /* баннер профиля: url("…") */
         --profile-banner-height: 300px;                 /* высота баннера */
         --profile-banner-height-mobile: 170px;          /* высота баннера на телефоне */
         --profile-banner-position: center;              /* какая часть картинки видна */

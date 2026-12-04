@@ -1,4 +1,4 @@
-/* shiki glass v2.0.4 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.0.5 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p2: ""; }
 
 .b-log_entry.b-abuse_request .marker.b-summary_marker {
@@ -3360,7 +3360,7 @@ html body .activity .graph.bar.vertical:not(#u) {
     }
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 768px) {
     html body.p-profiles-show .profile-content > .cc-2 {
         display: grid;
         grid-template-columns: 55% 41%;
@@ -3369,12 +3369,20 @@ html body .activity .graph.bar.vertical:not(#u) {
         align-items: start;
     }
     html body.p-profiles-show .profile-content .c-column.c-left {
+        display: contents;
+    }
+    html body#profiles_show .profile-content > .cc-2 > .c-left > .lifetime {
         grid-column: 1;
         grid-row: 1;
-        float: none !important;
-        width: auto !important;
-        margin-right: 0 !important;
-        margin-bottom: 0 !important;
+        align-self: stretch;
+        margin: 0 !important;
+        box-sizing: border-box;
+    }
+    html body#profiles_show .profile-content > .cc-2 > .c-left > .activity {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin: 0 !important;
+        box-sizing: border-box;
     }
     html body.p-profiles-show .profile-content .c-column.c-right {
         display: contents;
@@ -3389,7 +3397,7 @@ html body .activity .graph.bar.vertical:not(#u) {
     }
     html body.p-profiles-show .profile-content .c-column.c-right > .block:has(.cc-favourites) {
         grid-column: 1 / -1;
-        grid-row: 2;
+        grid-row: 3;
         float: none;
         clear: none;
         width: auto;
@@ -3403,16 +3411,16 @@ html body.p-profiles-show .profile-content .activity .graph:not(.x34) {
     display: flex !important;
     flex-direction: row;
     flex-wrap: nowrap;
-    justify-content: stretch;
+    justify-content: center;
     align-items: stretch;
     width: 100%;
     box-sizing: content-box;
     padding-bottom: 18px;
 }
 html body.p-profiles-show .profile-content .activity .graph:not(.x34) > .line {
-    flex: 1 1 0;
+    flex: 0 1 24px;
+    width: 24px !important;
     min-width: 0;
-    width: auto !important;
     max-width: none !important;
     display: block;
     float: none;
@@ -5235,30 +5243,5 @@ select:not(#u):not(.c-filter-select) { width: auto !important; max-width: 100%; 
         content: "===";
         font: bold 20px var(--font-family) !important;
         width: 51px;
-    }
-}
-
-@media screen and (max-width: 1023px) {
-    .p-animes_collection-index.x1200 .cc-entries {
-        padding: 0  12px 0  4px;
-    }
-    ul.b-block_list {
-        height: auto !important;
-        text-align: left !important;
-        line-height: 30px;
-        font-size: 15px !important;
-    }
-    .b-collection-filters .b-block_list li.selected:before,
-    .b-collection-filters .block-list li:before,
-    .b-collection-filters .b-block_list li:before {
-        margin: 0  28px 2px 1px;
-        line-height: 30px;
-        font-size: 25px;
-    }
-    .b-block_list {
-        display: inline-block;
-        width: 100%;
-        text-align: center;
-        margin-top: 10px;
     }
 }

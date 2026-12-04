@@ -2035,7 +2035,7 @@ html body .activity .graph.bar.vertical:not(#u) {
    карточки в адаптивной сетке. Друзья и клубы остаются справа от графика.
    Сетку достижений под графиком из v2.0.1 убрали: под избранным в правой
    колонке оставалась ещё большая пустота. */
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 768px) {
     /* ряд 1: график | друзья/клубы; ряд 2: избранное сразу под более высокой колонкой */
     html body.p-profiles-show .profile-content > .cc-2 {
         display: grid;
@@ -2044,13 +2044,22 @@ html body .activity .graph.bar.vertical:not(#u) {
         row-gap: 20px;
         align-items: start;
     }
+    /* v2.0.5: «Время за контентом» — слева сверху, график активности — отдельной строкой на всю ширину профиля */
     html body.p-profiles-show .profile-content .c-column.c-left {
+        display: contents;
+    }
+    html body#profiles_show .profile-content > .cc-2 > .c-left > .lifetime {
         grid-column: 1;
         grid-row: 1;
-        float: none !important;
-        width: auto !important;
-        margin-right: 0 !important;
-        margin-bottom: 0 !important;
+        align-self: stretch;
+        margin: 0 !important;
+        box-sizing: border-box;
+    }
+    html body#profiles_show .profile-content > .cc-2 > .c-left > .activity {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin: 0 !important;
+        box-sizing: border-box;
     }
     html body.p-profiles-show .profile-content .c-column.c-right {
         display: contents;
@@ -2065,7 +2074,7 @@ html body .activity .graph.bar.vertical:not(#u) {
     }
     html body.p-profiles-show .profile-content .c-column.c-right > .block:has(.cc-favourites) {
         grid-column: 1 / -1;
-        grid-row: 2;
+        grid-row: 3;
         float: none;
         clear: none;
         width: auto;
@@ -2076,21 +2085,22 @@ html body .activity .graph.bar.vertical:not(#u) {
 }
 
 
-/* v2.0.4: график активности на всю ширину колонки, подписи по центру столбца */
+/* v2.0.5: график активности — столбики своей ширины, по центру блока; новые столбцы
+   добавляются от центра в обе стороны. Не растягиваются (у сайта ширина в % от ряда, здесь фиксированная) */
 html body.p-profiles-show .profile-content .activity .graph:not(.x34) {
     display: flex !important;
     flex-direction: row;
     flex-wrap: nowrap;
-    justify-content: stretch;
+    justify-content: center;
     align-items: stretch;
     width: 100%;
     box-sizing: content-box;
     padding-bottom: 18px;
 }
 html body.p-profiles-show .profile-content .activity .graph:not(.x34) > .line {
-    flex: 1 1 0;
+    flex: 0 1 24px;
+    width: 24px !important;
     min-width: 0;
-    width: auto !important;
     max-width: none !important;
     display: block;
     float: none;

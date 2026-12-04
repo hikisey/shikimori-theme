@@ -71,12 +71,14 @@ body.p-achievements.p-profiles img {
     overflow: hidden;
 }
 
-#profiles_show .b-achievement .c-image .inner {
+#profiles_show .b-achievement .c-image .inner,
+#profiles_show .cc-franchises .b-badge img {
     transition: 0s ease-out, transform .4s ease-out;
 }
 
 @media (hover: hover) and (pointer: fine) {
-    #profiles_show .b-achievement .c-image .inner:hover {
+    #profiles_show .b-achievement .c-image .inner:hover,
+    #profiles_show .cc-franchises .b-badge:hover img {
         transform: scale(1.1);
         transition: 0s ease-out, transform .4s ease-out;
     }
@@ -924,12 +926,14 @@ body.p-achievements.p-profiles .l-top_menu-v2 .submenu > a.active {
         display: inline-block;
         width: 100%; 
     }
-    #profiles_show .b-achievement .c-image .inner {
+    #profiles_show .b-achievement .c-image .inner,
+    #profiles_show .cc-franchises .b-badge img {
         transform: scale(1.065);
     }
 
     @media (hover: hover) and (pointer: fine) {
-        #profiles_show .b-achievement .c-image .inner:hover {
+        #profiles_show .b-achievement .c-image .inner:hover,
+        #profiles_show .cc-franchises .b-badge:hover img {
             transform: scale(1.15);
         }
     }
@@ -944,12 +948,18 @@ body.p-achievements.p-profiles .l-top_menu-v2 .submenu > a.active {
         padding: 2px;
         transition: 0s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
     }
+    /* франшизы: тот же контур и та же скорость, что у жанров (без padding, чтобы размер не менялся) */
+    #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
+        border-radius: 0.5rem;
+        box-shadow: 0 0 0 2px rgba(var(--glass), 0.6);
+        transition: 0s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
+    }
 
     @media (hover: hover) and (pointer: fine) {
         #profiles_show .achievements .c-column:nth-child(1) .cc-achievements .b-achievement:hover,
         #profiles_show .achievements .c-column:nth-child(2) .cc-achievements .b-achievement:hover,
         #profiles_show.p-profiles-show .achievements .cc-authors .b-achievement:hover,
-        body#profiles_show .cc-franchises .b-badge:hover img {
+        #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover {
             box-shadow: -20px 20px 0 -17px color-mix(in srgb, var(--tone-3e3e3e) 85%, transparent),
                20px -20px 0 -17px var(--tone-383838), 20px 20px 0 -20px rgba(var(--shade), 0.8),
                0 0 0 2px rgba(var(--shade), 0.8);
@@ -1270,19 +1280,20 @@ body.p-dialogs .b-options-floated {
     filter: none !important;
 }
 
-/* v2.0.4: франшизы в профиле — та же анимация, что у жанров и авторов */
+/* v2.0.5: франшизы в профиле — как у жанров и авторов (общие правила выше: зум .4s, контур .2s);
+   здесь только то, чего у франшиз нет в разметке: подпись поверх картинки.
+   Шикимори убирает title у ссылки и хранит его в original-title, поэтому подпись берётся из обоих */
 #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
     position: relative;
     overflow: hidden;
-    transition: 0s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
 }
 #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge img {
     display: block;
     width: 100%;
-    transition: 0s ease-out, transform .4s ease-out;
+    box-shadow: none;
+    filter: none;
 }
 #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge::after {
-    content: attr(title);
     position: absolute;
     left: 0;
     right: 0;
@@ -1292,53 +1303,40 @@ body.p-dialogs .b-options-floated {
     justify-content: space-around;
     align-items: center;
     width: 100%;
+    height: 20px;
     margin: 0 auto;
     padding: 8px;
     box-sizing: border-box;
+    overflow: hidden;
     background-color: color-mix(in srgb, var(--glass-deep) 50%, transparent);
     border-radius: 0 0 0.5rem 0.5rem;
     color: rgb(var(--text-strong));
     font-size: 11px;
     font-weight: 600;
-    line-height: 1.15;
+    line-height: 12px;
     text-align: center;
-    pointer-events: none;
-    opacity: 0;
-    height: 0;
-    overflow: hidden;
     text-overflow: clip;
+    text-shadow: 0 1px 3px rgba(var(--shade), 0.8);
     white-space: normal;
     word-break: break-word;
-    transition: 0s, padding 0.4s, opacity 0.4s, filter 0.4s, height 0.4s, border-radius 0.4s;
+    pointer-events: none;
+    opacity: 0;
+    transition: 0s, padding 0.4s, opacity 0.4s, filter 0.4s, height 0.4s;
 }
-@media screen and (min-width: 1024px) {
-    #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge img {
-        transform: scale(1.065);
-    }
+#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge[title]::after {
+    content: attr(title);
+}
+#profiles_show.p-profiles-show .achievements .cc-franchises .b-badge[original-title]::after {
+    content: attr(original-title);
 }
 @media (hover: hover) and (pointer: fine) {
-    #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover img,
-    body#profiles_show .cc-franchises .b-badge:hover img {
-        transform: scale(1.1);
-        box-shadow: none;
-        filter: none;
-    }
-    #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover {
-        box-shadow: -20px 20px 0 -17px color-mix(in srgb, var(--tone-3e3e3e) 85%, transparent),
-           20px -20px 0 -17px var(--tone-383838), 20px 20px 0 -20px rgba(var(--shade), 0.8),
-           0 0 0 2px rgba(var(--shade), 0.8);
-    }
     #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover::after {
         height: 100%;
         border-radius: 0.5rem;
         opacity: 1;
     }
-}
-@media screen and (min-width: 1024px) {
-    @media (hover: hover) and (pointer: fine) {
-        #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover img,
-        body#profiles_show .cc-franchises .b-badge:hover img {
-            transform: scale(1.15);
-        }
+    /* всплывающая подсказка сайта (tipsy) над карточкой не нужна: название уже на карточке */
+    body#profiles_show:has(.cc-franchises .b-badge:hover) .tipsy {
+        display: none !important;
     }
 }
