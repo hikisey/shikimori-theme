@@ -159,3 +159,18 @@
     text-decoration: none !important;
     color: rgba(var(--link), 1);
 }
+
+/* v2.0.4: общая длительность наведения для сеток маленьких аватарок
+   (друзья и клубы в профиле, участники клуба, «в избранном у») */
+@media (hover: hover) and (pointer: fine) {
+    html body {
+        --sg-avatar-hover-dur: 0.22s;
+    }
+    html body.p-profiles-show .cc-friends .b-user img,
+    html body.p-profiles-show .b-clubs .b-club .logo,
+    html body .b-clubs-menu .members .b-user img,
+    html body .b-clubs-menu .admin .b-user img,
+    html body .b-favoured .b-user.avatar img {
+        transition: transform var(--sg-avatar-hover-dur) ease, border-color var(--sg-avatar-hover-dur) ease;
+    }
+}
