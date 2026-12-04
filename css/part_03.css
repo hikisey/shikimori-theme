@@ -1,4 +1,4 @@
-/* shiki glass v2.0.8 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.0.9 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p3: ""; }
 
 @media screen and (min-width: 600px) and (max-width: 735px) {
@@ -1671,9 +1671,11 @@ body.p-achievements.p-profiles img {
 
 #profiles_show .b-achievement.is-badge .c-image,
 #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
-    border-radius: 14.5px;
+    --sg-clip-r: 14.5px;
+    border-radius: var(--sg-clip-r);
     overflow: hidden;
     isolation: isolate;
+    clip-path: inset(0 round var(--sg-clip-r));
 }
 
 #profiles_show .b-achievement .c-image .inner,
@@ -2546,9 +2548,11 @@ body.p-achievements.p-profiles .l-top_menu-v2 .submenu > a.active {
     }
     #profiles_show .b-achievement.is-badge .c-image,
     #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
-        border-radius: 0.5rem;
+        --sg-clip-r: 0.5rem;
+        border-radius: var(--sg-clip-r);
         overflow: hidden;
         isolation: isolate;
+        clip-path: inset(0 round var(--sg-clip-r));
     }
     #profiles_show .achievements .c-column:nth-child(1) .cc-achievements .b-achievement,
     #profiles_show .achievements .c-column:nth-child(2) .cc-achievements .b-achievement {
@@ -2558,19 +2562,23 @@ body.p-achievements.p-profiles .l-top_menu-v2 .submenu > a.active {
         transition: 0s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
     }
     #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
-        border-radius: 0.5rem;
-        box-shadow: 0 0 0 2px rgba(var(--glass), 0.6);
+        --sg-clip-r: 0.5rem;
+        border-radius: var(--sg-clip-r);
+        clip-path: inset(0 round var(--sg-clip-r));
+        box-shadow: inset 0 0 0 2px rgba(var(--glass), 0.6);
         transition: 0s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
     }
 
     @media (hover: hover) and (pointer: fine) {
         #profiles_show .achievements .c-column:nth-child(1) .cc-achievements .b-achievement:hover,
         #profiles_show .achievements .c-column:nth-child(2) .cc-achievements .b-achievement:hover,
-        #profiles_show.p-profiles-show .achievements .cc-authors .b-achievement:hover,
-        #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover {
+        #profiles_show.p-profiles-show .achievements .cc-authors .b-achievement:hover {
             box-shadow: -20px 20px 0 -17px color-mix(in srgb, var(--tone-3e3e3e) 85%, transparent),
                20px -20px 0 -17px var(--tone-383838), 20px 20px 0 -20px rgba(var(--shade), 0.8),
                0 0 0 2px rgba(var(--shade), 0.8);
+        }
+        #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover {
+            box-shadow: inset 0 0 0 2px rgba(var(--shade), 0.8);
         }
     }
 }
@@ -5112,37 +5120,4 @@ div.Ssylki-anime-v-1:hover::before {
     font-weight: bold;
     padding: 59% 0.15rem 0;
     border-radius: 0.25rem;
-}
-
-.Ssylki-anime-v-1 .Fon {
-    position: absolute;
-    display: grid;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    width: calc(100% - 4px);
-    height: calc(100% - 4px);
-    margin: auto;
-    border-radius: 0.2rem 0.2rem 0 0;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 6;
-    padding: 15px;
-    font-size: 20px;
-    line-height: 1.15;
-    overflow: hidden;
-    font-family: cursive;
-    background-color: var(--tone-1f1e1e);
-    color: #f58ebb;
-    text-shadow: 1px 0 2px rgba(var(--shade), 0.8), -1px 0 2px rgba(var(--shade), 0.8), 0 1px 2px rgba(var(--shade), 0.8), 0 -1px 2px rgba(var(--shade), 0.8);
-    pointer-events: none;
-    opacity: 0;
-    box-shadow: inset 0 0 15px 5px rgba(var(--shade), 0.5);
-    transition: opacity 0.4s ease, filter 0.4s ease, box-shadow 0.4s ease;
-}
-
-div.Ssylki-anime-v-1:hover .Fon {
-    opacity: 1;
 }
