@@ -33,6 +33,7 @@ pages/achievements.css
 pages/contests.css
 pages/forum.css
 pages/dashboard.css
+pages/year-review.css
 kits/custom-posters.css
 kits/about-kits.css
 layout/footer.css

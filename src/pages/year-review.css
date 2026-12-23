@@ -1,0 +1,585 @@
+/* ===== pages/year-review =====
+   «Итоги года» (общая страница и страница пользователя): стеклянные панели,
+   плитки, шкалы, SVG-графики, зимняя сцена и окно «Поделиться» */
+
+.p-year_reviews .b-year_review {
+    --yr-line: var(--plate-line);
+    --yr-panel: var(--plate-bg-strong);
+    --yr-grad: linear-gradient(135deg, color-mix(in srgb, var(--accent-dim) 80%, var(--glass-deep)) 0%, color-mix(in srgb, rgb(var(--accent)) 55%, var(--glass-deep)) 100%);
+}
+
+/* --- шапка-герой --- */
+
+.p-year_reviews .b-year_review .b-yr_hero {
+    background: radial-gradient(120% 140% at 50% 0%, rgba(var(--accent), .16) 0%, transparent 60%), var(--yr-panel);
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_hero-eyebrow,
+.p-year_reviews .b-year_review .b-yr_hero-lead {
+    color: rgba(var(--text-2), 1);
+    text-shadow: none;
+}
+
+.p-year_reviews .b-year_review .b-yr_hero-number {
+    background-image: linear-gradient(180deg, rgb(var(--accent)) 0%, var(--accent-dim) 100%);
+}
+
+.p-year_reviews .b-year_review .b-yr_hero-nav {
+    border-color: var(--yr-line);
+    background: var(--yr-panel);
+    color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_hero-nav.is-disabled {
+    color: rgba(var(--text-3), .85);
+}
+
+.p-year_reviews .b-year_review a.b-yr_night-credits {
+    color: rgba(var(--glass), .72);
+}
+
+.p-year_reviews .b-year_review .b-yr_hero-control {
+    border-color: var(--yr-line);
+    background: var(--yr-panel);
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_hero-error {
+    background: var(--glass-deep);
+    color: rgb(var(--small-rating));
+}
+
+/* --- секции и заголовки --- */
+
+.p-year_reviews .b-year_review .b-yr_section-head,
+.p-year_reviews .b-year_review .b-yr_computing {
+    border-top-color: rgba(var(--accent), .65);
+}
+
+.p-year_reviews .b-year_review .b-yr_section-index {
+    color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_section-title,
+.p-year_reviews .b-year_review .b-yr_block-title,
+.p-year_reviews .b-year_review .b-yr_share-title,
+.p-year_reviews .b-year_review .b-yr_computing-title {
+    color: rgba(var(--text-strong), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_section-hint,
+.p-year_reviews .b-year_review .b-yr_block-hint {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_nothing,
+.p-year_reviews .b-year_review .b-yr_computing-hint {
+    color: rgba(var(--text-3), 1);
+}
+
+/* --- плитки сообщества --- */
+
+.p-year_reviews .b-year_review .b-yr_tile {
+    background: var(--yr-panel);
+    box-shadow: inset 0 0 0 1px var(--yr-line), var(--plate-shadow-soft);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile.is-active {
+    box-shadow: inset 0 0 0 1px rgba(var(--accent), .75), 0 6px 20px -10px rgba(var(--accent), .65);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile:focus-visible {
+    box-shadow: 0 0 0 3px rgba(var(--accent), .35);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile-label {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile.is-active .b-yr_tile-label {
+    color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_tile-count {
+    color: rgba(var(--text-strong), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile-spark span {
+    background: rgba(var(--accent), .3);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile.is-active .b-yr_tile-spark span {
+    background: rgb(var(--accent));
+}
+
+/* --- панели и карточки --- */
+
+.p-year_reviews .b-year_review .b-yr_panel,
+.p-year_reviews .b-year_review .b-yr_gaps-columns,
+.p-year_reviews .b-year_review .b-yr_watched-fact,
+.p-year_reviews .b-year_review .b-yr_user-fact,
+.p-year_reviews .b-year_review .b-yr_user-compared,
+.p-year_reviews .b-year_review .b-yr_compare-row,
+.p-year_reviews .b-year_review .b-yr_taste-card,
+.p-year_reviews .b-year_review .b-yr_best-card {
+    background: var(--yr-panel);
+}
+
+.p-year_reviews .b-year_review .b-yr_panel,
+.p-year_reviews .b-year_review .b-yr_gaps-columns {
+    box-shadow: inset 0 0 0 1px var(--yr-line), var(--plate-shadow-soft);
+}
+
+.p-year_reviews .b-year_review .b-yr_section.is-finale {
+    background: radial-gradient(120% 140% at 50% 100%, rgba(var(--accent), .16) 0%, transparent 60%), var(--yr-panel);
+    box-shadow: inset 0 0 0 1px var(--yr-line), var(--plate-shadow-soft);
+}
+
+.p-year_reviews .b-year_review .b-yr_panel-head h4.b-yr_panel-title,
+.p-year_reviews .b-year_review .b-yr_panel-note {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review h4.b-yr_panel-title,
+.p-year_reviews .b-year_review .b-yr_months-title {
+    color: rgba(var(--text-2), 1);
+}
+
+/* --- переключатели --- */
+
+.p-year_reviews .b-year_review .b-yr_switch {
+    background: rgba(var(--glass), .55);
+    box-shadow: inset 0 0 0 1px var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_switch-thumb {
+    background: color-mix(in srgb, var(--glass-popup) 72%, rgb(var(--text)));
+    box-shadow: 0 1px 4px rgba(var(--shade), .35);
+}
+
+.p-year_reviews .b-year_review .b-yr_switch-option {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_switch-option.is-active {
+    color: rgb(var(--accent));
+}
+
+/* --- оценки, мнения, значки --- */
+
+.p-year_reviews .b-year_review .b-yr_rated-item + .b-yr_rated-item {
+    border-top-color: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_rated-rank,
+.p-year_reviews .b-year_review .b-yr_user-rank,
+.p-year_reviews .b-year_review .b-yr_bar-rank {
+    color: rgba(var(--text-3), .85);
+}
+
+.p-year_reviews .b-year_review li:first-child .b-yr_rated-rank,
+.p-year_reviews .b-year_review li:first-child .b-yr_user-rank,
+.p-year_reviews .b-year_review li:first-child .b-yr_bar-rank {
+    color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_rated-meta {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_rated-meta a {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_opinion.is-positive,
+.p-year_reviews .b-year_review .b-yr_stat.is-up {
+    background: rgba(var(--very-high-rating), .18);
+    color: rgb(var(--very-high-rating));
+}
+
+.p-year_reviews .b-year_review .b-yr_opinion.is-neutral {
+    background: var(--yr-line);
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_opinion.is-negative,
+.p-year_reviews .b-year_review .b-yr_stat.is-down {
+    background: rgba(var(--small-rating), .16);
+    color: rgb(var(--small-rating));
+}
+
+.p-year_reviews .b-year_review .b-yr_stat.is-comments {
+    background: rgba(var(--accent), .14);
+    color: rgb(var(--accent));
+}
+
+/* --- просмотрено --- */
+
+.p-year_reviews .b-year_review .b-yr_watched-main,
+.p-year_reviews .b-year_review .b-yr_overview-total,
+.p-year_reviews .b-year_review .b-yr_user-total {
+    background: var(--yr-grad);
+}
+
+.p-year_reviews .b-year_review .b-yr_watched-value,
+.p-year_reviews .b-year_review .b-yr_user-fact-value {
+    color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_watched-caption {
+    color: rgba(var(--text-2), 1);
+}
+
+/* --- пробелы между Шики и MAL --- */
+
+.p-year_reviews .b-year_review .b-yr_gaps-legend,
+.p-year_reviews .b-year_review .b-yr_eras-hint,
+.p-year_reviews .b-year_review .b-yr_eras-site {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_gap-diff,
+.p-year_reviews .b-year_review .b-yr_eras-percent {
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_gaps-key.is-shiki::before,
+.p-year_reviews .b-year_review .b-yr_gap-dot.is-shiki,
+.p-year_reviews .b-year_review .b-yr_eras-swatch.is-new {
+    background: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_gaps-key.is-mal::before,
+.p-year_reviews .b-year_review .b-yr_gap-dot.is-mal,
+.p-year_reviews .b-year_review .b-yr_eras-swatch.is-classic {
+    background: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_eras-swatch.is-recent {
+    background: var(--accent-warm);
+}
+
+.p-year_reviews .b-year_review .b-yr_gap-scale::before {
+    background: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_gap-link {
+    background: rgba(var(--accent), .35);
+}
+
+.p-year_reviews .b-year_review .b-yr_gap-dot {
+    border-color: rgb(var(--glass));
+}
+
+.p-year_reviews .b-year_review .b-yr_gap-values .is-shiki,
+.p-year_reviews .b-year_review .b-yr_eras-arc.is-new {
+    color: rgb(var(--accent));
+    stroke: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_gap-values .is-mal,
+.p-year_reviews .b-year_review .b-yr_eras-arc.is-classic {
+    color: rgba(var(--text-2), 1);
+    stroke: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_eras-arc.is-recent {
+    stroke: var(--accent-warm);
+}
+
+/* --- месяцы, обзор, полосы --- */
+
+.p-year_reviews .b-year_review .b-yr_months-plot {
+    border-bottom-color: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_months-bar {
+    background: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_months-value,
+.p-year_reviews .b-year_review .b-yr_bar-value {
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_months-label {
+    color: rgba(var(--text-3), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_bar-track,
+.p-year_reviews .b-year_review .b-yr_user-track,
+.p-year_reviews .b-year_review .b-yr_compare-track {
+    background: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_bar-fill,
+.p-year_reviews .b-year_review .b-yr_user-fill {
+    background: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_compare-fill {
+    background: linear-gradient(90deg, var(--accent-dim) 0%, rgb(var(--accent)) 100%);
+}
+
+.p-year_reviews .b-year_review .b-yr_months-column:focus-visible .b-yr_months-bar {
+    box-shadow: 0 0 0 2px rgba(var(--accent), .45);
+}
+
+.p-year_reviews .b-year_review .b-yr_months-column.is-hovered .b-yr_months-bar {
+    background: var(--accent-dim);
+}
+
+/* --- постеры, лента пользователя, эпохи, радар --- */
+
+.p-year_reviews .b-year_review .b-yr_poster-image,
+.p-year_reviews .b-year_review .b-yr_timeline-poster a,
+.p-year_reviews .b-year_review .b-yr_timeline-more,
+.p-year_reviews .b-year_review .b-yr_taste-poster,
+.p-year_reviews .b-year_review .b-yr_share-preview img {
+    background: rgba(var(--glass), .62);
+}
+
+.p-year_reviews .b-year_review .b-yr_timeline-more {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_poster-metric,
+.p-year_reviews .b-year_review .b-yr_timeline-hours,
+.p-year_reviews .b-year_review .b-yr_taste-label,
+.p-year_reviews .b-year_review .b-yr_taste-meta {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_timeline-score {
+    background: color-mix(in srgb, var(--glass-deep) 88%, transparent);
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_timeline-month::before {
+    border-color: rgb(var(--glass));
+    background: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_timeline-month::after {
+    border-left-color: rgba(var(--accent), .5);
+}
+
+.p-year_reviews .b-year_review .b-yr_eras-track {
+    stroke: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_eras-center {
+    fill: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_eras-center-label,
+.p-year_reviews .b-year_review .b-yr_radar-label {
+    fill: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_eras-item + .b-yr_eras-item {
+    border-top-color: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_radar-ring,
+.p-year_reviews .b-year_review .b-yr_radar-axis {
+    stroke: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_radar-shape {
+    fill: rgba(var(--accent), .22);
+    stroke: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_radar-dot {
+    fill: rgb(var(--accent));
+    stroke: rgb(var(--glass));
+}
+
+.p-year_reviews .b-year_review .b-yr_taste-name,
+.p-year_reviews .b-year_review .b-yr_best-title,
+.p-year_reviews .b-year_review .b-yr_user-fact-title {
+    color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_best-card {
+    border-color: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_best-type,
+.p-year_reviews .b-year_review .b-yr_user-fact-label,
+.p-year_reviews .b-year_review .b-yr_user-count,
+.p-year_reviews .b-year_review .b-yr_compare-median-label {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_user-fact-hint,
+.p-year_reviews .b-year_review .b-yr_share-hint,
+.p-year_reviews .b-year_review .b-yr_share-label {
+    color: rgba(var(--text-3), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_achievement-image {
+    border-color: rgba(var(--glass-light), .14) !important;
+}
+
+.p-year_reviews .b-year_review .b-yr_compare-row + .b-yr_compare-row {
+    margin-top: 10px;
+}
+
+.p-year_reviews .b-year_review .b-yr_compare-median {
+    border-bottom-color: rgba(var(--text-2), 1);
+}
+
+/* --- страница пользователя --- */
+
+.p-year_reviews .b-year_review .b-yr_user-identity {
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_user-share,
+.p-year_reviews .b-year_review .b-yr_user-sync-button {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    box-shadow: inset 0 0 0 1px rgba(var(--accent), .45);
+}
+
+.p-year_reviews .b-year_review .b-yr_user-site {
+    background: rgba(var(--glass-light), .08);
+    color: rgb(var(--accent));
+    box-shadow: inset 0 0 0 1px rgba(var(--accent), .5);
+}
+
+.p-year_reviews .b-year_review .b-yr_user-sync {
+    background: var(--yr-panel);
+    border-color: rgba(var(--accent), .4);
+    color: rgba(var(--text), 1);
+}
+
+/* --- окно «Поделиться» --- */
+
+.p-year_reviews .b-year_review .b-yr_share {
+    background: rgba(var(--shade), .62);
+}
+
+.p-year_reviews .b-year_review .b-yr_share-dialog {
+    background: color-mix(in srgb, var(--glass-deep) 96%, transparent);
+    box-shadow: inset 0 0 0 1px var(--yr-line), 0 20px 60px rgba(var(--shade), .5);
+}
+
+.p-year_reviews .b-year_review .b-yr_share-close {
+    background: rgba(var(--glass-light), .08);
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_share-link input {
+    background: rgba(var(--glass), .55);
+    box-shadow: inset 0 0 0 1px var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_share-copy {
+    background: var(--accent-dim);
+    color: rgb(var(--text-strong));
+}
+
+.p-year_reviews .b-year_review .b-yr_share-download {
+    background: transparent;
+    color: rgb(var(--accent));
+    box-shadow: inset 0 0 0 1px rgba(var(--accent), .55);
+}
+
+/* --- наведение и фокус (только устройства с курсором) --- */
+
+@media (hover: hover) and (pointer: fine) {
+    .p-year_reviews .b-year_review .b-yr_hero-nav:not(.is-disabled):hover {
+        border-color: var(--accent-dim);
+        background: var(--accent-dim);
+        color: rgb(var(--text-strong));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_hero-control:hover {
+        border-color: rgba(var(--accent), .7);
+    }
+
+    .p-year_reviews .b-year_review a.b-yr_night-credits:hover {
+        color: rgb(var(--accent-dim));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_tile:hover:not(.is-active) {
+        border-color: rgba(var(--accent), .5);
+        box-shadow: inset 0 0 0 1px rgba(var(--accent), .5), var(--plate-shadow-soft);
+        transform: none;
+    }
+
+    .p-year_reviews .b-year_review .b-yr_switch-option:hover:not(.is-active) {
+        color: rgba(var(--text), 1);
+    }
+
+    .p-year_reviews .b-year_review .b-yr_rated-meta a:hover {
+        color: rgb(var(--accent));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_stat.is-comments:hover {
+        background: var(--accent-dim);
+        color: rgb(var(--text-strong));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_bar:hover {
+        background: rgba(var(--glass-light), .06);
+    }
+
+    .p-year_reviews .b-year_review .b-yr_bar:hover .b-yr_bar-fill {
+        background: var(--accent-dim);
+    }
+
+    .p-year_reviews .b-year_review .b-yr_taste-card:hover .b-yr_taste-name,
+    .p-year_reviews .b-year_review .b-yr_user-fact.is-link:hover .b-yr_user-fact-title {
+        color: rgb(var(--accent));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_best-card:hover {
+        border-color: rgb(var(--accent));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_user-identity:hover {
+        color: rgb(var(--accent));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_user-share:hover,
+    .p-year_reviews .b-year_review .b-yr_user-sync-button:hover {
+        background: var(--btn-bg-hover);
+        color: var(--btn-text);
+    }
+
+    .p-year_reviews .b-year_review .b-yr_user-site:hover {
+        background: var(--accent-dim);
+        color: rgb(var(--text-strong));
+        box-shadow: inset 0 0 0 1px var(--accent-dim);
+    }
+
+    .p-year_reviews .b-year_review .b-yr_share-close:hover {
+        background: rgba(var(--accent), .18);
+        color: rgb(var(--accent));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_share-copy:hover {
+        background: var(--accent-hover);
+        color: rgb(var(--text-strong));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_share-download:hover {
+        background: var(--accent-dim);
+        color: rgb(var(--text-strong));
+        box-shadow: inset 0 0 0 1px var(--accent-dim);
+    }
+}
+
+/* ----- телефон и узкие экраны ----- */
+
+@media screen and (max-width: 767px) {
+    /* подпись медианы у самого левого края шкалы: 11px вместо 12px — не вылезает за экран */
+    .p-year_reviews .b-year_review .b-yr_compare-median-label {
+        font-size: 11px;
+    }
+}

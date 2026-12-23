@@ -13,6 +13,7 @@
     --plate-blur: blur(var(--glass-blur)); /* только для backdrop-filter; в -webkit-backdrop-filter всегда фиксированное значение */
     --plate-radius: 10px;
     --plate-radius-lg: 14px;
+    --plate-line: rgba(var(--glass-light), 0.12); /* тонкая рамка стеклянных панелей и карточек */
 
     /* заголовки .headline / .midheadline / .subheadline */
     --heading-radius: 13px;

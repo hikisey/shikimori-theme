@@ -1,5 +1,26 @@
-/* shiki glass v2.0.9 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.1.0 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p3: ""; }
+
+@media screen and (max-width: 767px) {
+    .b-block_list {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-top: 6px;
+        position: relative;
+        overflow: hidden;
+        height: 44px !important;
+    }
+    section.l-page.l-page aside.l-menu {
+        background-color: color-mix(in srgb, var(--glass-deep) 80%, transparent);
+    }
+    section.l-page aside.l-menu {
+        display: none;
+    }
+    .p-animes_collection-index.x1200 .cc-entries {
+        padding: 0 ;
+    }
+}
 
 @media screen and (min-width: 600px) and (max-width: 735px) {
     span.switcher.switcher.b-tooltipped.popularity,
@@ -4311,6 +4332,559 @@ html body .fc-user-sections .devise:not(#u) {
     transition: 0.2s all;
 }
 
+.p-year_reviews .b-year_review {
+    --yr-line: var(--plate-line);
+    --yr-panel: var(--plate-bg-strong);
+    --yr-grad: linear-gradient(135deg, color-mix(in srgb, var(--accent-dim) 80%, var(--glass-deep)) 0%, color-mix(in srgb, rgb(var(--accent)) 55%, var(--glass-deep)) 100%);
+}
+
+.p-year_reviews .b-year_review .b-yr_hero {
+    background: radial-gradient(120% 140% at 50% 0%, rgba(var(--accent), .16) 0%, transparent 60%), var(--yr-panel);
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_hero-eyebrow,
+.p-year_reviews .b-year_review .b-yr_hero-lead {
+    color: rgba(var(--text-2), 1);
+    text-shadow: none;
+}
+
+.p-year_reviews .b-year_review .b-yr_hero-number {
+    background-image: linear-gradient(180deg, rgb(var(--accent)) 0%, var(--accent-dim) 100%);
+}
+
+.p-year_reviews .b-year_review .b-yr_hero-nav {
+    border-color: var(--yr-line);
+    background: var(--yr-panel);
+    color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_hero-nav.is-disabled {
+    color: rgba(var(--text-3), .85);
+}
+
+.p-year_reviews .b-year_review a.b-yr_night-credits {
+    color: rgba(var(--glass), .72);
+}
+
+.p-year_reviews .b-year_review .b-yr_hero-control {
+    border-color: var(--yr-line);
+    background: var(--yr-panel);
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_hero-error {
+    background: var(--glass-deep);
+    color: rgb(var(--small-rating));
+}
+
+.p-year_reviews .b-year_review .b-yr_section-head,
+.p-year_reviews .b-year_review .b-yr_computing {
+    border-top-color: rgba(var(--accent), .65);
+}
+
+.p-year_reviews .b-year_review .b-yr_section-index {
+    color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_section-title,
+.p-year_reviews .b-year_review .b-yr_block-title,
+.p-year_reviews .b-year_review .b-yr_share-title,
+.p-year_reviews .b-year_review .b-yr_computing-title {
+    color: rgba(var(--text-strong), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_section-hint,
+.p-year_reviews .b-year_review .b-yr_block-hint {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_nothing,
+.p-year_reviews .b-year_review .b-yr_computing-hint {
+    color: rgba(var(--text-3), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile {
+    background: var(--yr-panel);
+    box-shadow: inset 0 0 0 1px var(--yr-line), var(--plate-shadow-soft);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile.is-active {
+    box-shadow: inset 0 0 0 1px rgba(var(--accent), .75), 0 6px 20px -10px rgba(var(--accent), .65);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile:focus-visible {
+    box-shadow: 0 0 0 3px rgba(var(--accent), .35);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile-label {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile.is-active .b-yr_tile-label {
+    color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_tile-count {
+    color: rgba(var(--text-strong), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile-spark span {
+    background: rgba(var(--accent), .3);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile.is-active .b-yr_tile-spark span {
+    background: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_panel,
+.p-year_reviews .b-year_review .b-yr_gaps-columns,
+.p-year_reviews .b-year_review .b-yr_watched-fact,
+.p-year_reviews .b-year_review .b-yr_user-fact,
+.p-year_reviews .b-year_review .b-yr_user-compared,
+.p-year_reviews .b-year_review .b-yr_compare-row,
+.p-year_reviews .b-year_review .b-yr_taste-card,
+.p-year_reviews .b-year_review .b-yr_best-card {
+    background: var(--yr-panel);
+}
+
+.p-year_reviews .b-year_review .b-yr_panel,
+.p-year_reviews .b-year_review .b-yr_gaps-columns {
+    box-shadow: inset 0 0 0 1px var(--yr-line), var(--plate-shadow-soft);
+}
+
+.p-year_reviews .b-year_review .b-yr_section.is-finale {
+    background: radial-gradient(120% 140% at 50% 100%, rgba(var(--accent), .16) 0%, transparent 60%), var(--yr-panel);
+    box-shadow: inset 0 0 0 1px var(--yr-line), var(--plate-shadow-soft);
+}
+
+.p-year_reviews .b-year_review .b-yr_panel-head h4.b-yr_panel-title,
+.p-year_reviews .b-year_review .b-yr_panel-note {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review h4.b-yr_panel-title,
+.p-year_reviews .b-year_review .b-yr_months-title {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_switch {
+    background: rgba(var(--glass), .55);
+    box-shadow: inset 0 0 0 1px var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_switch-thumb {
+    background: color-mix(in srgb, var(--glass-popup) 72%, rgb(var(--text)));
+    box-shadow: 0 1px 4px rgba(var(--shade), .35);
+}
+
+.p-year_reviews .b-year_review .b-yr_switch-option {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_switch-option.is-active {
+    color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_rated-item + .b-yr_rated-item {
+    border-top-color: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_rated-rank,
+.p-year_reviews .b-year_review .b-yr_user-rank,
+.p-year_reviews .b-year_review .b-yr_bar-rank {
+    color: rgba(var(--text-3), .85);
+}
+
+.p-year_reviews .b-year_review li:first-child .b-yr_rated-rank,
+.p-year_reviews .b-year_review li:first-child .b-yr_user-rank,
+.p-year_reviews .b-year_review li:first-child .b-yr_bar-rank {
+    color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_rated-meta {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_rated-meta a {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_opinion.is-positive,
+.p-year_reviews .b-year_review .b-yr_stat.is-up {
+    background: rgba(var(--very-high-rating), .18);
+    color: rgb(var(--very-high-rating));
+}
+
+.p-year_reviews .b-year_review .b-yr_opinion.is-neutral {
+    background: var(--yr-line);
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_opinion.is-negative,
+.p-year_reviews .b-year_review .b-yr_stat.is-down {
+    background: rgba(var(--small-rating), .16);
+    color: rgb(var(--small-rating));
+}
+
+.p-year_reviews .b-year_review .b-yr_stat.is-comments {
+    background: rgba(var(--accent), .14);
+    color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_watched-main,
+.p-year_reviews .b-year_review .b-yr_overview-total,
+.p-year_reviews .b-year_review .b-yr_user-total {
+    background: var(--yr-grad);
+}
+
+.p-year_reviews .b-year_review .b-yr_watched-value,
+.p-year_reviews .b-year_review .b-yr_user-fact-value {
+    color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_watched-caption {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_gaps-legend,
+.p-year_reviews .b-year_review .b-yr_eras-hint,
+.p-year_reviews .b-year_review .b-yr_eras-site {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_gap-diff,
+.p-year_reviews .b-year_review .b-yr_eras-percent {
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_gaps-key.is-shiki::before,
+.p-year_reviews .b-year_review .b-yr_gap-dot.is-shiki,
+.p-year_reviews .b-year_review .b-yr_eras-swatch.is-new {
+    background: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_gaps-key.is-mal::before,
+.p-year_reviews .b-year_review .b-yr_gap-dot.is-mal,
+.p-year_reviews .b-year_review .b-yr_eras-swatch.is-classic {
+    background: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_eras-swatch.is-recent {
+    background: var(--accent-warm);
+}
+
+.p-year_reviews .b-year_review .b-yr_gap-scale::before {
+    background: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_gap-link {
+    background: rgba(var(--accent), .35);
+}
+
+.p-year_reviews .b-year_review .b-yr_gap-dot {
+    border-color: rgb(var(--glass));
+}
+
+.p-year_reviews .b-year_review .b-yr_gap-values .is-shiki,
+.p-year_reviews .b-year_review .b-yr_eras-arc.is-new {
+    color: rgb(var(--accent));
+    stroke: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_gap-values .is-mal,
+.p-year_reviews .b-year_review .b-yr_eras-arc.is-classic {
+    color: rgba(var(--text-2), 1);
+    stroke: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_eras-arc.is-recent {
+    stroke: var(--accent-warm);
+}
+
+.p-year_reviews .b-year_review .b-yr_months-plot {
+    border-bottom-color: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_months-bar {
+    background: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_months-value,
+.p-year_reviews .b-year_review .b-yr_bar-value {
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_months-label {
+    color: rgba(var(--text-3), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_bar-track,
+.p-year_reviews .b-year_review .b-yr_user-track,
+.p-year_reviews .b-year_review .b-yr_compare-track {
+    background: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_bar-fill,
+.p-year_reviews .b-year_review .b-yr_user-fill {
+    background: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_compare-fill {
+    background: linear-gradient(90deg, var(--accent-dim) 0%, rgb(var(--accent)) 100%);
+}
+
+.p-year_reviews .b-year_review .b-yr_months-column:focus-visible .b-yr_months-bar {
+    box-shadow: 0 0 0 2px rgba(var(--accent), .45);
+}
+
+.p-year_reviews .b-year_review .b-yr_months-column.is-hovered .b-yr_months-bar {
+    background: var(--accent-dim);
+}
+
+.p-year_reviews .b-year_review .b-yr_poster-image,
+.p-year_reviews .b-year_review .b-yr_timeline-poster a,
+.p-year_reviews .b-year_review .b-yr_timeline-more,
+.p-year_reviews .b-year_review .b-yr_taste-poster,
+.p-year_reviews .b-year_review .b-yr_share-preview img {
+    background: rgba(var(--glass), .62);
+}
+
+.p-year_reviews .b-year_review .b-yr_timeline-more {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_poster-metric,
+.p-year_reviews .b-year_review .b-yr_timeline-hours,
+.p-year_reviews .b-year_review .b-yr_taste-label,
+.p-year_reviews .b-year_review .b-yr_taste-meta {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_timeline-score {
+    background: color-mix(in srgb, var(--glass-deep) 88%, transparent);
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_timeline-month::before {
+    border-color: rgb(var(--glass));
+    background: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_timeline-month::after {
+    border-left-color: rgba(var(--accent), .5);
+}
+
+.p-year_reviews .b-year_review .b-yr_eras-track {
+    stroke: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_eras-center {
+    fill: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_eras-center-label,
+.p-year_reviews .b-year_review .b-yr_radar-label {
+    fill: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_eras-item + .b-yr_eras-item {
+    border-top-color: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_radar-ring,
+.p-year_reviews .b-year_review .b-yr_radar-axis {
+    stroke: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_radar-shape {
+    fill: rgba(var(--accent), .22);
+    stroke: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_radar-dot {
+    fill: rgb(var(--accent));
+    stroke: rgb(var(--glass));
+}
+
+.p-year_reviews .b-year_review .b-yr_taste-name,
+.p-year_reviews .b-year_review .b-yr_best-title,
+.p-year_reviews .b-year_review .b-yr_user-fact-title {
+    color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_best-card {
+    border-color: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_best-type,
+.p-year_reviews .b-year_review .b-yr_user-fact-label,
+.p-year_reviews .b-year_review .b-yr_user-count,
+.p-year_reviews .b-year_review .b-yr_compare-median-label {
+    color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_user-fact-hint,
+.p-year_reviews .b-year_review .b-yr_share-hint,
+.p-year_reviews .b-year_review .b-yr_share-label {
+    color: rgba(var(--text-3), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_achievement-image {
+    border-color: rgba(var(--glass-light), .14) !important;
+}
+
+.p-year_reviews .b-year_review .b-yr_compare-row + .b-yr_compare-row {
+    margin-top: 10px;
+}
+
+.p-year_reviews .b-year_review .b-yr_compare-median {
+    border-bottom-color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_user-identity {
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_user-share,
+.p-year_reviews .b-year_review .b-yr_user-sync-button {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    box-shadow: inset 0 0 0 1px rgba(var(--accent), .45);
+}
+
+.p-year_reviews .b-year_review .b-yr_user-site {
+    background: rgba(var(--glass-light), .08);
+    color: rgb(var(--accent));
+    box-shadow: inset 0 0 0 1px rgba(var(--accent), .5);
+}
+
+.p-year_reviews .b-year_review .b-yr_user-sync {
+    background: var(--yr-panel);
+    border-color: rgba(var(--accent), .4);
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_share {
+    background: rgba(var(--shade), .62);
+}
+
+.p-year_reviews .b-year_review .b-yr_share-dialog {
+    background: color-mix(in srgb, var(--glass-deep) 96%, transparent);
+    box-shadow: inset 0 0 0 1px var(--yr-line), 0 20px 60px rgba(var(--shade), .5);
+}
+
+.p-year_reviews .b-year_review .b-yr_share-close {
+    background: rgba(var(--glass-light), .08);
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_share-link input {
+    background: rgba(var(--glass), .55);
+    box-shadow: inset 0 0 0 1px var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_share-copy {
+    background: var(--accent-dim);
+    color: rgb(var(--text-strong));
+}
+
+.p-year_reviews .b-year_review .b-yr_share-download {
+    background: transparent;
+    color: rgb(var(--accent));
+    box-shadow: inset 0 0 0 1px rgba(var(--accent), .55);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .p-year_reviews .b-year_review .b-yr_hero-nav:not(.is-disabled):hover {
+        border-color: var(--accent-dim);
+        background: var(--accent-dim);
+        color: rgb(var(--text-strong));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_hero-control:hover {
+        border-color: rgba(var(--accent), .7);
+    }
+
+    .p-year_reviews .b-year_review a.b-yr_night-credits:hover {
+        color: rgb(var(--accent-dim));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_tile:hover:not(.is-active) {
+        border-color: rgba(var(--accent), .5);
+        box-shadow: inset 0 0 0 1px rgba(var(--accent), .5), var(--plate-shadow-soft);
+        transform: none;
+    }
+
+    .p-year_reviews .b-year_review .b-yr_switch-option:hover:not(.is-active) {
+        color: rgba(var(--text), 1);
+    }
+
+    .p-year_reviews .b-year_review .b-yr_rated-meta a:hover {
+        color: rgb(var(--accent));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_stat.is-comments:hover {
+        background: var(--accent-dim);
+        color: rgb(var(--text-strong));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_bar:hover {
+        background: rgba(var(--glass-light), .06);
+    }
+
+    .p-year_reviews .b-year_review .b-yr_bar:hover .b-yr_bar-fill {
+        background: var(--accent-dim);
+    }
+
+    .p-year_reviews .b-year_review .b-yr_taste-card:hover .b-yr_taste-name,
+    .p-year_reviews .b-year_review .b-yr_user-fact.is-link:hover .b-yr_user-fact-title {
+        color: rgb(var(--accent));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_best-card:hover {
+        border-color: rgb(var(--accent));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_user-identity:hover {
+        color: rgb(var(--accent));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_user-share:hover,
+    .p-year_reviews .b-year_review .b-yr_user-sync-button:hover {
+        background: var(--btn-bg-hover);
+        color: var(--btn-text);
+    }
+
+    .p-year_reviews .b-year_review .b-yr_user-site:hover {
+        background: var(--accent-dim);
+        color: rgb(var(--text-strong));
+        box-shadow: inset 0 0 0 1px var(--accent-dim);
+    }
+
+    .p-year_reviews .b-year_review .b-yr_share-close:hover {
+        background: rgba(var(--accent), .18);
+        color: rgb(var(--accent));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_share-copy:hover {
+        background: var(--accent-hover);
+        color: rgb(var(--text-strong));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_share-download:hover {
+        background: var(--accent-dim);
+        color: rgb(var(--text-strong));
+        box-shadow: inset 0 0 0 1px var(--accent-dim);
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .p-year_reviews .b-year_review .b-yr_compare-median-label {
+        font-size: 11px;
+    }
+}
+
 .name-date a.name[title="morr"]::after,
 .name-date a.name[href*="/morr"]::after,
 .subheadline a[title="morr"]::after,
@@ -4491,633 +5065,4 @@ img[alt='morr'] {
     .about .Animes_Mangas .b-catalog_entry:hover > a .image-cutter::after {
         box-shadow: none;
     }
-}
-
-.about .Animes_Mangas .b-catalog_entry a .image-cutter::before {
-    content: "";
-    display: flex;
-    background: linear-gradient(1145deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
-    position: absolute;
-    background-size: 600%;
-    z-index: -1;
-    filter: blur(3px);
-    animation: glowing 20s linear infinite;
-    transition: opacity 0.4s ease-in-out;
-    left: -0.25rem;
-    right: -0.25rem;
-    top: -0.25rem;
-    padding-bottom: 0;
-    bottom: -3.15rem;
-    opacity: 0;
-}
-
-.about .Animes_Mangas .image-decor:hover .image-cutter::before {
-    opacity: 1;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .about .Animes_Mangas .b-catalog_entry .cover .image-decor:hover .image-cutter {
-        background: none;
-    }
-    .about .Animes_Mangas .b-catalog_entry .cover:hover {
-        box-shadow: none !important;
-        background: none !important;
-    }
-}
-
-@media screen and (min-width: 1px) {
-    .about .Razmer-v2-row-0 .Animes_Mangas .b-catalog_entry,
-    .about .Razmer-v2-row-0 .Animes_Mangas .b-catalog_entry:last-child {
-        width: calc(100% / 1) !important;
-    }
-}
-
-@media screen and (min-width: 600px) {
-    .about .Razmer-v2-row-0 .Animes_Mangas .b-catalog_entry,
-    .about .Razmer-v2-row-0 .Animes_Mangas .b-catalog_entry:last-child {
-        width: calc(100% / 2) !important;
-    }
-}
-
-@media screen and (min-width: 700px) {
-    .about .Razmer-v2-row-0 .Animes_Mangas .b-catalog_entry,
-    .about .Razmer-v2-row-0 .Animes_Mangas .b-catalog_entry:last-child {
-        width: calc(100% / 3) !important;
-    }
-}
-
-@media screen and (min-width: 1200px) {
-    .about .Razmer-v2-row-0 .Animes_Mangas .b-catalog_entry,
-    .about .Razmer-v2-row-0 .Animes_Mangas .b-catalog_entry:last-child {
-        width: calc(100% / 4) !important;
-    }
-}
-
-.about .Animes_Mangas-1 {
-    padding: 0.5rem 0 0.3rem 0;
-}
-
-.about .Razmer-v2-row-1 > .Animes_Mangas-1 .b-catalog_entry .cover .image-decor .image-cutter {
-    padding: 0 0 130%;
-}
-
-.about .Animes_Mangas-1 .title.left_aligned span {
-    margin-top: -1rem;
-}
-
-.about .Animes_Mangas-1 .b-catalog_entry .cover .image-decor .image-cutter {
-    position: relative;
-    overflow: visible;
-    pointer-events: none;
-}
-
-.about .Animes_Mangas-1 .b-catalog_entry .cover .image-decor,
-.about .Animes_Mangas-1 .b-catalog_entry .cover .title {
-    margin: 0 5px;
-}
-
-.about .Animes_Mangas-1 .b-catalog_entry .cover .image-decor {
-    border: solid 2px transparent;
-    border-bottom: none;
-    border-radius: 0.25rem 0.25rem 0 0;
-}
-
-.about .Animes_Mangas-1 .b-catalog_entry .cover .image-cutter img {
-    z-index: -1;
-    display: none;
-}
-
-.about .Animes_Mangas-1 .b-catalog_entry:hover > .cover .misc {
-    left: 1rem;
-    opacity: 1;
-}
-
-.about .Animes_Mangas-1 .b-catalog_entry .cover .misc span {
-    padding: 0.25rem;
-}
-
-.about .Animes_Mangas-1 .b-catalog_entry .image-decor:before {
-    z-index: 11;
-    opacity: 90%;
-}
-
-.about .Animes_Mangas-1 .b-catalog_entry .image-decor::after {
-    z-index: 12;
-}
-
-.about .Animes_Mangas-1 .b-catalog_entry a .image-cutter::after {
-    position: absolute;
-    content: "";
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 10;
-    border-radius: 0.2rem 0.2rem 0 0;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-    background-color: var(--tone-171616);
-    pointer-events: none;
-    filter: contrast(102%) grayscale(15%);
-    transition: box-shadow 0.4s ease;
-    -webkit-transition: box-shadow 0.4s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .about .Animes_Mangas-1 .b-catalog_entry:hover > a .image-cutter::after {
-        box-shadow: none;
-    }
-}
-
-.about .Animes_Mangas-1 .b-catalog_entry a .image-cutter::before {
-    content: "";
-    display: flex;
-    background: linear-gradient(1145deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
-    position: absolute;
-    background-size: 600%;
-    z-index: -1;
-    filter: blur(3px);
-    animation: glowing 20s linear infinite;
-    transition: opacity 0.4s ease-in-out;
-    left: -0.25rem;
-    right: -0.25rem;
-    top: -0.25rem;
-    padding-bottom: 0;
-    bottom: -3.15rem;
-    opacity: 0;
-}
-
-.about .Animes_Mangas-1 .image-decor:hover .image-cutter::before {
-    opacity: 1;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .about .Animes_Mangas-1 .b-catalog_entry .cover .image-decor:hover .image-cutter {
-        background: none;
-    }
-    .about .Animes_Mangas-1 .b-catalog_entry .cover:hover {
-        box-shadow: none !important;
-        background: none !important;
-    }
-}
-
-@media screen and (min-width: 150px) {
-    .about .Razmer-v2-row-1 .Animes_Mangas-1 .b-catalog_entry,
-    .about .Razmer-v2-row-1 .Animes_Mangas-1 .b-catalog_entry:last-child {
-        width: calc(100% / 1) !important;
-    }
-}
-
-@media screen and (min-width: 300px) {
-    .about .Razmer-v2-row-1 .Animes_Mangas-1 .b-catalog_entry,
-    .about .Razmer-v2-row-1 .Animes_Mangas-1 .b-catalog_entry:last-child {
-        width: calc(100% / 2) !important;
-    }
-}
-
-@media screen and (min-width: 350px) {
-    .about .Razmer-v2-row-1 .Animes_Mangas-1 .b-catalog_entry,
-    .about .Razmer-v2-row-1 .Animes_Mangas-1 .b-catalog_entry:last-child {
-        width: calc(100% / 3) !important;
-    }
-}
-
-@media screen and (min-width: 525px) {
-    .about .Razmer-v2-row-1 .Animes_Mangas-1 .b-catalog_entry,
-    .about .Razmer-v2-row-1 .Animes_Mangas-1 .b-catalog_entry:last-child {
-        width: calc(100% / 4) !important;
-    }
-}
-
-@media screen and (min-width: 767px) {
-    .about .Razmer-v2-row-1 .Animes_Mangas-1 .b-catalog_entry,
-    .about .Razmer-v2-row-1 .Animes_Mangas-1 .b-catalog_entry:last-child {
-        width: calc(100% / 5) !important;
-    }
-}
-
-@media screen and (min-width: 800px) {
-    .about .Razmer-v2-row-1 .Animes_Mangas-1 .b-catalog_entry,
-    .about .Razmer-v2-row-1 .Animes_Mangas-1 .b-catalog_entry:last-child {
-        width: calc(100% / 6) !important;
-    }
-}
-
-@media screen and (min-width: 1000px) {
-    .about .Razmer-v2-row-1 .Animes_Mangas-1 .b-catalog_entry,
-    .about .Razmer-v2-row-1 .Animes_Mangas-1 .b-catalog_entry:last-child {
-        width: calc(100% / 7) !important;
-
-    }
-}
-
-.Ssylki-anime-v-1-standard-blok-1 {
-    position: relative;
-    margin: 0;
-    text-align: center;
-}
-
-.Ssylki-anime-v-1-standard {
-    position: relative;
-    display: inline-flex;
-    vertical-align: top;
-    height: 100%;
-    padding: 0;
-    overflow: visible;
-    margin: 5px 0.5% 3.5rem 0.5%;
-}
-
-.Ssylki-anime-v-1-standard .b-link {
-    position: absolute;
-    display: flex;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    opacity: 1;
-    min-height: 2.5rem;
-    line-height: 1.45;
-    z-index: 1;
-    border-radius: 0.2rem 0.2rem 0 0;
-    background: none;
-    overflow: hidden;
-    transition: opacity 0.4s ease;
-    -webkit-transition: opacity 0.4s ease;
-}
-
-.Ssylki-anime-v-1-standard strong {
-    width: 100%;
-    border-radius: 0.25rem;
-    position: relative;
-    z-index: 5;
-    padding-bottom: 130%;
-    overflow: hidden;
-}
-
-div.Ssylki-anime-v-1-standard:hover .Evaluation-v1-standard {
-    opacity: 0;
-}
-
-.Ssylki-anime-v-1-standard .Evaluation-v1-standard {
-    position: absolute;
-    top: 0.9rem;
-    left: -0.5rem;
-    padding: 7px 10px;
-    border-radius: 0 5px 5px 0;
-    font-size: 14px;
-    line-height: 0.8;
-    pointer-events: none;
-    z-index: 8;
-    opacity: 90%;
-    text-align: center;
-    background: var(--tone-6e1515);
-    border-color: var(--tone-6e1515);
-    box-shadow: 0 1px 2px 0 rgba(var(--shade), 0.2196);
-    color: #d9c9e0;
-    text-shadow: 0 1px 2px rgba(var(--shade), 0.502);
-    transition: opacity 0.4s ease-in-out;
-}
-
-.Ssylki-anime-v-1-standard .Evaluation-v1-standard::before {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 0;
-    border: 6.6px solid transparent;
-    border-top-color: inherit;
-    border-left-width: 8px;
-    border-right-width: 0 ;
-    filter: brightness(0.6);
-    z-index: -1;
-}
-
-div.Ssylki-anime-v-1-standard:hover::before {
-    opacity: 1;
-}
-
-.Ssylki-anime-v-1-standard::before {
-    content: "";
-    background: linear-gradient(1145deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
-    position: absolute;
-    background-size: 600%;
-    z-index: -1;
-    filter: blur(3px);
-    animation: glowing 20s linear infinite;
-    transition: opacity 0.4s ease-in-out;
-    bottom: -3.15rem;
-    left: -0.1rem;
-    right: -0.1rem;
-    top: -0.1rem;
-    opacity: 0;
-    border-radius: 0.2rem;
-    margin: auto;
-    display: none;
-}
-
-.Ssylki-anime-v-1-standard > strong > a::before {
-    content: "";
-    position: absolute;
-    width: calc(100% - 4px);
-    height: calc(100% - 4px);
-    right: 0;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    filter: contrast(102%) grayscale(15%);
-    margin: auto;
-    background-color: var(--tone-151414);
-    background-repeat: no-repeat;
-    background-position: 50% 20%;
-    background-size: cover;
-    border-radius: 0.2rem 0.2rem 0 0;
-    transition: filter 0.4s ease, box-shadow 0.4s ease;
-}
-
-.Ssylki-anime-v-1-standard .Text-dno-ramka-standard {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 4;
-    margin: auto;
-    height: calc(100% + 3rem);
-    border: solid 2px transparent;
-    text-align: center;
-    display: grid;
-    align-items: center;
-    justify-content: center;
-    white-space: normal;
-    text-shadow: 1px 0 2px rgba(var(--shade), 0.8), -1px 0 2px rgba(var(--shade), 0.8), 0 1px 2px rgba(var(--shade), 0.8), 0 -1px 2px rgba(var(--shade), 0.8);
-    box-shadow: 0 2px 6px 0  rgba(var(--shade), 0.251);
-    background: rgba(var(--glass), 0.15);
-    line-height: 1.5;
-    font-size: 15px;
-    color: #cce0d1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-weight: bold;
-    padding: 129% 0.15rem 0;
-    border-radius: 0.25rem;
-}
-
-.Ssylki-anime-v-1-standard .Fon-standard {
-    position: absolute;
-    display: grid;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    width: calc(100% - 4px);
-    height: calc(100% - 4px);
-    margin: auto;
-    border-radius: 0.2rem 0.2rem 0 0;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 6;
-    padding: 0 10px;
-    font-size: 18px;
-    line-height: 1.15;
-    overflow: hidden;
-    font-family: cursive;
-    background-color: var(--tone-1f1e1e);
-    color: #f58ebb;
-    text-shadow: 1px 0 2px rgba(var(--shade), 0.8), -1px 0 2px rgba(var(--shade), 0.8), 0 1px 2px rgba(var(--shade), 0.8), 0 -1px 2px rgba(var(--shade), 0.8);
-    pointer-events: none;
-    opacity: 0;
-    box-shadow: inset 0 0 15px 5px rgba(var(--shade), 0.5);
-    transition: opacity 0.4s ease, filter 0.4s ease, box-shadow 0.4s ease;
-}
-
-div.Ssylki-anime-v-1-standard:hover .Fon-standard {
-    opacity: 1;
-}
-
-.Ssylki-anime-v-1-standard .Fon-standard::after {
-    position: absolute;
-    content: "";
-    background-image: url("//moe.shikimori.one/system/user_images/original/208335/1426717.jpg");
-    width: 100%;
-    height: 100%;
-    filter: blur(4px) contrast(105%) grayscale(50%);
-    box-shadow: inset 0 0 15px 5px rgba(var(--shade), 0.502);
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    border-radius: 0.2rem 0.2rem 0 0;
-    z-index: -1;
-}
-
-.Ssylki-anime-v-1-standard .progress-standard {
-    position: absolute;
-    z-index: 31;
-    right: 0.5rem;
-    bottom: 0.3rem;
-    font-weight: bold;
-    text-shadow: 1px 0 2px rgba(var(--shade), 0.8), -1px 0 2px rgba(var(--shade), 0.8), 0 1px 2px rgba(var(--shade), 0.8), 0 -1px 2px rgba(var(--shade), 0.8);
-    background: var(--tone-171616);
-    border-radius: 100rem;
-    width: 36px;
-    height: 36px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: solid 2px var(--tone-373737);
-    transform: rotateZ(-25deg);
-    opacity: 80%;
-    overflow: hidden;
-    transition: opacity 0.4s;
-    -webkit-transition: opacity 0.4s;
-    pointer-events: none;
-}
-
-div.Ssylki-anime-v-1-standard:hover .progress-standard {
-    opacity: 0;
-}
-
-@media screen and (min-width: 50px) {
-    .Ssylki-anime-v-1-standard {
-        width: calc(100% / 1 - 1 * 1%);
-    }
-}
-
-@media screen and (min-width: 300px) {
-    .Ssylki-anime-v-1-standard {
-        width: calc(100% / 2 - 1 * 1%);
-    }
-}
-
-@media screen and (min-width: 500px) {
-    .Ssylki-anime-v-1-standard {
-        width: calc(100% / 3 - 1 * 1%);
-    }
-}
-
-@media screen and (min-width: 680px) {
-    .Ssylki-anime-v-1-standard {
-        width: calc(100% / 5 - 1 * 1%);
-    }
-}
-
-@media screen and (min-width: 767px) {
-    .Ssylki-anime-v-1-standard {
-        width: calc(100% / 6 - 1 * 1%);
-    }
-}
-
-@media screen and (min-width: 1080px) {
-    .Ssylki-anime-v-1-standard {
-        width: calc(100% / 7 - 1 * 1%);
-    }
-}
-
-.Ssylki-anime-v-1-blok-1 {
-    position: relative;
-    margin: 0;
-    text-align: center;
-}
-
-.Ssylki-anime-v-1 {
-    position: relative;
-    display: inline-flex;
-    vertical-align: top;
-    height: 100%;
-    padding: 0;
-    overflow: visible;
-    margin: 5px 0.5% 3.5rem 0.5%;
-}
-
-.Ssylki-anime-v-1 .b-link {
-    position: absolute;
-    display: flex;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    opacity: 1;
-    min-height: 2.5rem;
-    line-height: 1.45;
-    z-index: 1;
-    border-radius: 0.2rem 0.2rem 0 0;
-    background: none;
-    overflow: hidden;
-    transition: opacity 0.4s ease;
-    -webkit-transition: opacity 0.4s ease;
-}
-
-.Ssylki-anime-v-1 strong {
-    width: 100%;
-    border-radius: 0.25rem;
-    position: relative;
-    z-index: 5;
-    padding-bottom: 60%;
-    overflow: hidden;
-}
-
-div.Ssylki-anime-v-1:hover .Evaluation-v1 {
-    opacity: 0;
-}
-
-.Ssylki-anime-v-1 .Evaluation-v1 {
-    position: absolute;
-    top: 0.9rem;
-    left: -0.5rem;
-    padding: 7px 10px;
-    border-radius: 0 5px 5px 0;
-    font-size: 14px;
-    line-height: 0.8;
-    pointer-events: none;
-    z-index: 8;
-    opacity: 90%;
-    text-align: center;
-    background: var(--tone-6e1515);
-    border-color: var(--tone-6e1515);
-    box-shadow: 0 1px 2px 0 rgba(var(--shade), 0.2196);
-    color: #d9c9e0;
-    text-shadow: 0 1px 2px rgba(var(--shade), 0.502);
-    transition: opacity 0.4s ease-in-out;
-}
-
-.Ssylki-anime-v-1 .Evaluation-v1::before {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 0;
-    border: 6.6px solid transparent;
-    border-top-color: inherit;
-    border-left-width: 8px;
-    border-right-width: 0 ;
-    filter: brightness(0.6);
-    z-index: -1;
-}
-
-div.Ssylki-anime-v-1:hover::before {
-    opacity: 1;
-}
-
-.Ssylki-anime-v-1::before {
-    content: "";
-    background: linear-gradient(1145deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
-    position: absolute;
-    background-size: 600%;
-    z-index: -1;
-    filter: blur(3px);
-    animation: glowing 20s linear infinite;
-    transition: opacity 0.4s ease-in-out;
-    bottom: -3.15rem;
-    left: -0.1rem;
-    right: -0.1rem;
-    top: -0.1rem;
-    opacity: 0;
-    border-radius: 0.2rem;
-    margin: auto;
-    display: none;
-}
-
-.Ssylki-anime-v-1 > strong > a::before {
-    content: "";
-    position: absolute;
-    width: calc(100% - 4px);
-    height: calc(100% - 4px);
-    right: 0;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    filter: contrast(102%) grayscale(15%);
-    margin: auto;
-    background-color: var(--tone-151414);
-    background-repeat: no-repeat;
-    background-position: 50% 20%;
-    background-size: cover;
-    border-radius: 0.2rem 0.2rem 0 0;
-    transition: filter 0.4s ease, box-shadow 0.4s ease;
-    box-shadow: inset 0 0 15px 5px rgba(var(--shade), 0.5);
-}
-
-.Ssylki-anime-v-1 .Text-dno-ramka {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 4;
-    margin: auto;
-    height: calc(100% + 3rem);
-    border: solid 2px transparent;
-    text-align: center;
-    display: grid;
-    align-items: center;
-    justify-content: center;
-    white-space: normal;
-    text-shadow: 1px 0 2px rgba(var(--shade), 0.8), -1px 0 2px rgba(var(--shade), 0.8), 0 1px 2px rgba(var(--shade), 0.8), 0 -1px 2px rgba(var(--shade), 0.8);
-    box-shadow: 0 2px 6px 0  rgba(var(--shade), 0.251);
-    background: rgba(var(--glass), 0.15);
-    line-height: 1.5;
-    font-size: 15px;
-    color: #cce0d1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-weight: bold;
-    padding: 59% 0.15rem 0;
-    border-radius: 0.25rem;
 }

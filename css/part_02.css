@@ -1,5 +1,24 @@
-/* shiki glass v2.0.9 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.1.0 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p2: ""; }
+
+.b-comment:hover header .hash {
+    color: rgba(var(--accent), var(--hundred)) !important;
+}
+
+.b-comment-info.b-comment {
+    color: rgba(var(--text-2), 0.75);
+}
+
+.b-log_entry a .id-label,
+.b-log_entry .link .id-label {
+    color: rgba(var(--accent), var(--hundred));
+    transition: var(--ease-base);
+}
+
+.b-log_entry a:hover .id-label,
+.b-log_entry .link:hover .id-label {
+    color: rgba(var(--accent), var(--hundred));
+}
 
 .b-comments .comments-collapser:after {
     content: '\f139';
@@ -5236,26 +5255,5 @@ select:not(#u):not(.c-filter-select) { width: auto !important; max-width: 100%; 
         width: 100%;
         text-align: center;
         margin-top: 10px;
-    }
-}
-
-@media screen and (max-width: 767px) {
-    .b-block_list {
-        display: block;
-        width: 100%;
-        text-align: center;
-        margin-top: 6px;
-        position: relative;
-        overflow: hidden;
-        height: 44px !important;
-    }
-    section.l-page.l-page aside.l-menu {
-        background-color: color-mix(in srgb, var(--glass-deep) 80%, transparent);
-    }
-    section.l-page aside.l-menu {
-        display: none;
-    }
-    .p-animes_collection-index.x1200 .cc-entries {
-        padding: 0 ;
     }
 }

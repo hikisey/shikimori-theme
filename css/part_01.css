@@ -1,4 +1,4 @@
-/* shiki glass v2.0.9 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.1.0 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p1: ""; }
 
 html {
@@ -13,14 +13,14 @@ html {
 
         --bg-color: var(--page-bg, 75, 95, 123);
         --bg-color-mobile: var(--page-bg-mobile, 62, 74, 92);
-        --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.9/themes/moon/bg.webp");
-        --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.9/themes/moon/bg_m.webp");
+        --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.1.0/themes/moon/bg.webp");
+        --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.1.0/themes/moon/bg_m.webp");
         --bg-zoom: 1;
         --bg-blur: 0px;
         --bg-blur-mobile: 1.5px;
         --bg-dim: .4;
         --bg-brightness-mobile: .9;
-        --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.0.9/themes/moon/banner.webp");
+        --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.1.0/themes/moon/banner.webp");
         --profile-banner-height: 300px;
         --profile-banner-height-mobile: 170px;
         --profile-banner-position: center;
@@ -210,6 +210,7 @@ html[data-color-mode=light] {
     --plate-blur: blur(var(--glass-blur));
     --plate-radius: 10px;
     --plate-radius-lg: 14px;
+    --plate-line: rgba(var(--glass-light), 0.12);
 
     --heading-radius: 13px;
     --heading-height: 28px;
@@ -690,6 +691,20 @@ a.b-mention.bubbled-processed {
 .b-nothing_here {
     line-height: 40px !important;
     color: rgba(var(--text-2), var(--hundred)) !important;
+}
+
+.b-warning.is-background {
+    background: rgba(var(--small-rating), .14);
+    border: 1px solid rgba(var(--small-rating), .28);
+    border-radius: var(--plate-radius);
+}
+
+.b-warning .warning {
+    color: rgb(var(--small-rating));
+}
+
+.b-warning .hint {
+    color: rgba(var(--text-2), var(--hundred));
 }
 
 .item-mobile {
@@ -5507,23 +5522,4 @@ a.b-link.bubbled-processed {
     position: relative;
     width: 55px;
     left: -3px;
-}
-
-.b-comment:hover header .hash {
-    color: rgba(var(--accent), var(--hundred)) !important;
-}
-
-.b-comment-info.b-comment {
-    color: rgba(var(--text-2), 0.75);
-}
-
-.b-log_entry a .id-label,
-.b-log_entry .link .id-label {
-    color: rgba(var(--accent), var(--hundred));
-    transition: var(--ease-base);
-}
-
-.b-log_entry a:hover .id-label,
-.b-log_entry .link:hover .id-label {
-    color: rgba(var(--accent), var(--hundred));
 }

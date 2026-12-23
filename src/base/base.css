@@ -300,6 +300,22 @@ a.b-mention.bubbled-processed {
     color: rgba(var(--text-2), var(--hundred)) !important;
 }
 
+/* общие предупреждения сайта (.b-warning): тёмная подложка вместо светло-розовой,
+   чтобы новые страницы и формы не приносили белые плашки */
+.b-warning.is-background {
+    background: rgba(var(--small-rating), .14);
+    border: 1px solid rgba(var(--small-rating), .28);
+    border-radius: var(--plate-radius);
+}
+
+.b-warning .warning {
+    color: rgb(var(--small-rating));
+}
+
+.b-warning .hint {
+    color: rgba(var(--text-2), var(--hundred));
+}
+
 .item-mobile {
     margin-top: -4px;
 }
