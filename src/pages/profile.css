@@ -2119,8 +2119,12 @@ html body.p-profiles-show .profile-content .activity .graph:not(.x34) > .line .x
 html body.p-profiles-show .block:has(.cc-favourites) > .subheadline {
     text-align: center;
 }
+/* v2.2.1: ссылка — flex, иначе (block при absolute) текст с line-height: 1 из headings.css
+   прижимается к верху плашки и висит выше центра */
 html body.p-profiles-show .block:has(.cc-favourites) > .subheadline > a {
-    display: inline-block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
 }
 
