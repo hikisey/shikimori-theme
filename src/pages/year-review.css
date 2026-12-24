@@ -105,12 +105,9 @@
     color: rgba(var(--text-strong), 1);
 }
 
-.p-year_reviews .b-year_review .b-yr_tile-spark span {
-    background: rgba(var(--accent), .3);
-}
-
-.p-year_reviews .b-year_review .b-yr_tile.is-active .b-yr_tile-spark span {
-    background: rgb(var(--accent));
+/* график в плитке скрыт: ряд мелких квадратиков выглядел как артефакт */
+.p-year_reviews .b-year_review .b-yr_tile-spark {
+    display: none;
 }
 
 /* --- панели и карточки --- */

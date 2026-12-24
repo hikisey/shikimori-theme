@@ -55,8 +55,9 @@
 2. сборка: `python3 tools/build.py --version X.Y.Z` (подвал «shiki glass vX.Y.Z»). 4 части ≤ 155 КБ: на .io только 4 первых `@import` и ~230 КБ на файл, подробности — в docs/ARCHITECTURE.md, «пределы импорта шикимори».
 3. проверки: `tools/quick_check.py` без ошибок + полная регрессия (см. выше).
 4. заменить старый тег на новый в `site.css`, `README.md` и `src/tokens/palette.css` (обои и баннер темы по умолчанию), пересобрать `python3 tools/build.py --version X.Y.Z`, затем `python3 tools/build_themes.py` (перезапишет `themes/*/site.css` с новым тегом и раздел тем в README); если число частей изменилось — заменить весь список строк (и метки `--sg-pN` в блоке-индикаторе `site.css`).
-5. commit → push в `main` → тег `vX.Y.Z` → GitHub release с описанием на русском.
-6. проверить, что `raw.githubusercontent.com/Hikisey/shikimori-theme/vX.Y.Z/css/part_NN.css` (все 4) и `site.css` отдают 200 и совпадают с репозиторием.
+5. commit → push в `main` → тег `vX.Y.Z`.
+6. проверить, что `raw.githubusercontent.com/Hikisey/shikimori-theme/vX.Y.Z/css/part_NN.css` (все 4) и `site.css` отдают 200 и совпадают с репозиторием; если GitHub ещё отдаёт 404, подождать и прогреть адреса (прогреть нужно и обои/баннер темы по умолчанию).
+7. сбросить кеш импорта Шикимори (`/tests/reset_styles_cache`) и проверить реальный импорт в аккаунте: `--theme-version` равен `X.Y.Z`, `--sg-p1…--sg-p4` пустые (все части загрузились), стили новой страницы применились. только после этого публиковать GitHub release с описанием на русском.
 
 почему 4 части: shikimori.io подключает только 4 первых `@import` и остальные молча пропускает (на rip ограничения нет, проверено предпросмотром: 7 импортов, ~600 КБ); раньше было ~6; 5-й и дальше «не удаётся импортировать» с любого хоста (v1.3.3 — raw, v1.3.4 — jsDelivr). и файл ~231 КБ не импортировался (v1.2.21). подробнее — docs/ARCHITECTURE.md.
 
