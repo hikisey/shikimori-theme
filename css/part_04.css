@@ -1,5 +1,251 @@
-/* shiki glass v2.1.4 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.0 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p4: ""; }
+
+@media (hover: hover) and (pointer: fine) {
+    .p-year_reviews .b-year_review .b-yr_hero-nav:not(.is-disabled):hover {
+        border-color: var(--accent-dim);
+        background: var(--accent-dim);
+        color: rgb(var(--text-strong));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_hero-control:hover {
+        border-color: rgba(var(--accent), .7);
+    }
+
+    .p-year_reviews .b-year_review a.b-yr_night-credits:hover {
+        color: rgb(var(--accent-dim));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_tile:hover:not(.is-active) {
+        border-color: rgba(var(--accent), .5);
+        box-shadow: inset 0 0 0 1px rgba(var(--accent), .5), var(--plate-shadow-soft);
+        transform: none;
+    }
+
+    .p-year_reviews .b-year_review .b-yr_switch-option:hover:not(.is-active) {
+        color: rgba(var(--text), 1);
+    }
+
+    .p-year_reviews .b-year_review .b-yr_rated-meta a:hover {
+        color: rgb(var(--accent));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_stat.is-comments:hover {
+        background: var(--accent-dim);
+        color: rgb(var(--text-strong));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_bar:hover {
+        background: rgba(var(--glass-light), .06);
+    }
+
+    .p-year_reviews .b-year_review .b-yr_bar:hover .b-yr_bar-fill {
+        background: var(--accent-dim);
+    }
+
+    .p-year_reviews .b-year_review .b-yr_taste-card:hover .b-yr_taste-name,
+    .p-year_reviews .b-year_review .b-yr_user-fact.is-link:hover .b-yr_user-fact-title {
+        color: rgb(var(--accent));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_best-card:hover {
+        border-color: rgb(var(--accent));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_user-identity:hover {
+        color: rgb(var(--accent));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_user-share:hover,
+    .p-year_reviews .b-year_review .b-yr_user-sync-button:hover {
+        background: var(--btn-bg-hover);
+        color: var(--btn-text);
+    }
+
+    .p-year_reviews .b-year_review .b-yr_user-site:hover {
+        background: var(--accent-dim);
+        color: rgb(var(--text-strong));
+        box-shadow: inset 0 0 0 1px var(--accent-dim);
+    }
+
+    .p-year_reviews .b-year_review .b-yr_share-close:hover {
+        background: rgba(var(--accent), .18);
+        color: rgb(var(--accent));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_share-copy:hover {
+        background: var(--accent-hover);
+        color: rgb(var(--text-strong));
+    }
+
+    .p-year_reviews .b-year_review .b-yr_share-download:hover {
+        background: var(--accent-dim);
+        color: rgb(var(--text-strong));
+        box-shadow: inset 0 0 0 1px var(--accent-dim);
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .p-year_reviews .b-year_review .b-yr_compare-median-label {
+        font-size: 11px;
+    }
+}
+
+.name-date a.name[title="morr"]::after,
+.name-date a.name[href*="/morr"]::after,
+.subheadline a[title="morr"]::after,
+.name-date a.name[title="EngiNier"]::after,
+.name-date a.name[href*="/EngiNier"]::after,
+.subheadline a[title="EngiNier"]::after,
+.name-date a.name[title="Cosmo+%E2%98%AD"]:after,
+.name-date a.name[href*="/Cosmo+%E2%98%AD"]:after,
+.subheadline a[title="Cosmo+%E2%98%AD"]:after {
+    position: absolute;
+    font-size: 11px;
+    width: 50px;
+    line-height: 23px;
+    margin-top: 0;
+    text-align: center;
+    margin-left: 0;
+    color: rgba(var(--text-strong), 1);
+    background: rgba(var(--time-empty), 1) !important;
+    border-radius: 9px;
+    box-shadow: 0 0 5px color-mix(in srgb, var(--glass-shadow) 20%, transparent);
+    z-index: 2;
+    opacity:0;
+    transition: 0.2s;
+}
+
+.name-date a.name[title="morr"]:hover:after,
+.name-date a.name[href*="/morr"]:hover:after,
+.subheadline a[title="morr"]:hover:after,
+.name-date a.name[title="EngiNier"]:hover:after,
+.name-date a.name[href*="/EngiNier"]:hover:after,
+.subheadline a[title="EngiNier"]:hover:after,
+.name-date a.name[title="Cosmo+%E2%98%AD"]:hover:after,
+.name-date a.name[href*="/Cosmo+%E2%98%AD"]:hover:after,
+.subheadline a[title="Cosmo+%E2%98%AD"]:hover:after {
+        width: 120px;
+        margin-left: 10px;
+    opacity: 1;
+}
+
+.name-date a.name[title="morr"]:hover:after,
+.name-date a.name[href*="/morr"]:hover:after,
+.subheadline a[title="morr"]:hover:after {
+    content: "Big Boss";
+}
+
+img[alt='morr'] {
+    border: 2px solid #ffad007a !important;
+}
+
+.b-topic > .inner header img[alt="morr"] {
+    border: 2px solid rgba(183, 139, 82, 0.9)!important;
+
+}
+
+.b-catalog_entry > .cover .image-cutter {
+    background: var(--custom-image, none) center top / cover;
+}
+.b-catalog_entry > .cover .image-cutter img {
+    opacity: var(--show-default, 1);
+}
+
+[href*="characters/99661-"] {
+    --show-default: 0;
+    --custom-image: url("https://i.pinimg.com/736x/0e/22/2e/0e222e48f108015c047824155679b0ec.jpg");
+}
+
+[href*="characters/165743-"] {
+    --show-default: 0;
+    --custom-image: url("https://i.pinimg.com/736x/7e/31/44/7e314431b46844f22b1584314f671642.jpg");
+}
+
+@media screen and (min-width: 50px) {
+    .about .b-catalog_entry .cover {
+        margin: 5px 5px 1rem;
+        padding: 5px;
+        border-radius: 0.7rem;
+        pointer-events: all;
+        background: linear-gradient(transparent 0 , rgba(var(--glass), 0.25)) !important;
+        box-shadow: 0 2px 6px 2px rgba(var(--shade), 0.1882);
+        -webkit-transition: box-shadow 0.25s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .about .b-catalog_entry .cover:hover {
+            border-radius: 0.6rem;
+            background: linear-gradient(transparent 0 , rgba(var(--glass), 0.35)) !important;
+        }
+    }
+}
+
+.Ssylki-anime span,
+.Ssylki-anime-v-1 span,
+.Ssylki-anime-v-1-standard span,
+.Ssylki-Characters span {
+    display: none;
+}
+
+.Ssylki-anime .b-link,
+.Ssylki-anime-v-1 .b-link,
+.Ssylki-anime-v-1-standard .b-link,
+.Ssylki-Characters .b-link {
+    font-size: 0;
+}
+
+.about .Animes_Mangas {
+    padding: 0.5rem 0 0.2rem 0;
+}
+
+.about .Razmer-v2-row-0 > .Animes_Mangas .b-catalog_entry .cover .image-decor .image-cutter {
+    padding: 0 0 57.5%;
+}
+
+.about .Animes_Mangas .title.left_aligned span {
+    margin-top: -0.45rem;
+}
+
+.about .Animes_Mangas .b-catalog_entry .cover .image-decor .image-cutter {
+    position: relative;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.about .Animes_Mangas .b-catalog_entry .cover .image-decor,
+.about .Animes_Mangas .b-catalog_entry .cover .title {
+    margin: 0 5px;
+}
+
+.about .Animes_Mangas .b-catalog_entry .cover .image-decor {
+    border: solid 2px transparent;
+    border-bottom: none;
+    border-radius: 0.25rem 0.25rem 0 0;
+}
+
+.about .Animes_Mangas .b-catalog_entry .cover .image-cutter img {
+    z-index: -1;
+    display: none;
+}
+
+.about .Animes_Mangas .b-catalog_entry:hover > .cover .misc {
+    left: 1rem;
+    opacity: 1;
+}
+
+.about .Animes_Mangas .b-catalog_entry .cover .misc span {
+    padding: 0.25rem;
+}
+
+.about .Animes_Mangas .b-catalog_entry .image-decor:before {
+    z-index: 11;
+    opacity: 90%;
+}
+
+.about .Animes_Mangas .b-catalog_entry .image-decor::after {
+    z-index: 12;
+}
 
 .about .Animes_Mangas .b-catalog_entry a .image-cutter::after {
     position: absolute;
@@ -1347,7 +1593,7 @@ div.Ssylki-anime:hover .Text-2 {
 
 :root {
     --theme-name: "shiki glass";
-    --theme-version: "2.1.4";
+    --theme-version: "2.2.0";
 }
 
 .l-footer:before {
