@@ -1,4 +1,4 @@
-/* shiki glass v2.2.1 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.2 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p2: ""; }
 
 .b-comment:hover header .hash {
@@ -3752,6 +3752,28 @@ html body.p-profiles-show .cc-favourites .c-column .image-cutter img:not(#u) {
     }
 }
 
+@media (hover: hover) and (pointer: fine) {
+    .p-profiles .profile-head .c-history .entry {
+        position: relative;
+    }
+    .p-profiles .profile-head .c-history .entry:hover {
+        transform: translateY(-4px);
+        box-shadow: inset 0 0 0 1px rgba(var(--accent), .28),
+            0 10px 20px color-mix(in srgb, var(--glass-shadow) 40%, transparent);
+        transition: transform var(--ease-fast), background-color .2s ease,
+            box-shadow .2s ease, border-radius .2s ease;
+    }
+    .p-profiles .profile-head .c-history .entry:hover > a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        height: 9px;
+        background: transparent;
+    }
+}
+
 .b-db_entry-note .name-container .note .relation,
 .b-db_entry-note .name-container .note .additional {
     color: rgba(var(--text-2), 1) !important;
@@ -5194,37 +5216,4 @@ body.p-profiles-edit .block.edit-page > form.simple_form.b-form:last-child {
 .b-collection_search .field input {
     border: 0 solid rgba(var(--glass), 0.4);
     background-color: var(--plate-bg) !important;
-}
-
-.p-studios .studio .animes .num,
-.p-studios .studio .years .num {
-    color: rgba(var(--text), 1);
-}
-
-.b-collection_search .field input::-webkit-input-placeholder {
-    color: color-mix(in srgb, var(--glass-shadow) 60%, transparent);
-}
-
-.b-header_filters .filter-line a.current {
-    color: rgba(var(--link), var(--hundred)) !important;
-}
-
-.x1200 .menu-slide-outer.x199 .l-menu,
-.menu-slide-outer.x199 .l-menu,
-.x1200 .menu-slide-outer.x240 .l-menu,
-.menu-slide-outer.x240 .l-menu {
-    width: 22.00%;
-}
-
-.l-menu .ongoing .misc .value,
-span.studio {
-    color: rgba(var(--text), var(--hundred));
-}
-
-.b-collection_search .b-catalog_entry {
-    transform: scale(1.03);
-}
-
-.p-animes_collection-index.x1200 .cc-entries {
-    margin-top: 4px;
 }
