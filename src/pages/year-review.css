@@ -163,6 +163,13 @@
     color: rgb(var(--accent));
 }
 
+/* общее button:active даёт квадратную тень и сжатие на прозрачной кнопке */
+.p-year_reviews .b-year_review .b-yr_switch-option:active {
+    transform: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+}
+
 /* --- оценки, мнения, значки --- */
 
 .p-year_reviews .b-year_review .b-yr_rated-item + .b-yr_rated-item {
