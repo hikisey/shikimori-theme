@@ -157,17 +157,19 @@
 
 .p-year_reviews .b-year_review .b-yr_switch-option {
     color: rgba(var(--text-2), 1);
+    transition: transform .22s var(--ease-out), color .25s;
 }
 
 .p-year_reviews .b-year_review .b-yr_switch-option.is-active {
     color: rgb(var(--accent));
 }
 
-/* общее button:active даёт квадратную тень и сжатие на прозрачной кнопке */
+/* тактильное нажатие: текст мягко «проваливается», без квадратной тени */
 .p-year_reviews .b-year_review .b-yr_switch-option:active {
-    transform: none !important;
+    transform: translateY(1px) scale(.94) !important;
     filter: none !important;
     box-shadow: none !important;
+    transition-duration: .07s;
 }
 
 /* --- оценки, мнения, значки --- */
