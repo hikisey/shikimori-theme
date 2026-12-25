@@ -1,4 +1,4 @@
-/* shiki glass v2.2.3 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.4 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p2: ""; }
 
 .b-comment:hover header .hash {
@@ -4846,7 +4846,7 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
     color: rgb(var(--accent));
 }
 .tag-chip.assigned {
-    background: color-mix(in srgb, var(--accent) 28%, transparent);
+    background: color-mix(in srgb, rgb(var(--accent)) 28%, transparent);
     border-color: rgba(var(--accent), .55);
     color: rgb(var(--text-strong));
 }
@@ -4854,7 +4854,7 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
     .tag-chip:hover,
     .tag-chip.add-tag-chip:hover,
     .tag-chip.toggleable:hover {
-        background: color-mix(in srgb, var(--accent) 22%, transparent);
+        background: color-mix(in srgb, rgb(var(--accent)) 22%, transparent);
         border-color: rgba(var(--accent), .6);
         color: rgb(var(--accent));
     }
@@ -4893,7 +4893,7 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 .b-custom_list_popup .popup-buttons .b-button,
 .b-add_tag_popup .create-new-tag-trigger,
 .b-custom_list_popup .create-new-tag-trigger {
-    background: color-mix(in srgb, var(--accent) 40%, transparent);
+    background: color-mix(in srgb, rgb(var(--accent)) 40%, transparent);
     border: 1px solid rgba(var(--accent), .55);
     color: rgb(var(--text-strong));
     box-shadow: none;
@@ -4909,7 +4909,7 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
     .b-custom_list_popup .btn-rip-save:hover,
     .b-add_tag_popup .create-new-tag-trigger:hover,
     .b-custom_list_popup .create-new-tag-trigger:hover {
-        background: color-mix(in srgb, var(--accent) 40%, transparent);
+        background: color-mix(in srgb, rgb(var(--accent)) 40%, transparent);
         transform: none;
         box-shadow: none;
     }
@@ -4922,6 +4922,89 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
     interpolate-size: allow-keywords;
     transition: height .35s ease;
     overflow: hidden;
+}
+
+.b-account_dialog.b-play_info_dialog.b-add_tag_dialog {
+    background: color-mix(in srgb, var(--glass-deep) 90%, transparent);
+    box-shadow: var(--plate-shadow-strong);
+    border: 1px solid rgba(var(--glass-light), .08);
+    backdrop-filter: var(--plate-blur);
+    -webkit-backdrop-filter: blur(5px);
+}
+.b-account_dialog.b-play_info_dialog.b-add_tag_dialog .add-tag-hint {
+    color: rgb(var(--text-2));
+}
+.b-account_dialog.b-play_info_dialog.b-add_tag_dialog .play-info-heading h3 {
+    color: rgb(var(--text-strong)) !important;
+}
+.b-account_dialog.b-play_info_dialog.b-add_tag_dialog .close {
+    color: rgb(var(--text-2));
+}
+.b-account_dialog.b-play_info_dialog.b-add_tag_dialog .tag-chip.toggleable:not(.assigned) {
+    background: color-mix(in srgb, var(--glass-deep) 72%, transparent);
+    border-color: rgba(var(--glass-light), .14);
+    color: rgb(var(--text-2));
+}
+@media (hover: hover) and (pointer: fine) {
+    .b-account_dialog.b-play_info_dialog.b-add_tag_dialog .tag-chip.toggleable:not(.assigned):hover {
+        background: color-mix(in srgb, rgb(var(--accent)) 22%, transparent);
+        border-color: rgba(var(--accent), .6);
+        color: rgb(var(--accent));
+    }
+}
+.b-account_dialog.b-play_info_dialog.b-add_tag_dialog .dialog-buttons .btn-primary.done {
+    background: color-mix(in srgb, rgb(var(--accent)) 40%, transparent);
+    border: 1px solid rgba(var(--accent), .55);
+    color: rgb(var(--text-strong));
+}
+@media (hover: hover) and (pointer: fine) {
+    .b-account_dialog.b-play_info_dialog.b-add_tag_dialog .dialog-buttons .btn-primary.done:hover {
+        background: color-mix(in srgb, rgb(var(--accent)) 52%, transparent) !important;
+        color: rgb(var(--text-strong)) !important;
+    }
+}
+
+.b-scores_stats .b-scores_stats-unknown {
+    color: rgb(var(--text-2));
+}
+.b-scores_stats .b-scores_stats-unknown > input:not(#u) {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+}
+.b-scores_stats .b-scores_stats-unknown .knob {
+    background: color-mix(in srgb, var(--glass-deep) 78%, transparent);
+    box-shadow: inset 0 0 0 1px rgba(var(--glass-light), .18);
+    transition: background-color .15s, box-shadow .15s;
+}
+.b-scores_stats .b-scores_stats-unknown .knob::after {
+    background: rgb(var(--text-2));
+    box-shadow: none;
+}
+.b-scores_stats .b-scores_stats-unknown input:checked + .knob {
+    background: rgb(var(--accent));
+    box-shadow: inset 0 0 0 1px rgba(var(--glass-light), .25);
+}
+.b-scores_stats .b-scores_stats-unknown input:checked + .knob::after {
+    background: rgb(var(--text-strong));
+}
+.b-scores_stats .b-scores_stats-unknown input:focus-visible + .knob {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+    .b-scores_stats .b-scores_stats-unknown:hover {
+        color: rgb(var(--accent));
+    }
+    .b-scores_stats .b-scores_stats-unknown:hover .caption {
+        color: rgb(var(--accent));
+    }
+    .b-scores_stats .b-scores_stats-unknown:hover .knob {
+        box-shadow: inset 0 0 0 1px rgba(var(--accent), .55);
+    }
 }
 
 .b-form input[type="submit"],
@@ -5118,102 +5201,4 @@ a.start.b-button,
 
 body.p-profiles-edit .tipsy.tipsy-s {
     transform: translateY(calc(100% + 38px));
-}
-
-body.p-profiles-edit .tipsy.tipsy-s .tipsy-arrow.tipsy-arrow {
-    top: 0 !important; bottom: auto !important;
-    transform: rotate(180deg);
-}
-
-.oauth a:is(.yandex,.google,.google_oauth2,[href*="auth/yandex"],[href*="auth/google"])>*:not(._),
-.oauth a:is(.yandex,.google,.google_oauth2,[href*="auth/yandex"],[href*="auth/google"]):not(._)::before {
-    filter: brightness(1.12) saturate(1.1) !important;
-}
-
-@media screen and (max-width: 767px) {
-    .profile-actions .mail:before,
-    .profile-actions .talk:before,
-    .profile-actions .fav-remove:before,
-    .profile-actions .ban:before,
-    .profile-actions .fav-add:before,
-    .profile-actions .settings:before,
-    .profile-actions .ignore-add:before,
-    .profile-actions .ignore-remove:before {
-        font-size: 30px !important;
-    }
-    .block.edit-page.misc .c-column {
-        width: 100%;
-    }
-    .l-page > div > header.head,
-    .l-page > div > .pagination,
-    .p-profiles .profile-head .c-brief header.head,
-    html body#profiles_show .profile-content .c-left .lifetime,
-    html body#profiles_show .profile-content .c-left .activity,
-    .c-about .b-entry-info,
-    .c-description .b-text_with_paragraphs,
-    body.p-profiles-edit .l-content .block:not(.block .block),
-    body.p-user_preferences .l-content .block:not(.block .block) {
-        background: var(--glass-bg) !important;
-        backdrop-filter: var(--glass-filter);
-        -webkit-backdrop-filter: blur(5px) saturate(110%);
-        border: var(--glass-border);
-        border-radius: var(--plate-radius-lg);
-        box-sizing: border-box;
-    }
-    body.p-profiles-edit .l-content .block:not(.block .block),
-    body.p-user_preferences .l-content .block:not(.block .block) {
-        padding: 10px 12px !important;
-    }
-}
-
-@media (hover: none) and (pointer: coarse) {
-    .p-profiles-edit .account .oauth a:hover,
-    .p-profiles-edit .account .oauth .b-link_button:hover {
-        border-color: rgba(var(--glass-light), .12) !important;
-        background: rgba(var(--glass), .95) !important;
-        transform: none;
-        box-shadow: 0 4px 14px color-mix(in srgb, var(--glass-shadow) 50%, transparent);
-    }
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .p-profiles-edit .list .profile-action a:not(.b-button):hover {
-        color: rgba(var(--link), 1) !important;
-        box-shadow: none !important;
-        background: none !important;
-    }
-}
-.b-edit_styles .editor-container > .buttons:not(.m15) { display: none !important; }
-
-.b-form input[type="submit"],
-.b-button {
-    line-height: 13px;
-}
-
-body.p-profiles-edit .block.edit-page > form.simple_form.b-form:last-child {
-    padding-bottom: 24px;
-}
-
-.b-block_list li {
-    color: rgba(var(--text), 1);
-    transition: 0.1s ease-out, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s;
-    font-family: var(--font-family);
-}
-
-.b-block_list li a {
-    color: rgba(var(--text-2), 1);
-}
-
-.p-animes_collection-index .pagination .link {
-    color: rgba(var(--accent), 1);
-}
-
-.p-animes_collection-index .pagination .link.disabled {
-    color: rgba(var(--text), 1);
-}
-
-.b-collection_search .field input {
-    border: 0 solid rgba(var(--glass), 0.4);
-    background-color: var(--plate-bg) !important;
 }

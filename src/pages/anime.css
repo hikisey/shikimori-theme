@@ -1117,7 +1117,8 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
     color: rgb(var(--accent));
 }
 .tag-chip.assigned {
-    background: color-mix(in srgb, var(--accent) 28%, transparent);
+    /* rgb() вокруг --accent: без него color-mix невалиден и декларация отбрасывается */
+    background: color-mix(in srgb, rgb(var(--accent)) 28%, transparent);
     border-color: rgba(var(--accent), .55);
     color: rgb(var(--text-strong));
 }
@@ -1125,7 +1126,7 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
     .tag-chip:hover,
     .tag-chip.add-tag-chip:hover,
     .tag-chip.toggleable:hover {
-        background: color-mix(in srgb, var(--accent) 22%, transparent);
+        background: color-mix(in srgb, rgb(var(--accent)) 22%, transparent);
         border-color: rgba(var(--accent), .6);
         color: rgb(var(--accent));
     }
@@ -1164,7 +1165,8 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 .b-custom_list_popup .popup-buttons .b-button,
 .b-add_tag_popup .create-new-tag-trigger,
 .b-custom_list_popup .create-new-tag-trigger {
-    background: color-mix(in srgb, var(--accent) 40%, transparent);
+    /* rgb() вокруг --accent: без него color-mix невалиден и декларация отбрасывается */
+    background: color-mix(in srgb, rgb(var(--accent)) 40%, transparent);
     border: 1px solid rgba(var(--accent), .55);
     color: rgb(var(--text-strong));
     box-shadow: none;
@@ -1180,7 +1182,7 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
     .b-custom_list_popup .btn-rip-save:hover,
     .b-add_tag_popup .create-new-tag-trigger:hover,
     .b-custom_list_popup .create-new-tag-trigger:hover {
-        background: color-mix(in srgb, var(--accent) 40%, transparent);
+        background: color-mix(in srgb, rgb(var(--accent)) 40%, transparent);
         transform: none;
         box-shadow: none;
     }
@@ -1196,4 +1198,103 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
     interpolate-size: allow-keywords;
     transition: height .35s ease;
     overflow: hidden;
+}
+
+/* v2.2.4: окно «Добавить тэг» на shikimori.rip — тёмное стекло вместо белого.
+   На rip это .b-account_dialog.b-play_info_dialog.b-add_tag_dialog, а не .b-add_tag_popup
+   (последний — разметка shikimori.io): окно оставалось белым, светлый текст темы на нём
+   не читался, тег-чипы внутри красит правило сайта с тем же полным префиксом — берём его. */
+.b-account_dialog.b-play_info_dialog.b-add_tag_dialog {
+    background: color-mix(in srgb, var(--glass-deep) 90%, transparent);
+    box-shadow: var(--plate-shadow-strong);
+    border: 1px solid rgba(var(--glass-light), .08);
+    backdrop-filter: var(--plate-blur);
+    -webkit-backdrop-filter: blur(5px);
+}
+.b-account_dialog.b-play_info_dialog.b-add_tag_dialog .add-tag-hint {
+    color: rgb(var(--text-2));
+}
+/* заголовок «Добавить тэг»: сайт красит h3 тёмным под белое окно (rgb(34,51,68))
+   и почему-то перебивает даже общий h3 !important из colors.css — берём той же
+   специфичностью и важностью */
+.b-account_dialog.b-play_info_dialog.b-add_tag_dialog .play-info-heading h3 {
+    color: rgb(var(--text-strong)) !important;
+}
+.b-account_dialog.b-play_info_dialog.b-add_tag_dialog .close {
+    color: rgb(var(--text-2));
+}
+.b-account_dialog.b-play_info_dialog.b-add_tag_dialog .tag-chip.toggleable:not(.assigned) {
+    background: color-mix(in srgb, var(--glass-deep) 72%, transparent);
+    border-color: rgba(var(--glass-light), .14);
+    color: rgb(var(--text-2));
+}
+@media (hover: hover) and (pointer: fine) {
+    .b-account_dialog.b-play_info_dialog.b-add_tag_dialog .tag-chip.toggleable:not(.assigned):hover {
+        background: color-mix(in srgb, rgb(var(--accent)) 22%, transparent);
+        border-color: rgba(var(--accent), .6);
+        color: rgb(var(--accent));
+    }
+}
+/* кнопка «Готово»: сайт делал её прозрачной с белым текстом — на белом окне она
+   пропадала; теперь акцент, как у кнопок окна на shikimori.io. !important в hover —
+   общий button:hover из late.css тоже с !important, перебиваем специфичностью */
+.b-account_dialog.b-play_info_dialog.b-add_tag_dialog .dialog-buttons .btn-primary.done {
+    background: color-mix(in srgb, rgb(var(--accent)) 40%, transparent);
+    border: 1px solid rgba(var(--accent), .55);
+    color: rgb(var(--text-strong));
+}
+@media (hover: hover) and (pointer: fine) {
+    .b-account_dialog.b-play_info_dialog.b-add_tag_dialog .dialog-buttons .btn-primary.done:hover {
+        background: color-mix(in srgb, rgb(var(--accent)) 52%, transparent) !important;
+        color: rgb(var(--text-strong)) !important;
+    }
+}
+
+/* v2.2.4: «Оценки людей» — переключатель «Учитывать не указавших возраст».
+   Сайт красит подписи под белое окно (rgb(90,102,115), при наведении ещё темнее —
+   rgb(17,34,51)), а трек переключателя — светло-серым. На тёмном стекле подпись
+   не читалась и пропадала при наведении; переводим на токены темы. */
+.b-scores_stats .b-scores_stats-unknown {
+    color: rgb(var(--text-2));
+}
+/* скрытый чекбокс: общий стиль темы (html input[type="checkbox"]:not(#u))
+   растягивал его до 18px и возвращал в поток — из-за этого трек съезжал вправо */
+.b-scores_stats .b-scores_stats-unknown > input:not(#u) {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+}
+.b-scores_stats .b-scores_stats-unknown .knob {
+    background: color-mix(in srgb, var(--glass-deep) 78%, transparent);
+    box-shadow: inset 0 0 0 1px rgba(var(--glass-light), .18);
+    transition: background-color .15s, box-shadow .15s;
+}
+.b-scores_stats .b-scores_stats-unknown .knob::after {
+    background: rgb(var(--text-2));
+    box-shadow: none;
+}
+.b-scores_stats .b-scores_stats-unknown input:checked + .knob {
+    background: rgb(var(--accent));
+    box-shadow: inset 0 0 0 1px rgba(var(--glass-light), .25);
+}
+.b-scores_stats .b-scores_stats-unknown input:checked + .knob::after {
+    background: rgb(var(--text-strong));
+}
+.b-scores_stats .b-scores_stats-unknown input:focus-visible + .knob {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+    .b-scores_stats .b-scores_stats-unknown:hover {
+        color: rgb(var(--accent));
+    }
+    .b-scores_stats .b-scores_stats-unknown:hover .caption {
+        color: rgb(var(--accent));
+    }
+    .b-scores_stats .b-scores_stats-unknown:hover .knob {
+        box-shadow: inset 0 0 0 1px rgba(var(--accent), .55);
+    }
 }

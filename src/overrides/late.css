@@ -3831,7 +3831,8 @@ html {
 .b-custom_list_popup .popup-buttons .b-button,
 .b-add_tag_popup .create-new-tag-trigger,
 .b-custom_list_popup .create-new-tag-trigger {
-    background: color-mix(in srgb, var(--accent) 40%, transparent) !important;
+    /* rgb() вокруг --accent: без него color-mix невалиден и декларация отбрасывается */
+    background: color-mix(in srgb, rgb(var(--accent)) 40%, transparent) !important;
     border: 1px solid rgba(var(--accent), .55) !important;
     color: rgb(var(--text-strong)) !important;
     box-shadow: none !important;
@@ -3847,7 +3848,7 @@ html {
     .b-custom_list_popup .popup-buttons .b-button:hover,
     .b-add_tag_popup .create-new-tag-trigger:hover,
     .b-custom_list_popup .create-new-tag-trigger:hover {
-        background: color-mix(in srgb, var(--accent) 52%, transparent) !important;
+        background: color-mix(in srgb, rgb(var(--accent)) 52%, transparent) !important;
         transform: none !important;
         box-shadow: none !important;
     }
