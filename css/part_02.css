@@ -1,4 +1,4 @@
-/* shiki glass v2.2.4 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.5 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p2: ""; }
 
 .b-comment:hover header .hash {
@@ -1468,6 +1468,16 @@ form.simple_form.b-form:is(.new_club, .edit_club):last-child {
 .b-stats_bar.manga .bar .second {
     background: rgba(var(--manga-inprocess), 1);
     background: color-mix(in srgb, rgb(var(--manga-inprocess)) 52%, rgb(var(--shade)));
+    opacity: 1;
+}
+
+.b-stats_bar.visual_novel .bar .first {
+    background: color-mix(in srgb, rgb(var(--anime-complete)) 88%, rgb(var(--shade)));
+    opacity: 1;
+}
+
+.b-stats_bar.visual_novel .bar .second {
+    background: color-mix(in srgb, rgb(var(--anime-inprocess)) 52%, rgb(var(--shade)));
     opacity: 1;
 }
 
@@ -3500,104 +3510,6 @@ html body.p-profiles-show .cc-favourites .c-column .image-cutter img:not(#u) {
     object-fit: cover;
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .p-profiles-show .cc-favourites .c-column.b-catalog_entry {
-        position: relative;
-    }
-    .p-profiles-show .cc-favourites .c-column.b-catalog_entry::before {
-        transition: opacity 0.28s ease;
-    }
-    .p-profiles-show .cc-favourites a.cover {
-        position: relative;
-        overflow: hidden;
-        container-type: inline-size;
-    }
-    .p-profiles-show .cc-favourites a.cover:not(:has(.title))::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 2;
-        height: 2.2em;
-        background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
-        box-shadow: inset 0 -18px 22px rgba(0, 0, 0, 0.35);
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity 0.28s ease;
-    }
-    .p-profiles-show .cc-favourites a.cover:not(:has(.title)):hover::before {
-        opacity: 1;
-    }
-    .p-profiles-show .cc-favourites a.cover .title,
-    .p-profiles-show .cc-favourites a.cover:not(:has(.title))::after {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 3;
-        display: block;
-        overflow: hidden;
-        box-sizing: border-box;
-        margin: 0;
-        padding: 8px 8px 7px;
-        color: #fff !important;
-        font-size: 12px;
-        font-weight: 600;
-        line-height: 1.3;
-        white-space: nowrap;
-        text-align: left;
-        text-decoration: none;
-        pointer-events: none;
-        opacity: 0;
-        background: none;
-        filter: none !important;
-        -webkit-filter: none !important;
-        backface-visibility: hidden;
-        -webkit-backface-visibility: hidden;
-        transform: translate3d(0, 0, 0);
-        transition: none;
-    }
-    .p-profiles-show .cc-favourites a.cover .title {
-        background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
-        box-shadow: inset 0 -18px 22px rgba(0, 0, 0, 0.35);
-        container-type: inline-size;
-        transition: opacity 0.28s ease;
-    }
-    .p-profiles-show .cc-favourites a.cover:not(:has(.title))::after {
-        content: attr(title);
-        width: max-content;
-        max-width: none;
-        right: auto;
-    }
-    .p-profiles-show .cc-favourites a.cover:hover .title,
-    .p-profiles-show .cc-favourites a.cover:not(:has(.title)):hover::after {
-        opacity: 1;
-    }
-    .p-profiles-show .cc-favourites a.cover:hover .title > span {
-        display: inline-block;
-        will-change: transform;
-        backface-visibility: hidden;
-        -webkit-backface-visibility: hidden;
-        filter: none !important;
-        transition: none;
-        animation: fav-marquee max(1.2s, calc((100cqw + 80px) / 90px * 1s)) linear infinite alternate;
-    }
-    .p-profiles-show .cc-favourites a.cover:not(:has(.title)):hover::after {
-        will-change: transform;
-        animation: fav-marquee-attr max(1.2s, calc((100cqw + 80px) / 90px * 1s)) linear infinite alternate;
-    }
-}
-
-@keyframes fav-marquee {
-    0%, 12% { transform: translate3d(0, 0, 0); }
-    88%, 100% { transform: translate3d(min(0px, calc(100cqw - 100%)), 0, 0); }
-}
-@keyframes fav-marquee-attr {
-    0%, 12% { transform: translate3d(0, 0, 0); }
-    88%, 100% { transform: translate3d(min(0px, calc(100cqw - 100%)), 0, 0); }
-}
-
 @media screen and (min-width: 1024px) {
     html body.p-profiles-show .profile-content > .cc-2 {
         display: block;
@@ -3771,6 +3683,14 @@ html body.p-profiles-show .cc-favourites .c-column .image-cutter img:not(#u) {
         top: 100%;
         height: 9px;
         background: transparent;
+    }
+}
+
+@media (max-resolution: 1.5dppx) {
+    html body.p-profiles-show .cc-favourites .c-column:nth-child(n):has(.user_rates-minified):not(#u) {
+        flex: 0 0 96px;
+        width: 96px;
+        max-width: 96px;
     }
 }
 
@@ -5201,4 +5121,85 @@ a.start.b-button,
 
 body.p-profiles-edit .tipsy.tipsy-s {
     transform: translateY(calc(100% + 38px));
+}
+
+body.p-profiles-edit .tipsy.tipsy-s .tipsy-arrow.tipsy-arrow {
+    top: 0 !important; bottom: auto !important;
+    transform: rotate(180deg);
+}
+
+.oauth a:is(.yandex,.google,.google_oauth2,[href*="auth/yandex"],[href*="auth/google"])>*:not(._),
+.oauth a:is(.yandex,.google,.google_oauth2,[href*="auth/yandex"],[href*="auth/google"]):not(._)::before {
+    filter: brightness(1.12) saturate(1.1) !important;
+}
+
+@media screen and (max-width: 767px) {
+    .profile-actions .mail:before,
+    .profile-actions .talk:before,
+    .profile-actions .fav-remove:before,
+    .profile-actions .ban:before,
+    .profile-actions .fav-add:before,
+    .profile-actions .settings:before,
+    .profile-actions .ignore-add:before,
+    .profile-actions .ignore-remove:before {
+        font-size: 30px !important;
+    }
+    .block.edit-page.misc .c-column {
+        width: 100%;
+    }
+    .l-page > div > header.head,
+    .l-page > div > .pagination,
+    .p-profiles .profile-head .c-brief header.head,
+    html body#profiles_show .profile-content .c-left .lifetime,
+    html body#profiles_show .profile-content .c-left .activity,
+    .c-about .b-entry-info,
+    .c-description .b-text_with_paragraphs,
+    body.p-profiles-edit .l-content .block:not(.block .block),
+    body.p-user_preferences .l-content .block:not(.block .block) {
+        background: var(--glass-bg) !important;
+        backdrop-filter: var(--glass-filter);
+        -webkit-backdrop-filter: blur(5px) saturate(110%);
+        border: var(--glass-border);
+        border-radius: var(--plate-radius-lg);
+        box-sizing: border-box;
+    }
+    body.p-profiles-edit .l-content .block:not(.block .block),
+    body.p-user_preferences .l-content .block:not(.block .block) {
+        padding: 10px 12px !important;
+    }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .p-profiles-edit .account .oauth a:hover,
+    .p-profiles-edit .account .oauth .b-link_button:hover {
+        border-color: rgba(var(--glass-light), .12) !important;
+        background: rgba(var(--glass), .95) !important;
+        transform: none;
+        box-shadow: 0 4px 14px color-mix(in srgb, var(--glass-shadow) 50%, transparent);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .p-profiles-edit .list .profile-action a:not(.b-button):hover {
+        color: rgba(var(--link), 1) !important;
+        box-shadow: none !important;
+        background: none !important;
+    }
+}
+.b-edit_styles .editor-container > .buttons:not(.m15) { display: none !important; }
+
+.b-form input[type="submit"],
+.b-button {
+    line-height: 13px;
+}
+
+body.p-profiles-edit .block.edit-page > form.simple_form.b-form:last-child {
+    padding-bottom: 24px;
+}
+
+.b-block_list li {
+    color: rgba(var(--text), 1);
+    transition: 0.1s ease-out, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
+    min-height 0s;
+    font-family: var(--font-family);
 }

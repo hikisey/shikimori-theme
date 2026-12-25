@@ -1,86 +1,5 @@
-/* shiki glass v2.2.4 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.5 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p3: ""; }
-
-body.p-profiles-edit .tipsy.tipsy-s .tipsy-arrow.tipsy-arrow {
-    top: 0 !important; bottom: auto !important;
-    transform: rotate(180deg);
-}
-
-.oauth a:is(.yandex,.google,.google_oauth2,[href*="auth/yandex"],[href*="auth/google"])>*:not(._),
-.oauth a:is(.yandex,.google,.google_oauth2,[href*="auth/yandex"],[href*="auth/google"]):not(._)::before {
-    filter: brightness(1.12) saturate(1.1) !important;
-}
-
-@media screen and (max-width: 767px) {
-    .profile-actions .mail:before,
-    .profile-actions .talk:before,
-    .profile-actions .fav-remove:before,
-    .profile-actions .ban:before,
-    .profile-actions .fav-add:before,
-    .profile-actions .settings:before,
-    .profile-actions .ignore-add:before,
-    .profile-actions .ignore-remove:before {
-        font-size: 30px !important;
-    }
-    .block.edit-page.misc .c-column {
-        width: 100%;
-    }
-    .l-page > div > header.head,
-    .l-page > div > .pagination,
-    .p-profiles .profile-head .c-brief header.head,
-    html body#profiles_show .profile-content .c-left .lifetime,
-    html body#profiles_show .profile-content .c-left .activity,
-    .c-about .b-entry-info,
-    .c-description .b-text_with_paragraphs,
-    body.p-profiles-edit .l-content .block:not(.block .block),
-    body.p-user_preferences .l-content .block:not(.block .block) {
-        background: var(--glass-bg) !important;
-        backdrop-filter: var(--glass-filter);
-        -webkit-backdrop-filter: blur(5px) saturate(110%);
-        border: var(--glass-border);
-        border-radius: var(--plate-radius-lg);
-        box-sizing: border-box;
-    }
-    body.p-profiles-edit .l-content .block:not(.block .block),
-    body.p-user_preferences .l-content .block:not(.block .block) {
-        padding: 10px 12px !important;
-    }
-}
-
-@media (hover: none) and (pointer: coarse) {
-    .p-profiles-edit .account .oauth a:hover,
-    .p-profiles-edit .account .oauth .b-link_button:hover {
-        border-color: rgba(var(--glass-light), .12) !important;
-        background: rgba(var(--glass), .95) !important;
-        transform: none;
-        box-shadow: 0 4px 14px color-mix(in srgb, var(--glass-shadow) 50%, transparent);
-    }
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .p-profiles-edit .list .profile-action a:not(.b-button):hover {
-        color: rgba(var(--link), 1) !important;
-        box-shadow: none !important;
-        background: none !important;
-    }
-}
-.b-edit_styles .editor-container > .buttons:not(.m15) { display: none !important; }
-
-.b-form input[type="submit"],
-.b-button {
-    line-height: 13px;
-}
-
-body.p-profiles-edit .block.edit-page > form.simple_form.b-form:last-child {
-    padding-bottom: 24px;
-}
-
-.b-block_list li {
-    color: rgba(var(--text), 1);
-    transition: 0.1s ease-out, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s;
-    font-family: var(--font-family);
-}
 
 .b-block_list li a {
     color: rgba(var(--text-2), 1);
@@ -4648,6 +4567,31 @@ html body .fc-user-sections .devise:not(#u) {
     transition: 0.2s all;
 }
 
+.b-news_wall-topic .poster {
+    position: relative;
+}
+.b-news_wall-topic .poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: var(--card-image-radius);
+    background: linear-gradient(to top, rgba(var(--accent), .26), transparent 58%);
+    box-shadow: inset 0 0 0 1px rgba(var(--accent), .55),
+        0 14px 28px rgba(var(--shade), .5);
+    opacity: 0;
+    transition: opacity var(--ease-base);
+    pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+    .b-news_wall-topic:hover .poster img {
+        transform: scale(1.06);
+    }
+    .b-news_wall-topic:hover .poster::after {
+        opacity: 1;
+    }
+}
+
 .p-year_reviews .b-year_review {
     --yr-line: var(--plate-line);
     --yr-panel: var(--plate-bg-strong);
@@ -5056,4 +5000,61 @@ html body .fc-user-sections .devise:not(#u) {
 
 .p-year_reviews .b-year_review .b-yr_compare-row + .b-yr_compare-row {
     margin-top: 10px;
+}
+
+.p-year_reviews .b-year_review .b-yr_compare-median {
+    border-bottom-color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_user-identity {
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_user-share,
+.p-year_reviews .b-year_review .b-yr_user-sync-button {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    box-shadow: inset 0 0 0 1px rgba(var(--accent), .45);
+}
+
+.p-year_reviews .b-year_review .b-yr_user-site {
+    background: rgba(var(--glass-light), .08);
+    color: rgb(var(--accent));
+    box-shadow: inset 0 0 0 1px rgba(var(--accent), .5);
+}
+
+.p-year_reviews .b-year_review .b-yr_user-sync {
+    background: var(--yr-panel);
+    border-color: rgba(var(--accent), .4);
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_share {
+    background: rgba(var(--shade), .62);
+}
+
+.p-year_reviews .b-year_review .b-yr_share-dialog {
+    background: color-mix(in srgb, var(--glass-deep) 96%, transparent);
+    box-shadow: inset 0 0 0 1px var(--yr-line), 0 20px 60px rgba(var(--shade), .5);
+}
+
+.p-year_reviews .b-year_review .b-yr_share-close {
+    background: rgba(var(--glass-light), .08);
+    color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_share-link input {
+    background: rgba(var(--glass), .55);
+    box-shadow: inset 0 0 0 1px var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_share-copy {
+    background: var(--accent-dim);
+    color: rgb(var(--text-strong));
+}
+
+.p-year_reviews .b-year_review .b-yr_share-download {
+    background: transparent;
+    color: rgb(var(--accent));
+    box-shadow: inset 0 0 0 1px rgba(var(--accent), .55);
 }

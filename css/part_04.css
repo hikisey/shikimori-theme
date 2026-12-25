@@ -1,62 +1,5 @@
-/* shiki glass v2.2.4 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.5 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p4: ""; }
-
-.p-year_reviews .b-year_review .b-yr_compare-median {
-    border-bottom-color: rgba(var(--text-2), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_user-identity {
-    color: rgba(var(--text), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_user-share,
-.p-year_reviews .b-year_review .b-yr_user-sync-button {
-    background: var(--btn-bg);
-    color: var(--btn-text);
-    box-shadow: inset 0 0 0 1px rgba(var(--accent), .45);
-}
-
-.p-year_reviews .b-year_review .b-yr_user-site {
-    background: rgba(var(--glass-light), .08);
-    color: rgb(var(--accent));
-    box-shadow: inset 0 0 0 1px rgba(var(--accent), .5);
-}
-
-.p-year_reviews .b-year_review .b-yr_user-sync {
-    background: var(--yr-panel);
-    border-color: rgba(var(--accent), .4);
-    color: rgba(var(--text), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_share {
-    background: rgba(var(--shade), .62);
-}
-
-.p-year_reviews .b-year_review .b-yr_share-dialog {
-    background: color-mix(in srgb, var(--glass-deep) 96%, transparent);
-    box-shadow: inset 0 0 0 1px var(--yr-line), 0 20px 60px rgba(var(--shade), .5);
-}
-
-.p-year_reviews .b-year_review .b-yr_share-close {
-    background: rgba(var(--glass-light), .08);
-    color: rgba(var(--text), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_share-link input {
-    background: rgba(var(--glass), .55);
-    box-shadow: inset 0 0 0 1px var(--yr-line);
-}
-
-.p-year_reviews .b-year_review .b-yr_share-copy {
-    background: var(--accent-dim);
-    color: rgb(var(--text-strong));
-}
-
-.p-year_reviews .b-year_review .b-yr_share-download {
-    background: transparent;
-    color: rgb(var(--accent));
-    box-shadow: inset 0 0 0 1px rgba(var(--accent), .55);
-}
 
 @media (hover: hover) and (pointer: fine) {
     .p-year_reviews .b-year_review .b-yr_hero-nav:not(.is-disabled):hover {
@@ -1650,7 +1593,7 @@ div.Ssylki-anime:hover .Text-2 {
 
 :root {
     --theme-name: "shiki glass";
-    --theme-version: "2.2.4";
+    --theme-version: "2.2.5";
 }
 
 .l-footer:before {

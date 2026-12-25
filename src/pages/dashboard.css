@@ -366,3 +366,30 @@ html body .fc-user-sections .devise:not(#u) {
     font-size: 9px !important;
     transition: 0.2s all;
 }
+
+/* v2.2.5: лента новостей на главной — постер плавно приближается, поверх проявляются
+   акцентная подсветка, рамка и тень. Размеры и отступы не меняются — курсор не соскакивает. */
+.b-news_wall-topic .poster {
+    position: relative;
+}
+.b-news_wall-topic .poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: var(--card-image-radius);
+    background: linear-gradient(to top, rgba(var(--accent), .26), transparent 58%);
+    box-shadow: inset 0 0 0 1px rgba(var(--accent), .55),
+        0 14px 28px rgba(var(--shade), .5);
+    opacity: 0;
+    transition: opacity var(--ease-base);
+    pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+    .b-news_wall-topic:hover .poster img {
+        transform: scale(1.06);
+    }
+    .b-news_wall-topic:hover .poster::after {
+        opacity: 1;
+    }
+}
