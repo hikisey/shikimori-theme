@@ -1,5 +1,9 @@
-/* shiki glass v2.2.6 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.7 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p3: ""; }
+
+body.p-profiles-edit .block.edit-page > form.simple_form.b-form:last-child {
+    padding-bottom: 24px;
+}
 
 .b-block_list li {
     color: rgba(var(--text), 1);

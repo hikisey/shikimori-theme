@@ -2187,14 +2187,27 @@ html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 9):not(#u) {
         max-width: calc((100% - 30px) / 4);
     }
 }
-/* ПК: фиксированно 8 в один ряд, меньше карточек; если меньше восьми — по центру */
+/* ПК: фиксированно 8 в один ряд, меньше карточек; если меньше восьми — по центру.
+   v2.2.7: зазор 6px вместо 10px — карточки чуть крупнее (141px на 1280), постер
+   preview 160×226 всё ещё уменьшается, поэтому остаётся чётким. */
 @media screen and (min-width: 1024px) {
+    html body.p-profiles-show .cc-favourites:not(#u) {
+        gap: 6px;
+    }
     html body.p-profiles-show .cc-favourites .c-column:not(#u),
     html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 7):not(#u),
     html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 9):not(#u) {
-        flex: 0 0 calc((100% - 70px) / 8);
-        width: calc((100% - 70px) / 8);
-        max-width: calc((100% - 70px) / 8);
+        flex: 0 0 calc((100% - 42px) / 8);
+        width: calc((100% - 42px) / 8);
+        max-width: calc((100% - 42px) / 8);
+    }
+}
+/* v2.2.7: на планшете и телефоне не растягиваем карточки шире 160px — это родная
+   ширина preview 160×226 (на 2x сайт отдаёт preview_2x 320×452). Иначе на 1x
+   картинка увеличивалась бы и мылилась. */
+@media screen and (max-width: 1023px) {
+    html body.p-profiles-show .cc-favourites .c-column:not(#u) {
+        max-width: 160px;
     }
 }
 html body.p-profiles-show .cc-favourites .c-column :is(.cover, .image-decor, .image-cutter):not(#u) {
@@ -2401,9 +2414,13 @@ html body.p-profiles-show .cc-favourites .c-column .image-cutter img:not(#u) {
 }
 
 /* v2.2.5: избранное с миниатюрами 60×94 (свой профиль, .user_rates-minified) на экранах 1x —
-   не растягиваем карточки до предела 137px: держим 128px (v2.2.6), чтобы постер оставался
+   не растягиваем карточки до предела 141px: держим 128px (v2.2.6), чтобы постер оставался
    крупным, но не мыльным, и все 8 карточек помещались в один ряд.
-   На 2x сайт отдаёт mini_2x 120×188, там размеры обычные. */
+   На 2x сайт отдаёт mini_2x 120×188, там размеры обычные.
+   v2.2.7: если в настройках профиля включена галочка «Улучшить качество картинок
+   избранного в профиле», сайт отдаёт preview 160×226 (preview_2x на 2x), класс
+   .user_rates-minified пропадает, и это правило не срабатывает — карточки крупнее
+   и чёткие. */
 @media (max-resolution: 1.5dppx) {
     html body.p-profiles-show .cc-favourites .c-column:nth-child(n):has(.user_rates-minified):not(#u) {
         flex: 0 0 128px;

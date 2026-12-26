@@ -1,4 +1,4 @@
-/* shiki glass v2.2.6 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.7 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p2: ""; }
 
 .b-comment:hover header .hash {
@@ -3489,12 +3489,20 @@ html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 9):not(#u) {
     }
 }
 @media screen and (min-width: 1024px) {
+    html body.p-profiles-show .cc-favourites:not(#u) {
+        gap: 6px;
+    }
     html body.p-profiles-show .cc-favourites .c-column:not(#u),
     html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 7):not(#u),
     html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 9):not(#u) {
-        flex: 0 0 calc((100% - 70px) / 8);
-        width: calc((100% - 70px) / 8);
-        max-width: calc((100% - 70px) / 8);
+        flex: 0 0 calc((100% - 42px) / 8);
+        width: calc((100% - 42px) / 8);
+        max-width: calc((100% - 42px) / 8);
+    }
+}
+@media screen and (max-width: 1023px) {
+    html body.p-profiles-show .cc-favourites .c-column:not(#u) {
+        max-width: 160px;
     }
 }
 html body.p-profiles-show .cc-favourites .c-column :is(.cover, .image-decor, .image-cutter):not(#u) {
@@ -5195,8 +5203,4 @@ body.p-profiles-edit .tipsy.tipsy-s .tipsy-arrow.tipsy-arrow {
 .b-form input[type="submit"],
 .b-button {
     line-height: 13px;
-}
-
-body.p-profiles-edit .block.edit-page > form.simple_form.b-form:last-child {
-    padding-bottom: 24px;
 }
