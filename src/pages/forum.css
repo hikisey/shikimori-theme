@@ -926,3 +926,20 @@
     color: rgba(var(--text), var(--hundred));
     border: none;
 }
+
+/* v2.2.8: метка «новое» в списке новостей и тем (.b-topic-preview) была float-блоком 75px:
+   она сужала заголовок, а когда карточка отмечалась прочитанной и метка исчезала, заголовок
+   перестраивался и всё ниже прыгало вверх на 17–26px. Теперь метка вне потока: ширина заголовка
+   не меняется, а сама плашка остаётся на прежнем месте (на узких экранах у .markers отступ 38px). */
+.b-topic.b-topic-preview > .inner > aside.markers > .b-new_marker.active:not(.off) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    float: none;
+}
+
+@media screen and (max-width: 1023px) {
+    .b-topic.b-topic-preview > .inner > aside.markers > .b-new_marker.active:not(.off) {
+        right: 38px;
+    }
+}

@@ -1,4 +1,4 @@
-/* shiki glass v2.2.7 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.8 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p3: ""; }
 
 body.p-profiles-edit .block.edit-page > form.simple_form.b-form:last-child {
@@ -4219,6 +4219,19 @@ body.p-dialogs .b-options-floated {
 .b-footer_vote .vote-group .vote span {
     color: rgba(var(--text), var(--hundred));
     border: none;
+}
+
+.b-topic.b-topic-preview > .inner > aside.markers > .b-new_marker.active:not(.off) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    float: none;
+}
+
+@media screen and (max-width: 1023px) {
+    .b-topic.b-topic-preview > .inner > aside.markers > .b-new_marker.active:not(.off) {
+        right: 38px;
+    }
 }
 
 .p-dashboards-show .v2 .db-update .tags {
