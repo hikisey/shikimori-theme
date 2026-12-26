@@ -1,4 +1,4 @@
-/* shiki glass v2.2.9 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.10 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p1: ""; }
 
 html {
@@ -13,14 +13,14 @@ html {
 
         --bg-color: var(--page-bg, 75, 95, 123);
         --bg-color-mobile: var(--page-bg-mobile, 62, 74, 92);
-        --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.2.9/themes/moon/bg.webp");
-        --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.2.9/themes/moon/bg_m.webp");
+        --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.2.10/themes/moon/bg.webp");
+        --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.2.10/themes/moon/bg_m.webp");
         --bg-zoom: 1;
         --bg-blur: 0px;
         --bg-blur-mobile: 1.5px;
         --bg-dim: .4;
         --bg-brightness-mobile: .9;
-        --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.2.9/themes/moon/banner.webp");
+        --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.2.10/themes/moon/banner.webp");
         --profile-banner-height: 300px;
         --profile-banner-height-mobile: 170px;
         --profile-banner-position: center;
@@ -2967,6 +2967,21 @@ body * .b-synced_marker:not(#u) {
     display: none;
 }
 
+body * .b-view_marker:not(#u) {
+    display: block;
+    position: static;
+    width: 100%;
+    height: 1px;
+    margin: -1px 0 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    border-radius: 0;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    opacity: 0;
+    pointer-events: none;
+}
+
 .slide.animes .cc-2a .c-column.m0,
 .slide.mangas .cc-2a .c-column.m0,
 .slide.ranobe .cc-2a .c-column.m0 {
@@ -5509,17 +5524,4 @@ a.b-link.bubbled-processed {
     position: relative;
     width: 65px;
     top: 4.5px;
-}
-
-.b-log_entry.b-abuse_request .marker.b-summary_marker {
-    top: 4.5px;
-    position: relative;
-    width: 50px;
-}
-
-.b-log_entry.b-abuse_request .marker.b-abuse_marker {
-    top: 4.5px;
-    position: relative;
-    width: 55px;
-    left: -3px;
 }

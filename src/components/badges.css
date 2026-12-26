@@ -148,3 +148,24 @@ body * .b-shiki_sync_marker:empty:not(#u) {
 body * .b-synced_marker:not(#u) {
     display: none;
 }
+
+/* v2.2.10: .b-view_marker — служебный невидимый маркер просмотра темы (view_tracker).
+   Общее body * [class*="_marker"] делало из него видимую серую полоску с отступами и строкой
+   высотой 21px; через 3 секунды после появления в кадре сайт удаляет маркер, и карточка
+   сжималась — всё ниже прыгало. Возвращаем маркеру исходный нулевой вклад в поток
+   (1px с margin-top:-1px, без фона и отступов): он остаётся видимым для IntersectionObserver,
+   но не рисуется и не меняет высоту при удалении. */
+body * .b-view_marker:not(#u) {
+    display: block;
+    position: static;
+    width: 100%;
+    height: 1px;
+    margin: -1px 0 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    border-radius: 0;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    opacity: 0;
+    pointer-events: none;
+}

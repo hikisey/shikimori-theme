@@ -1,5 +1,18 @@
-/* shiki glass v2.2.9 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.10 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p2: ""; }
+
+.b-log_entry.b-abuse_request .marker.b-summary_marker {
+    top: 4.5px;
+    position: relative;
+    width: 50px;
+}
+
+.b-log_entry.b-abuse_request .marker.b-abuse_marker {
+    top: 4.5px;
+    position: relative;
+    width: 55px;
+    left: -3px;
+}
 
 .b-comment:hover header .hash {
     color: rgba(var(--accent), var(--hundred)) !important;
@@ -5189,18 +5202,4 @@ body.p-profiles-edit .tipsy.tipsy-s .tipsy-arrow.tipsy-arrow {
         transform: none;
         box-shadow: 0 4px 14px color-mix(in srgb, var(--glass-shadow) 50%, transparent);
     }
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .p-profiles-edit .list .profile-action a:not(.b-button):hover {
-        color: rgba(var(--link), 1) !important;
-        box-shadow: none !important;
-        background: none !important;
-    }
-}
-.b-edit_styles .editor-container > .buttons:not(.m15) { display: none !important; }
-
-.b-form input[type="submit"],
-.b-button {
-    line-height: 13px;
 }
