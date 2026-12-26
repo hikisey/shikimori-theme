@@ -1250,51 +1250,169 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
     }
 }
 
-/* v2.2.4: «Оценки людей» — переключатель «Учитывать не указавших возраст».
-   Сайт красит подписи под белое окно (rgb(90,102,115), при наведении ещё темнее —
-   rgb(17,34,51)), а трек переключателя — светло-серым. На тёмном стекле подпись
-   не читалась и пропадала при наведении; переводим на токены темы. */
+/* v2.2.11: «Оценки людей» — скрываем служебный переключатель «Учитывать не указавших
+   возраст» (сайт его прячет, а label:has(input) из forms.css делал видимым);
+   кнопки, переключатель вида, диаграмма и панели фильтра/сравнения — под тему. */
 .b-scores_stats .b-scores_stats-unknown {
+    display: none !important;
+}
+.b-scores_stats .b-scores_stats-tool,
+.b-scores_stats .b-scores_stats-view {
+    color: rgb(var(--text-2));
+    transition: background-color var(--ease-fast), color var(--ease-fast), box-shadow var(--ease-fast);
+}
+.b-scores_stats .b-scores_stats-tool {
+    border-radius: var(--plate-radius);
+    background: rgba(var(--glass), .5);
+    box-shadow: inset 0 0 0 1px var(--plate-line);
+}
+.b-scores_stats .b-scores_stats-tool.is-active,
+.b-scores_stats.is-filtered .b-scores_stats-tool.is-filter {
+    background: rgba(var(--accent), .3);
+    box-shadow: inset 0 0 0 1px rgba(var(--accent), .55);
+    color: rgb(var(--accent));
+}
+.b-scores_stats .b-scores_stats-views {
+    gap: 2px;
+    padding: 2px;
+    border-color: var(--plate-line);
+    border-radius: var(--plate-radius);
+    background: rgba(var(--glass), .45);
+}
+.b-scores_stats .b-scores_stats-view {
+    width: 28px;
+    height: 24px;
+    border-radius: var(--plate-radius);
+}
+.b-scores_stats .b-scores_stats-view.is-active {
+    background: rgba(var(--accent), .4) !important;
+    box-shadow: inset 0 0 0 1px rgba(var(--accent), .55);
+    color: rgb(var(--text-strong)) !important;
+}
+.b-scores_stats .b-scores_stats-active .chip {
+    background: rgba(var(--accent), .16) !important;
+    color: rgb(var(--text)) !important;
+}
+.b-scores_pie .value,
+.b-scores_pie .name {
+    color: rgb(var(--text-strong)) !important;
+}
+.b-scores_pie .label,
+.b-scores_pie .percent {
+    color: rgb(var(--text-2)) !important;
+}
+.b-scores_pie .slice {
+    filter: brightness(1.35);
+}
+.b-scores_popover {
+    background: color-mix(in srgb, var(--glass-deep) 90%, transparent);
+    border-color: var(--plate-line);
+    border-radius: var(--plate-radius-lg);
+    box-shadow: var(--plate-shadow-strong);
+}
+.b-scores_popover .head {
+    color: rgb(var(--text-strong));
+}
+.b-scores_filter .label {
     color: rgb(var(--text-2));
 }
-/* скрытый чекбокс: общий стиль темы (html input[type="checkbox"]:not(#u))
-   растягивал его до 18px и возвращал в поток — из-за этого трек съезжал вправо */
-.b-scores_stats .b-scores_stats-unknown > input:not(#u) {
-    position: absolute !important;
-    width: 1px !important;
-    height: 1px !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    transform: none !important;
+.b-scores_filter .segmented {
+    border-color: var(--plate-line);
+    border-radius: var(--plate-radius);
+    background: rgba(var(--glass), .45);
 }
-.b-scores_stats .b-scores_stats-unknown .knob {
-    background: color-mix(in srgb, var(--glass-deep) 78%, transparent);
-    box-shadow: inset 0 0 0 1px rgba(var(--glass-light), .18);
-    transition: background-color .15s, box-shadow .15s;
+.b-scores_filter .segmented button {
+    background: transparent;
+    color: rgb(var(--text-2));
 }
-.b-scores_stats .b-scores_stats-unknown .knob::after {
-    background: rgb(var(--text-2));
-    box-shadow: none;
+.b-scores_filter .segmented button + button {
+    box-shadow: inset 1px 0 var(--plate-line);
 }
-.b-scores_stats .b-scores_stats-unknown input:checked + .knob {
-    background: rgb(var(--accent));
-    box-shadow: inset 0 0 0 1px rgba(var(--glass-light), .25);
+.b-scores_filter .segmented button.active {
+    background: rgba(var(--accent), .45);
+    color: rgb(var(--text-strong));
 }
-.b-scores_stats .b-scores_stats-unknown input:checked + .knob::after {
-    background: rgb(var(--text-strong));
+.b-scores_filter .range input {
+    background: rgba(var(--glass), .45);
+    border-radius: 8px;
+    color: rgb(var(--text));
 }
-.b-scores_stats .b-scores_stats-unknown input:focus-visible + .knob {
-    outline: 2px solid rgb(var(--accent));
-    outline-offset: 1px;
+.b-scores_filter .chip {
+    background: rgba(var(--glass), .5);
+    box-shadow: inset 0 0 0 1px var(--plate-line);
+    color: rgb(var(--text));
+}
+.b-scores_filter .chip.active {
+    background: rgba(var(--accent), .22);
+    color: rgb(var(--text-strong));
+}
+.b-scores_filter .segmented button,
+.b-scores_filter .chip,
+.b-scores_compare .icon-button,
+.b-scores_compare .compare-add {
+    transition: background-color var(--ease-fast), color var(--ease-fast), border-color var(--ease-fast);
+}
+.b-modal.is-scores_compare > .inner {
+    border-radius: var(--plate-radius-lg);
+}
+.b-scores_compare .compare-title,
+.b-scores_compare .card-title {
+    color: rgb(var(--text-strong));
+}
+.b-scores_compare .card-meta,
+.b-scores_chart .score,
+.b-scores_chart .percent {
+    color: rgb(var(--text-2));
+}
+.b-scores_compare .card-meta b {
+    color: rgb(var(--text));
+}
+.b-scores_compare .compare-card {
+    border-color: var(--plate-line);
+    border-radius: var(--plate-radius);
+    background: rgba(var(--glass), .35);
+}
+.b-scores_compare .color-0 {
+    --scores-color: rgb(var(--accent)) !important;
+}
+.b-scores_compare .color-1 {
+    --scores-color: var(--accent-warm) !important;
+}
+.b-scores_chart .track {
+    border-radius: 3px;
+    background: rgba(var(--glass-light), .06);
+}
+.b-scores_compare .compare-add {
+    border: 1.5px dashed rgba(var(--glass-light), .24) !important;
+    border-radius: var(--plate-radius);
+    background: rgba(var(--glass), .25);
+    color: rgb(var(--text-2));
 }
 @media (hover: hover) and (pointer: fine) {
-    .b-scores_stats .b-scores_stats-unknown:hover {
-        color: rgb(var(--accent));
-    }
-    .b-scores_stats .b-scores_stats-unknown:hover .caption {
-        color: rgb(var(--accent));
-    }
-    .b-scores_stats .b-scores_stats-unknown:hover .knob {
+    .b-scores_stats .b-scores_stats-tool:hover {
+        background: rgba(var(--accent), .2);
         box-shadow: inset 0 0 0 1px rgba(var(--accent), .55);
+        color: rgb(var(--accent));
+    }
+    .b-scores_stats .b-scores_stats-view:not(.is-active):hover {
+        background: rgba(var(--accent), .18);
+        color: rgb(var(--accent));
+    }
+    .b-scores_filter .segmented button:not(.active):hover {
+        background: rgba(var(--accent), .14);
+        color: rgb(var(--accent));
+    }
+    .b-scores_filter .chip:not(.active):hover {
+        background: rgba(var(--accent), .16);
+        color: rgb(var(--accent));
+    }
+    .b-scores_compare .icon-button:hover {
+        background: rgba(var(--accent), .16);
+        color: rgb(var(--accent));
+    }
+    .b-scores_compare .compare-add:hover {
+        border-color: rgba(var(--accent), .6) !important;
+        background: rgba(var(--accent), .1);
+        color: rgb(var(--accent));
     }
 }

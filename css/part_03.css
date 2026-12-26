@@ -1,5 +1,108 @@
-/* shiki glass v2.2.10 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.11 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p3: ""; }
+
+.block.edit-page.styles > .subheadline {
+    order: 1;
+}
+
+.block.edit-page.styles > .cc-2.block.b-edit_styles {
+    order: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .b-oauth_application .name-logo:hover .logo {
+        border: 2px solid rgba(var(--accent), 1);
+        transform: scale(1.1);
+    }
+}
+
+.b-edit_styles .edit_style .style_css .CodeMirror,
+.b-edit_styles .new_style .style_css .CodeMirror {
+    border: 1px solid rgb(var(--shade));
+}
+
+@media only screen and (min-width: 1025px) {
+    .b-edit_styles .edit_style .style_css label:after {
+        content: "Для корректной работы используйте F11";
+        margin-left: 10px;
+        font-size: 12px;
+    }
+    .b-edit_styles .edit_style .style_css .CodeMirror.CodeMirror-fullscreen,
+    .b-edit_styles .new_style .style_css .CodeMirror.CodeMirror-fullscreen {
+        z-index: 20;
+        height: 100vh !important;
+        top: 0 ;
+        width: 1250px;
+        margin: 0 auto;
+    }
+}
+
+.b-input label,
+.b-input > label,
+.edit_user label,
+.edit_user_preferences label {
+    color: rgb(var(--text)) !important;
+}
+
+body.p-profiles-edit .tipsy.tipsy-s {
+    transform: translateY(calc(100% + 38px));
+}
+
+body.p-profiles-edit .tipsy.tipsy-s .tipsy-arrow.tipsy-arrow {
+    top: 0 !important; bottom: auto !important;
+    transform: rotate(180deg);
+}
+
+.oauth a:is(.yandex,.google,.google_oauth2,[href*="auth/yandex"],[href*="auth/google"])>*:not(._),
+.oauth a:is(.yandex,.google,.google_oauth2,[href*="auth/yandex"],[href*="auth/google"]):not(._)::before {
+    filter: brightness(1.12) saturate(1.1) !important;
+}
+
+@media screen and (max-width: 767px) {
+    .profile-actions .mail:before,
+    .profile-actions .talk:before,
+    .profile-actions .fav-remove:before,
+    .profile-actions .ban:before,
+    .profile-actions .fav-add:before,
+    .profile-actions .settings:before,
+    .profile-actions .ignore-add:before,
+    .profile-actions .ignore-remove:before {
+        font-size: 30px !important;
+    }
+    .block.edit-page.misc .c-column {
+        width: 100%;
+    }
+    .l-page > div > header.head,
+    .l-page > div > .pagination,
+    .p-profiles .profile-head .c-brief header.head,
+    html body#profiles_show .profile-content .c-left .lifetime,
+    html body#profiles_show .profile-content .c-left .activity,
+    .c-about .b-entry-info,
+    .c-description .b-text_with_paragraphs,
+    body.p-profiles-edit .l-content .block:not(.block .block),
+    body.p-user_preferences .l-content .block:not(.block .block) {
+        background: var(--glass-bg) !important;
+        backdrop-filter: var(--glass-filter);
+        -webkit-backdrop-filter: blur(5px) saturate(110%);
+        border: var(--glass-border);
+        border-radius: var(--plate-radius-lg);
+        box-sizing: border-box;
+    }
+    body.p-profiles-edit .l-content .block:not(.block .block),
+    body.p-user_preferences .l-content .block:not(.block .block) {
+        padding: 10px 12px !important;
+    }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .p-profiles-edit .account .oauth a:hover,
+    .p-profiles-edit .account .oauth .b-link_button:hover {
+        border-color: rgba(var(--glass-light), .12) !important;
+        background: rgba(var(--glass), .95) !important;
+        transform: none;
+        box-shadow: 0 4px 14px color-mix(in srgb, var(--glass-shadow) 50%, transparent);
+    }
+}
 
 @media (hover: hover) and (pointer: fine) {
     .p-profiles-edit .list .profile-action a:not(.b-button):hover {
@@ -4960,123 +5063,4 @@ html body .fc-user-sections .devise:not(#u) {
 .p-year_reviews .b-year_review .b-yr_taste-poster,
 .p-year_reviews .b-year_review .b-yr_share-preview img {
     background: rgba(var(--glass), .62);
-}
-
-.p-year_reviews .b-year_review .b-yr_timeline-more {
-    color: rgba(var(--text-2), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_poster-metric,
-.p-year_reviews .b-year_review .b-yr_timeline-hours,
-.p-year_reviews .b-year_review .b-yr_taste-label,
-.p-year_reviews .b-year_review .b-yr_taste-meta {
-    color: rgba(var(--text-2), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_timeline-score {
-    background: color-mix(in srgb, var(--glass-deep) 88%, transparent);
-    color: rgba(var(--text), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_timeline-month::before {
-    border-color: rgb(var(--glass));
-    background: rgb(var(--accent));
-}
-
-.p-year_reviews .b-year_review .b-yr_timeline-month::after {
-    border-left-color: rgba(var(--accent), .5);
-}
-
-.p-year_reviews .b-year_review .b-yr_eras-track {
-    stroke: var(--yr-line);
-}
-
-.p-year_reviews .b-year_review .b-yr_eras-center {
-    fill: rgba(var(--text), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_eras-center-label,
-.p-year_reviews .b-year_review .b-yr_radar-label {
-    fill: rgba(var(--text-2), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_eras-item + .b-yr_eras-item {
-    border-top-color: var(--yr-line);
-}
-
-.p-year_reviews .b-year_review .b-yr_radar-ring,
-.p-year_reviews .b-year_review .b-yr_radar-axis {
-    stroke: var(--yr-line);
-}
-
-.p-year_reviews .b-year_review .b-yr_radar-shape {
-    fill: rgba(var(--accent), .22);
-    stroke: rgb(var(--accent));
-}
-
-.p-year_reviews .b-year_review .b-yr_radar-dot {
-    fill: rgb(var(--accent));
-    stroke: rgb(var(--glass));
-}
-
-.p-year_reviews .b-year_review .b-yr_taste-name,
-.p-year_reviews .b-year_review .b-yr_best-title,
-.p-year_reviews .b-year_review .b-yr_user-fact-title {
-    color: rgb(var(--accent));
-}
-
-.p-year_reviews .b-year_review .b-yr_best-card {
-    border-color: var(--yr-line);
-}
-
-.p-year_reviews .b-year_review .b-yr_best-type,
-.p-year_reviews .b-year_review .b-yr_user-fact-label,
-.p-year_reviews .b-year_review .b-yr_user-count,
-.p-year_reviews .b-year_review .b-yr_compare-median-label {
-    color: rgba(var(--text-2), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_user-fact-hint,
-.p-year_reviews .b-year_review .b-yr_share-hint,
-.p-year_reviews .b-year_review .b-yr_share-label {
-    color: rgba(var(--text-3), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_achievement-image {
-    border-color: rgba(var(--glass-light), .14) !important;
-}
-
-.p-year_reviews .b-year_review .b-yr_compare-row + .b-yr_compare-row {
-    margin-top: 10px;
-}
-
-.p-year_reviews .b-year_review .b-yr_compare-median {
-    border-bottom-color: rgba(var(--text-2), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_user-identity {
-    color: rgba(var(--text), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_user-share,
-.p-year_reviews .b-year_review .b-yr_user-sync-button {
-    background: var(--btn-bg);
-    color: var(--btn-text);
-    box-shadow: inset 0 0 0 1px rgba(var(--accent), .45);
-}
-
-.p-year_reviews .b-year_review .b-yr_user-site {
-    background: rgba(var(--glass-light), .08);
-    color: rgb(var(--accent));
-    box-shadow: inset 0 0 0 1px rgba(var(--accent), .5);
-}
-
-.p-year_reviews .b-year_review .b-yr_user-sync {
-    background: var(--yr-panel);
-    border-color: rgba(var(--accent), .4);
-    color: rgba(var(--text), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_share {
-    background: rgba(var(--shade), .62);
 }
