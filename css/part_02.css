@@ -1,4 +1,4 @@
-/* shiki glass v2.2.11 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.12 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p2: ""; }
 
 .b-log_entry.b-abuse_request .marker.b-summary_marker {
@@ -4909,169 +4909,59 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
     }
 }
 
-.b-scores_stats .b-scores_stats-unknown {
-    display: none !important;
-}
-.b-scores_stats .b-scores_stats-tool,
-.b-scores_stats .b-scores_stats-view {
+.b-scores_stats .b-scores_stats-unknown { display: none !important; }
+.b-scores_stats :is(.b-scores_stats-tool, .b-scores_stats-view) {
     color: rgb(var(--text-2));
     transition: background-color var(--ease-fast), color var(--ease-fast), box-shadow var(--ease-fast);
 }
-.b-scores_stats .b-scores_stats-tool {
-    border-radius: var(--plate-radius);
-    background: rgba(var(--glass), .5);
-    box-shadow: inset 0 0 0 1px var(--plate-line);
-}
+.b-scores_stats .b-scores_stats-tool { border-radius: var(--plate-radius); background: rgba(var(--glass), .5); box-shadow: inset 0 0 0 1px var(--plate-line); }
 .b-scores_stats .b-scores_stats-tool.is-active,
-.b-scores_stats.is-filtered .b-scores_stats-tool.is-filter {
-    background: rgba(var(--accent), .3);
-    box-shadow: inset 0 0 0 1px rgba(var(--accent), .55);
-    color: rgb(var(--accent));
-}
-.b-scores_stats .b-scores_stats-views {
-    gap: 2px;
-    padding: 2px;
-    border-color: var(--plate-line);
-    border-radius: var(--plate-radius);
-    background: rgba(var(--glass), .45);
-}
-.b-scores_stats .b-scores_stats-view {
-    width: 28px;
-    height: 24px;
-    border-radius: var(--plate-radius);
-}
-.b-scores_stats .b-scores_stats-view.is-active {
-    background: rgba(var(--accent), .4) !important;
-    box-shadow: inset 0 0 0 1px rgba(var(--accent), .55);
-    color: rgb(var(--text-strong)) !important;
-}
-.b-scores_stats .b-scores_stats-active .chip {
-    background: rgba(var(--accent), .16) !important;
-    color: rgb(var(--text)) !important;
-}
-.b-scores_pie .value,
-.b-scores_pie .name {
-    color: rgb(var(--text-strong)) !important;
-}
-.b-scores_pie .label,
-.b-scores_pie .percent {
-    color: rgb(var(--text-2)) !important;
-}
-.b-scores_pie .slice {
-    filter: brightness(1.35);
-}
-.b-scores_popover {
-    background: color-mix(in srgb, var(--glass-deep) 90%, transparent);
-    border-color: var(--plate-line);
-    border-radius: var(--plate-radius-lg);
-    box-shadow: var(--plate-shadow-strong);
-}
-.b-scores_popover .head {
-    color: rgb(var(--text-strong));
-}
-.b-scores_filter .label {
-    color: rgb(var(--text-2));
-}
-.b-scores_filter .segmented {
-    border-color: var(--plate-line);
-    border-radius: var(--plate-radius);
-    background: rgba(var(--glass), .45);
-}
-.b-scores_filter .segmented button {
-    background: transparent;
-    color: rgb(var(--text-2));
-}
-.b-scores_filter .segmented button + button {
-    box-shadow: inset 1px 0 var(--plate-line);
-}
-.b-scores_filter .segmented button.active {
-    background: rgba(var(--accent), .45);
-    color: rgb(var(--text-strong));
-}
-.b-scores_filter .range input {
-    background: rgba(var(--glass), .45);
-    border-radius: 8px;
-    color: rgb(var(--text));
-}
-.b-scores_filter .chip {
-    background: rgba(var(--glass), .5);
-    box-shadow: inset 0 0 0 1px var(--plate-line);
-    color: rgb(var(--text));
-}
-.b-scores_filter .chip.active {
-    background: rgba(var(--accent), .22);
-    color: rgb(var(--text-strong));
-}
+.b-scores_stats.is-filtered .b-scores_stats-tool.is-filter { background: rgba(var(--accent), .3); box-shadow: inset 0 0 0 1px rgba(var(--accent), .55); color: rgb(var(--accent)); }
+.b-scores_stats .b-scores_stats-views { gap: 2px; padding: 2px; border-color: var(--plate-line); border-radius: var(--plate-radius); background: rgba(var(--glass), .45); }
+.b-scores_stats .b-scores_stats-view { width: 28px; height: 24px; border-radius: var(--plate-radius); box-shadow: inset 0 0 #0000; }
+.b-scores_stats .b-scores_stats-view.is-active { background: rgba(var(--accent), .4) !important; box-shadow: inset 0 0 0 1px rgba(var(--accent), .55); color: rgb(var(--text-strong)) !important; }
+.b-scores_stats .b-scores_stats-active .chip { background: rgba(var(--accent), .16) !important; color: rgb(var(--text)) !important; }
+.b-scores_pie :is(.value, .name) { color: rgb(var(--text-strong)) !important; }
+.b-scores_pie :is(.label, .percent) { color: rgb(var(--text-2)) !important; }
+.b-scores_pie .slice { filter: brightness(1.35); }
+.b-scores_popover { background: color-mix(in srgb, var(--glass-deep) 90%, transparent); border-color: var(--plate-line); border-radius: var(--plate-radius-lg); box-shadow: var(--plate-shadow-strong); }
+.b-scores_popover .head { color: rgb(var(--text-strong)); }
+.b-scores_filter .label { color: rgb(var(--text-2)); }
+.b-scores_filter .segmented { border-color: var(--plate-line); border-radius: var(--plate-radius); background: rgba(var(--glass), .45); }
+.b-scores_filter .segmented button { background: transparent; color: rgb(var(--text-2)); }
+.b-scores_filter .segmented button + button { box-shadow: inset 1px 0 var(--plate-line); }
+.b-scores_filter .segmented button.active { background: rgba(var(--accent), .45); color: rgb(var(--text-strong)); }
+.b-scores_filter .range input { background: rgba(var(--glass), .45); border-radius: 8px; color: rgb(var(--text)); }
+.b-scores_filter .chip { background: rgba(var(--glass), .5); box-shadow: inset 0 0 0 1px var(--plate-line); color: rgb(var(--text)); }
+.b-scores_filter .chip.active { background: rgba(var(--accent), .22); color: rgb(var(--text-strong)); }
 .b-scores_filter .segmented button,
 .b-scores_filter .chip,
 .b-scores_compare .icon-button,
-.b-scores_compare .compare-add {
-    transition: background-color var(--ease-fast), color var(--ease-fast), border-color var(--ease-fast);
-}
-.b-modal.is-scores_compare > .inner {
-    border-radius: var(--plate-radius-lg);
-}
-.b-scores_compare .compare-title,
-.b-scores_compare .card-title {
-    color: rgb(var(--text-strong));
-}
+.b-scores_compare .compare-add { transition: background-color var(--ease-fast), color var(--ease-fast), border-color var(--ease-fast); }
+.b-modal.is-scores_compare > .inner { border-radius: var(--plate-radius-lg); }
+.b-scores_compare :is(.compare-title, .card-title) { color: rgb(var(--text-strong)); }
 .b-scores_compare .card-meta,
 .b-scores_chart .score,
-.b-scores_chart .percent {
-    color: rgb(var(--text-2));
-}
-.b-scores_compare .card-meta b {
-    color: rgb(var(--text));
-}
-.b-scores_compare .compare-card {
-    border-color: var(--plate-line);
-    border-radius: var(--plate-radius);
-    background: rgba(var(--glass), .35);
-}
-.b-scores_compare .color-0 {
-    --scores-color: rgb(var(--accent)) !important;
-}
-.b-scores_compare .color-1 {
-    --scores-color: var(--accent-warm) !important;
-}
-.b-scores_chart .track {
-    border-radius: 3px;
-    background: rgba(var(--glass-light), .06);
-}
-.b-scores_compare .compare-add {
-    border: 1.5px dashed rgba(var(--glass-light), .24) !important;
-    border-radius: var(--plate-radius);
-    background: rgba(var(--glass), .25);
-    color: rgb(var(--text-2));
-}
+.b-scores_chart .percent { color: rgb(var(--text-2)); }
+.b-scores_compare .card-meta b { color: rgb(var(--text)); }
+.b-scores_compare .compare-card { border-color: var(--plate-line); border-radius: var(--plate-radius); background: rgba(var(--glass), .35); }
+.b-scores_compare .color-0 { --scores-color: rgb(var(--accent)) !important; }
+.b-scores_compare .color-1 { --scores-color: var(--accent-warm) !important; }
+.b-scores_chart .track { border-radius: 3px; background: rgba(var(--glass-light), .06); }
+.b-scores_compare .compare-add { border: 1.5px dashed rgba(var(--glass-light), .24) !important; border-radius: var(--plate-radius); background: rgba(var(--glass), .25); color: rgb(var(--text-2)); }
 @media (hover: hover) and (pointer: fine) {
-    .b-scores_stats .b-scores_stats-tool:hover {
-        background: rgba(var(--accent), .2);
-        box-shadow: inset 0 0 0 1px rgba(var(--accent), .55);
-        color: rgb(var(--accent));
-    }
-    .b-scores_stats .b-scores_stats-view:not(.is-active):hover {
-        background: rgba(var(--accent), .18);
-        color: rgb(var(--accent));
-    }
-    .b-scores_filter .segmented button:not(.active):hover {
-        background: rgba(var(--accent), .14);
-        color: rgb(var(--accent));
-    }
-    .b-scores_filter .chip:not(.active):hover {
-        background: rgba(var(--accent), .16);
-        color: rgb(var(--accent));
-    }
-    .b-scores_compare .icon-button:hover {
-        background: rgba(var(--accent), .16);
-        color: rgb(var(--accent));
-    }
-    .b-scores_compare .compare-add:hover {
-        border-color: rgba(var(--accent), .6) !important;
-        background: rgba(var(--accent), .1);
-        color: rgb(var(--accent));
-    }
+    .b-scores_stats .b-scores_stats-tool:hover { background: rgba(var(--accent), .2); box-shadow: inset 0 0 0 1px rgba(var(--accent), .55); color: rgb(var(--accent)); }
+    .b-scores_stats .b-scores_stats-view:not(.is-active):hover { background: rgba(var(--accent), .18); color: rgb(var(--accent)); }
+    .b-scores_filter .segmented button:not(.active):hover { background: rgba(var(--accent), .14); color: rgb(var(--accent)); }
+    .b-scores_filter .chip:not(.active):hover { background: rgba(var(--accent), .16); color: rgb(var(--accent)); }
+    .b-scores_compare .icon-button:hover { background: rgba(var(--accent), .16); color: rgb(var(--accent)); }
+    .b-scores_compare .compare-add:hover { border-color: rgba(var(--accent), .6) !important; background: rgba(var(--accent), .1); color: rgb(var(--accent)); }
 }
+.b-scores_stats :is(.b-scores_stats-tool, .b-scores_stats-view, .reset):active,
+.b-scores_filter :is(.segmented button, .chip):active { transform: none !important; filter: none !important; box-shadow: var(--sp, none) !important; }
+.b-scores_stats :is(.b-scores_stats-tool, .b-scores_stats-view.is-active):active { --sp: inset 0 0 0 1px rgba(var(--accent), .55); }
+.b-scores_filter .chip:active { --sp: inset 0 0 0 1px var(--plate-line); }
+.b-scores_filter .segmented button + button:active { --sp: inset 1px 0 var(--plate-line); }
 
 .b-form input[type="submit"],
 .b-shiki_editor.previewed footer .unpreview,
@@ -5211,13 +5101,4 @@ a.start.b-button,
 .profile-actions .ignore-remove {
     background: transparent !important;
     box-shadow: none;
-}
-
-.block.edit-page.styles {
-    display: flex;
-    flex-wrap: wrap;
-}
-
-.block.edit-page.styles > .block {
-    order: 3;
 }
