@@ -367,8 +367,9 @@ html body .fc-user-sections .devise:not(#u) {
     transition: 0.2s all;
 }
 
-/* v2.2.5: лента новостей на главной — постер плавно приближается, поверх проявляются
-   акцентная подсветка, рамка и тень. Размеры и отступы не меняются — курсор не соскакивает. */
+/* v2.2.5: лента новостей на главной — постер плавно приближается, поверх проявляется
+   мягкая тень с тонкой светлой рамкой (без акцентной подсветки, v2.2.6).
+   Размеры и отступы не меняются — курсор не соскакивает. */
 .b-news_wall-topic .poster {
     position: relative;
 }
@@ -378,9 +379,8 @@ html body .fc-user-sections .devise:not(#u) {
     inset: 0;
     z-index: 2;
     border-radius: var(--card-image-radius);
-    background: linear-gradient(to top, rgba(var(--accent), .26), transparent 58%);
-    box-shadow: inset 0 0 0 1px rgba(var(--accent), .55),
-        0 14px 28px rgba(var(--shade), .5);
+    box-shadow: inset 0 0 0 1px rgba(var(--glass-light), .16),
+        0 12px 24px rgba(var(--shade), .45);
     opacity: 0;
     transition: opacity var(--ease-base);
     pointer-events: none;

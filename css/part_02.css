@@ -1,4 +1,4 @@
-/* shiki glass v2.2.5 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.6 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p2: ""; }
 
 .b-comment:hover header .hash {
@@ -3688,10 +3688,14 @@ html body.p-profiles-show .cc-favourites .c-column .image-cutter img:not(#u) {
 
 @media (max-resolution: 1.5dppx) {
     html body.p-profiles-show .cc-favourites .c-column:nth-child(n):has(.user_rates-minified):not(#u) {
-        flex: 0 0 96px;
-        width: 96px;
-        max-width: 96px;
+        flex: 0 0 128px;
+        width: 128px;
+        max-width: 128px;
     }
+}
+
+.p-profiles .profile-head .c-history .entry .title {
+    padding-right: 10px;
 }
 
 .b-db_entry-note .name-container .note .relation,
@@ -5195,11 +5199,4 @@ body.p-profiles-edit .tipsy.tipsy-s .tipsy-arrow.tipsy-arrow {
 
 body.p-profiles-edit .block.edit-page > form.simple_form.b-form:last-child {
     padding-bottom: 24px;
-}
-
-.b-block_list li {
-    color: rgba(var(--text), 1);
-    transition: 0.1s ease-out, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s;
-    font-family: var(--font-family);
 }

@@ -1,5 +1,12 @@
-/* shiki glass v2.2.5 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.6 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p3: ""; }
+
+.b-block_list li {
+    color: rgba(var(--text), 1);
+    transition: 0.1s ease-out, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
+    min-height 0s;
+    font-family: var(--font-family);
+}
 
 .b-block_list li a {
     color: rgba(var(--text-2), 1);
@@ -4576,9 +4583,8 @@ html body .fc-user-sections .devise:not(#u) {
     inset: 0;
     z-index: 2;
     border-radius: var(--card-image-radius);
-    background: linear-gradient(to top, rgba(var(--accent), .26), transparent 58%);
-    box-shadow: inset 0 0 0 1px rgba(var(--accent), .55),
-        0 14px 28px rgba(var(--shade), .5);
+    box-shadow: inset 0 0 0 1px rgba(var(--glass-light), .16),
+        0 12px 24px rgba(var(--shade), .45);
     opacity: 0;
     transition: opacity var(--ease-base);
     pointer-events: none;

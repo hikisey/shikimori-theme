@@ -2401,12 +2401,20 @@ html body.p-profiles-show .cc-favourites .c-column .image-cutter img:not(#u) {
 }
 
 /* v2.2.5: избранное с миниатюрами 60×94 (свой профиль, .user_rates-minified) на экранах 1x —
-   карточки не растягивают картинку до 137px: держим их 96px, чтобы постер оставался чётким.
+   не растягиваем карточки до предела 137px: держим 128px (v2.2.6), чтобы постер оставался
+   крупным, но не мыльным, и все 8 карточек помещались в один ряд.
    На 2x сайт отдаёт mini_2x 120×188, там размеры обычные. */
 @media (max-resolution: 1.5dppx) {
     html body.p-profiles-show .cc-favourites .c-column:nth-child(n):has(.user_rates-minified):not(#u) {
-        flex: 0 0 96px;
-        width: 96px;
-        max-width: 96px;
+        flex: 0 0 128px;
+        width: 128px;
+        max-width: 128px;
     }
+}
+
+/* v2.2.6: длинные названия в «Истории» обрезаются ровно по краю плашки — оставляем
+   небольшой зазор справа, чтобы текст не лип к рамке. Ширина контейнера для бегущей
+   строки (100cqw) считается по content-box, поэтому анимация сама учитывает отступ. */
+.p-profiles .profile-head .c-history .entry .title {
+    padding-right: 10px;
 }
