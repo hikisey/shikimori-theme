@@ -292,3 +292,13 @@
     from { opacity: 0; }
     to   { opacity: 1; }
 }
+
+/* «Оценки людей»: столбики растут слева направо, кольцо круговой диаграммы
+   доворачивается и проявляется (v2.2.13). */
+@keyframes shiki-score-bar {
+    from { clip-path: inset(0 100% 0 0); opacity: .35; }
+    to   { clip-path: inset(0); opacity: 1; }
+}
+@keyframes shiki-pie-ring {
+    from { opacity: 0; transform: rotate(-28deg) scale(.86); }
+}
