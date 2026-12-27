@@ -1,5 +1,14 @@
-/* shiki glass v2.2.13 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.14 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p3: ""; }
+
+.p-studios .studio .animes .num,
+.p-studios .studio .years .num {
+    color: rgba(var(--text), 1);
+}
+
+.b-collection_search .field input::-webkit-input-placeholder {
+    color: color-mix(in srgb, var(--glass-shadow) 60%, transparent);
+}
 
 .b-header_filters .filter-line a.current {
     color: rgba(var(--link), var(--hundred)) !important;

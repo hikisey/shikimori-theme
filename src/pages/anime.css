@@ -1254,20 +1254,29 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
    возраст» (сайт его прячет, а label:has(input) из forms.css делал видимым);
    кнопки, переключатель вида, диаграмма и панели фильтра/сравнения — под тему;
    нажатие не сжимает кнопки и не убирает их обводку (общее button:active из late.css).
-   v2.2.13: плавные переключения вида и панели фильтра без JS:
+   v2.2.14: плавные переключения вида и панели фильтра без JS:
    - фильтр: постоянная обёртка .b-scores_stats-popover держит стеклянную поверхность
 	 в ::before, а её высота плавно раскрывается и складывается (Vue мгновенно монтирует
-	 и снимает .b-scores_popover). Чипы и зазоры чуть уже, поэтому форма помещается
-	 в одну высоту 407px на всех ширинах сайдбара (768–1600 проверено);
+	 и снимает .b-scores_popover). Чипы и зазоры чуть уже, а внутренние отступы панели
+	 14px по бокам/сверху и 18px снизу, поэтому форма помещается в одну высоту 415px
+	 на всех ширинах сайдбара (768–1600 проверено); при открытии снизу добавляется
+	 14px отступа (margin-bottom), чтобы окно не прилипало к столбикам рейтинга;
    - кнопки вида: активная подложка — скользящая капсула ::before (позиция по :has()
-	 у nth-child); у столбцов и пирога общая минимальная высота 160px, поэтому блок
-	 и следующие секции не прыгают при смене вида;
+	 у nth-child); блок .b-scores_stats — сетка, у которой высота строки графика
+	 переключается под вид (столбики 118px, пирог 130px со строкой легенды 13px,
+	 возраст/пол 100px) и плавно анимируется, поэтому под столбиками нет пустого
+	 запаса, а кнопки вида опускаются/поднимаются вслед за диаграммой;
    - содержимое (столбики, кольцо, легенда, карточки сравнения) появляется с лёгким
 	 сдвигом/ростом; :not(.is-loading) перезапускает анимации после каждой загрузки;
    - затемнение .b-shade на пк всегда в слое и плавно проявляется/гаснет, поэтому
 	 окно сравнения не даёт вспышки фона при закрытии; само окно сайт удаляет из DOM
-	 синхронно — его исчезновение чистым CSS не анимируется. */
+	 синхронно — его исчезновение чистым CSS не анимируется. Затемнение выпадающих
+	 меню/поиска шапки (.is-submenu / .is-search-shade) идёт отдельным слоем z-index 9
+	 под шапкой (z-index 10), иначе оно перехватывало мышь и меню мигали бесконечно. */
 .b-scores_stats .b-scores_stats-unknown { display: none !important; }
+.b-scores_stats{--h:118px;display:grid;grid:auto auto auto var(--h) auto/minmax(0,1fr)}
+.b-scores_stats:has(.is-pie.is-active){--h:130px}
+.b-scores_stats:has(:is(.is-age,.is-sex).is-active){--h:100px}
 .b-scores_stats :is(.b-scores_stats-tool, .b-scores_stats-view) {
 	color: rgb(var(--text-2));
 	transition: background-color var(--ease-fast), color var(--ease-fast), box-shadow var(--ease-fast), scale var(--press-d, .32s) var(--press-e, cubic-bezier(.34, 1.56, .64, 1));
@@ -1283,11 +1292,12 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 .b-scores_stats .b-scores_stats-view { position: relative; z-index: 1; width: 28px; height: 24px; border-radius: var(--plate-radius); box-shadow: inset 0 0 #0000; }
 .b-scores_stats .b-scores_stats-view.is-active { background: transparent !important; box-shadow: none !important; color: rgb(var(--text-strong)) !important; }
 .b-scores_stats .b-scores_stats-popover { position: relative; height: 0; overflow: hidden; border-radius: var(--plate-radius-lg); box-shadow: var(--plate-shadow-strong); }
-.b-scores_stats .b-scores_stats-popover:has(> .b-scores_popover) { height: 407px; }
+.b-scores_stats .b-scores_stats-popover:has(.b-scores_popover){height:415px;margin-bottom:14px}
 .b-scores_stats .b-scores_stats-popover::before { content: ""; position: absolute; inset: 0; z-index: 0; border: 1px solid var(--plate-line); border-radius: inherit; background: color-mix(in srgb, var(--glass-deep) 90%, transparent); pointer-events: none; }
-.b-scores_stats .b-scores_stats-popover > .b-scores_popover { position: relative; z-index: 1; background: transparent; border-color: transparent; border-radius: 0; box-shadow: none; }
+.b-scores_stats .b-scores_stats-popover > .b-scores_popover { position: relative; z-index: 1; padding: 14px 14px 18px; background: transparent; border-color: transparent; border-radius: 0; box-shadow: none; }
 .b-scores_popover .head { color: rgb(var(--text-strong)); }
 .b-scores_stats .b-scores_stats-active .chip { background: rgba(var(--accent), .16) !important; color: rgb(var(--text)) !important; }
+.b-scores_pie .legend{line-height:13px}
 .b-scores_pie :is(.value, .name) { color: rgb(var(--text-strong)) !important; }
 .b-scores_pie :is(.label, .percent) { color: rgb(var(--text-2)) !important; }
 .b-scores_pie .slice { filter: brightness(1.35); }
@@ -1328,10 +1338,9 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 .b-scores_stats :is(.b-scores_stats-tool, .b-scores_stats-view.is-active):active { --sp: inset 0 0 0 1px rgba(var(--accent), .55); }
 .b-scores_filter .chip:active { --sp: inset 0 0 0 1px var(--plate-line); }
 .b-scores_filter .segmented button + button:active { --sp: inset 1px 0 var(--plate-line); }
-#rates_scores_stats,
-.b-scores_stats .b-scores_stats-pie { min-height: 160px; }
 @media (prefers-reduced-motion: no-preference) {
-	.b-scores_stats .b-scores_stats-popover { transition: height .32s var(--ease-out); }
+	.b-scores_stats { transition: grid-template-rows .3s var(--ease-out); }
+	.b-scores_stats .b-scores_stats-popover{transition:height .32s var(--ease-out),margin .32s}
 	.b-scores_stats .b-scores_stats-popover > .b-scores_popover { animation: sg-rise .28s var(--ease-out) backwards; }
 	.b-scores_stats .b-scores_stats-views::before { transition: translate .36s cubic-bezier(.34, 1.56, .64, 1); }
 	.b-scores_stats :is(.b-scores_stats-tool, .b-scores_stats-view):active { --press-d: .08s; --press-e: ease-out; scale: .9; }
@@ -1354,12 +1363,12 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 	.b-scores_compare .compare-card:nth-child(2) { animation-delay: .06s; }
 	.b-scores_compare .compare-card:nth-child(3) { animation-delay: .12s; }
 }
-@media screen and (min-width: 768px) {
-	.b-shade { display: block; opacity: 0; pointer-events: none; z-index: 1000; }
-	.b-shade.active,
-	body:has(.b-modal.is-scores_compare) .b-shade,
-	.l-top_menu-v2.is-submenu + .l-page + .b-shade,
-	.l-top_menu-v2.is-search-shade + .l-page + .b-shade { opacity: 1; pointer-events: auto; }
+@media screen and (min-width:768px) {
+	/* базово затемнение под шапкой (её z-index 10), как на сайте: иначе оно перехватывает
+	   мышь у выпадающих меню, и они бесконечно мигают; поверх — только у модалок */
+	.b-shade{display:block;opacity:0;pointer-events:none;z-index:9}
+	:is(.b-shade.active,body:has(.b-modal.is-scores_compare) .b-shade){opacity:1;pointer-events:auto;z-index:1000}
+	:is(.is-submenu,.is-search-shade)+.l-page+.b-shade{opacity:1;pointer-events:auto}
 }
 @media screen and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
 	.b-shade { transition: opacity .26s ease; }
