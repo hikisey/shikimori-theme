@@ -1,26 +1,5 @@
-/* shiki glass v2.2.17 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.18 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p2: ""; }
-
-.b-shiki_editor footer {
-    padding: 0 0 10px 0;
-}
-
-.b-log_entry a.bubbled-processed,
-a.b-link.bubbled-processed {
-}
-
-.b-log_entry.b-abuse_request .b-offtopic_marker {
-    left: 16px;
-    position: relative;
-    width: 65px;
-    top: 4.5px;
-}
-
-.b-log_entry.b-abuse_request .marker.b-summary_marker {
-    top: 4.5px;
-    position: relative;
-    width: 50px;
-}
 
 .b-log_entry.b-abuse_request .marker.b-abuse_marker {
     top: 4.5px;
@@ -5023,6 +5002,13 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 	.b-scores_compare .compare-card{animation:sg-rise .3s var(--ease-out) backwards;}
 	.b-scores_compare .compare-card:nth-child(2){animation-delay:.06s;}
 	.b-scores_compare .compare-card:nth-child(3){animation-delay:.12s;}
+}
+.b-scores_stats:has(.is-age.is-active) .slice[fill="#c3cbd4"] {
+	fill: rgba(var(--accent), .52);
+	filter: none;
+}
+.b-scores_stats:has(.is-age.is-active) li[title^="не указан:"] .swatch {
+	background: rgba(var(--accent), .52) !important;
 }
 @media screen and (min-width:768px) {
 	.b-shade{display:block;opacity:0;pointer-events:none;z-index:9}

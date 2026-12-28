@@ -6,24 +6,21 @@
    от акцента (s0, высокие) через смесь к тёплому оранжевому (s2) и приглушённому (s3). Следуют палитре. */
 .bar.simple .bar.s3 {
     background: color-mix(in srgb, color-mix(in srgb, var(--accent-warm) 55%, rgb(var(--text-3))) 42%, transparent);
-    transition: 0.2s ease-out, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s;
 }
 
 .bar.simple .bar.s2 {
     background: color-mix(in srgb, var(--accent-warm) 48%, transparent);
-    transition: 0.2s ease-out, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s;
 }
 
 .bar.simple .bar.s1 {
     background: color-mix(in srgb, color-mix(in srgb, rgb(var(--accent)) 50%, var(--accent-warm)) 52%, transparent);
-    transition: 0.2s ease-out, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s;
 }
 
 .bar.simple .bar.s0 {
     background: color-mix(in srgb, rgb(var(--accent)) 58%, transparent);
+}
+
+.bar.simple .bar:is(.s0, .s1, .s2, .s3) {
     transition: 0.2s ease-out, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
     min-height 0s;
 }

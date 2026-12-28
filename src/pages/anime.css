@@ -1382,6 +1382,14 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 	.b-scores_compare .compare-card:nth-child(2){animation-delay:.06s;}
 	.b-scores_compare .compare-card:nth-child(3){animation-delay:.12s;}
 }
+/* Сектор без возраста часто занимает почти всё кольцо. Убираем высветление. */
+.b-scores_stats:has(.is-age.is-active) .slice[fill="#c3cbd4"] {
+	fill: rgba(var(--accent), .52);
+	filter: none;
+}
+.b-scores_stats:has(.is-age.is-active) li[title^="не указан:"] .swatch {
+	background: rgba(var(--accent), .52) !important;
+}
 @media screen and (min-width:768px) {
 	/* базово затемнение под шапкой (её z-index 10), как на сайте: иначе оно перехватывает
 	   мышь у выпадающих меню, и они бесконечно мигают; поверх — только у модалок */

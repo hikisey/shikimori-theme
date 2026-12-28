@@ -1,4 +1,4 @@
-/* shiki glass v2.2.17 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.18 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p1: ""; }
 
 html {
@@ -13,14 +13,14 @@ html {
 
         --bg-color: var(--page-bg, 75, 95, 123);
         --bg-color-mobile: var(--page-bg-mobile, 62, 74, 92);
-        --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.2.17/themes/moon/bg.webp");
-        --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.2.17/themes/moon/bg_m.webp");
+        --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.2.18/themes/moon/bg.webp");
+        --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.2.18/themes/moon/bg_m.webp");
         --bg-zoom: 1;
         --bg-blur: 0px;
         --bg-blur-mobile: 1.5px;
         --bg-dim: .4;
         --bg-brightness-mobile: .9;
-        --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.2.17/themes/moon/banner.webp");
+        --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.2.18/themes/moon/banner.webp");
         --profile-banner-height: 300px;
         --profile-banner-height-mobile: 170px;
         --profile-banner-position: center;
@@ -4114,24 +4114,21 @@ aside.buttons :is(.item-share, .item-ban, .item-abuse, .item-spoiler, .item-cens
 
 .bar.simple .bar.s3 {
     background: color-mix(in srgb, color-mix(in srgb, var(--accent-warm) 55%, rgb(var(--text-3))) 42%, transparent);
-    transition: 0.2s ease-out, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s;
 }
 
 .bar.simple .bar.s2 {
     background: color-mix(in srgb, var(--accent-warm) 48%, transparent);
-    transition: 0.2s ease-out, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s;
 }
 
 .bar.simple .bar.s1 {
     background: color-mix(in srgb, color-mix(in srgb, rgb(var(--accent)) 50%, var(--accent-warm)) 52%, transparent);
-    transition: 0.2s ease-out, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s;
 }
 
 .bar.simple .bar.s0 {
     background: color-mix(in srgb, rgb(var(--accent)) 58%, transparent);
+}
+
+.bar.simple .bar:is(.s0, .s1, .s2, .s3) {
     transition: 0.2s ease-out, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
     min-height 0s;
 }
@@ -5517,4 +5514,25 @@ input[type="number"],
 
 .block .b-comment.shiki-object:last-child {
     border-bottom: none !important;
+}
+
+.b-shiki_editor footer {
+    padding: 0 0 10px 0;
+}
+
+.b-log_entry a.bubbled-processed,
+a.b-link.bubbled-processed {
+}
+
+.b-log_entry.b-abuse_request .b-offtopic_marker {
+    left: 16px;
+    position: relative;
+    width: 65px;
+    top: 4.5px;
+}
+
+.b-log_entry.b-abuse_request .marker.b-summary_marker {
+    top: 4.5px;
+    position: relative;
+    width: 50px;
 }
