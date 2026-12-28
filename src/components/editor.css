@@ -13,8 +13,7 @@
     padding: 2px 0 !important;
     color: rgba(var(--accent), 1) !important;
     background: var(--plate-bg-strong) !important;
-    transition: var(--ease-base), width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s !important;
+    transition: var(--ease-base), var(--sg-no-layout) !important;
     border: none !important;
     border-radius: var(--plate-radius);
     display: inline-block;
@@ -63,8 +62,7 @@
     font-family: var(--font-family);
     color: rgba(var(--text), 1) !important;
     border-radius: var(--plate-radius) !important;
-    transition: 0.3s ease-out, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s;
+    transition: 0.3s ease-out, var(--sg-no-layout);
     border: none!important;
     box-shadow: var(--plate-shadow-soft);
 }
@@ -99,11 +97,11 @@
     border: 2px dashed color-mix(in srgb, var(--tone-a5aae6) 20%, transparent);
     border-radius: 6px;
     padding: 0 6px;
-    transition: var(--ease-fast), width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s, min-height 0s;
+    transition: var(--ease-fast), var(--sg-no-layout);
 }
 
 .b-spoiler {
-    transition: 0.5s ease, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s, min-height 0s;
+    transition: 0.5s ease, var(--sg-no-layout);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -303,7 +301,7 @@
     line-height: 23px;
     border-radius: 9px;
     padding: 0 10px;
-    transition: 0.2s all, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s, min-height 0s;
+    transition: 0.2s all, var(--sg-no-layout);
 
     z-index: 3;
     position: relative;

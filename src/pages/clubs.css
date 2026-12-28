@@ -2,8 +2,7 @@
    клубы */
 
 .b-clubs-menu .admin .b-user {
-    transition: 1s ease-out, -webkit-1s ease-out, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s;
+    transition: 1s ease-out, -webkit-1s ease-out, var(--sg-no-layout);
     text-decoration: none !important;
 }
 
@@ -63,8 +62,7 @@
 }
 
 .b-clubs.one-line .b-club {
-    transition: 0.2s ease-out, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s;
+    transition: 0.2s ease-out, var(--sg-no-layout);
 }
 
 .club-actions .invite,
@@ -81,7 +79,7 @@
 .club-actions .broadcast:before,
 .club-actions .edit-club:before,
 .club-actions .leave:before {
-    transition: var(--ease-fast), width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s, min-height 0s;
+    transition: var(--ease-fast), var(--sg-no-layout);
     color: rgba(var(--accent), 1);
 }
 

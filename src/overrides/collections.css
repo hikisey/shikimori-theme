@@ -1,0 +1,371 @@
+/* ===== overrides/collections =====
+   Ленты главной, фильтры каталога, сообщения и «Полезное». */
+
+/* ── дом pages/dashboard.css · без доказательства ── */
+@media screen and (max-width: 1023px) {
+    .p-dashboards-show .v2 :is(.fc-ongoings, .cc-ongoings) :is(.mobile-slider-prev, .mobile-slider-next) {
+        top: 0;
+        width: 32px;
+        height: calc((33.333vw - 16px) * 1.42);
+        max-height: 210px;
+        margin-top: 0;
+        align-items: center;
+    }
+    .p-dashboards-show .v2 :is(.fc-ongoings, .cc-ongoings) .mobile-slider-prev:before,
+    .p-dashboards-show .v2 :is(.fc-ongoings, .cc-ongoings) .mobile-slider-next:before {
+        max-height: 100%;
+        height: 100%;
+        opacity: .88;
+        filter: none;
+        background: linear-gradient(to right, color-mix(in srgb, var(--glass-deep) 75%, transparent), transparent) !important;
+        border-radius: 10px 0 0 10px;
+    }
+    .p-dashboards-show .v2 :is(.fc-ongoings, .cc-ongoings) .mobile-slider-next:before {
+        background: linear-gradient(to left, color-mix(in srgb, var(--glass-deep) 75%, transparent), transparent) !important;
+        border-radius: 0 10px 10px 0;
+    }
+    .p-dashboards-show .v2 :is(.fc-ongoings, .cc-ongoings) .mobile-slider-prev:after,
+    .p-dashboards-show .v2 :is(.fc-ongoings, .cc-ongoings) .mobile-slider-next:after {
+        font-family: FontAwesome, sans-serif;
+        font-size: 18px;
+        font-weight: normal;
+        color: rgb(var(--text-strong)) !important;
+        text-shadow: 0 1px 4px rgba(var(--shade), .8) !important;
+        filter: none;
+        z-index: 2;
+    }
+    .p-dashboards-show .v2 :is(.fc-ongoings, .cc-ongoings) .mobile-slider-prev:after {
+        content: "\f053";
+    }
+    .p-dashboards-show .v2 :is(.fc-ongoings, .cc-ongoings) .mobile-slider-next:after {
+        content: "\f054";
+    }
+}
+
+.p-dashboards-show .headline-with-help {
+    color: rgb(var(--text-strong));
+}
+
+.p-dashboards-show .help-circle {
+    background: color-mix(in srgb, var(--glass-deep) 65%, transparent);
+    border: 1px solid rgba(var(--glass-light), .14);
+    color: rgb(var(--text-2));
+}
+
+.p-dashboards-show .help-circle_popup {
+    background: var(--drop-bg);
+    border: 1px solid var(--drop-border);
+    box-shadow: var(--drop-shadow);
+    color: rgb(var(--text));
+    border-radius: var(--drop-radius);
+}
+
+.p-dashboards-show .review-slide,
+.p-dashboards-show .review-slide:is(.color-0, .color-1, .color-2) {
+    /* v1.7.23: без backdrop-filter — карточки и так лежат на стеклянном блоке, а десять
+       размытий 350×270 в ленте пересчитывались в каждом кадре прокрутки (rip, главная).
+       Фон чуть плотнее (62 → 68%), чтобы обои под ним читались так же спокойно. */
+    background: color-mix(in srgb, var(--glass-deep) 68%, transparent);
+    border: 1px solid rgba(var(--glass-light), .08);
+    border-radius: var(--plate-radius-lg);
+    box-shadow: var(--plate-shadow-soft);
+}
+
+.p-dashboards-show :is(.review-slide a.mini-review-title, .mini-review-title) {
+    color: rgb(var(--text-strong));
+}
+
+.p-dashboards-show :is(.mini-review-author, .mini-review-score, .mini-review-eyebrow) {
+    color: rgb(var(--text-2));
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .p-dashboards-show .v2 .block2.site_news .skyblue a:hover,
+    .p-dashboards-show .review-slide a.mini-review-title:hover {
+        color: rgba(var(--accent), 1);
+    }
+    .p-dashboards-show .help-circle:hover {
+        background: color-mix(in srgb, var(--glass-deep) 80%, transparent);
+        color: rgb(var(--text-strong));
+    }
+}
+
+/* ── дом pages/catalog.css · перебивает правило выше в этом файле ── */
+.b-collection-filters .random-anime-button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+    border-radius: var(--plate-radius);
+    text-align: center;
+}
+
+/* ── дом pages/catalog.css · без доказательства ── */
+.b-checkbox-dropdown_trigger,
+.b-checkbox-dropdown_menu,
+.b-checkbox-dropdown_search,
+.b-collection-filters :is(.season-selector-box, .season-selector select, .season-selector_add, .range-selector_input, .range-selector_apply, .range-selector-box_hint, .range-selector-box_hint_popup, .year-dropdown, .year-dropdown_trigger, .year-dropdown_list) {
+    background: var(--field-bg) !important;
+    border: 1px solid var(--field-border) !important;
+    border-radius: var(--field-radius) !important;
+    color: rgb(var(--text)) !important;
+    box-shadow: none;
+}
+
+/* ── дом pages/catalog.css · перебивает правило выше в этом файле ── */
+.b-checkbox-dropdown_trigger,
+.b-collection-filters :is(.season-selector select, .season-selector_add, .range-selector_input, .range-selector_apply, .year-dropdown_trigger) {
+    min-height: var(--field-height);
+    line-height: 1.3;
+    padding: 4px 10px;
+    box-sizing: border-box;
+}
+
+/* ── дом pages/catalog.css · без доказательства ── */
+.b-checkbox-dropdown_trigger::after,
+.b-checkbox-dropdown_empty,
+.b-collection-filters :is(.range-selector_label, .range-selector_reset, .season-selector_remove) {
+    color: rgb(var(--text-2));
+}
+
+.b-checkbox-dropdown.open .b-checkbox-dropdown_trigger,
+.b-checkbox-dropdown_search:focus,
+.b-collection-filters :is(.season-selector select, .range-selector_input):focus {
+    border-color: var(--field-open-border) !important;
+    box-shadow: var(--field-open-ring);
+}
+
+/* ── дом pages/catalog.css · перебивает правило выше в этом файле ── */
+.b-checkbox-dropdown_menu,
+.b-collection-filters :is(.year-dropdown_list, .range-selector-box_hint_popup) {
+    background: var(--drop-bg) !important;
+    border-color: var(--drop-border) !important;
+    box-shadow: var(--drop-shadow) !important;
+    z-index: 11;
+}
+
+/* ── дом pages/catalog.css · без доказательства ── */
+.b-collection-filters .mode-toggle {
+    background: color-mix(in srgb, var(--glass-deep) 70%, transparent);
+    border: 1px solid var(--field-border);
+    border-radius: 12px;
+}
+
+.b-collection-filters .mode-toggle_option {
+    color: rgb(var(--text-2));
+}
+
+.b-collection-filters .mode-toggle_thumb {
+    background: rgba(var(--accent), .85);
+}
+
+.b-collection-filters .mode-toggle[data-value="or"] .mode-toggle_option-or,
+.b-collection-filters .mode-toggle[data-value="and"] .mode-toggle_option-and {
+    color: rgb(var(--text-strong));
+}
+
+/* ── дом components/forms.css · без доказательства ── */
+.b-collection-filters .studio_tags :is(.vue-tags-input, .ti-input),
+.b-input.studio_tags :is(.vue-tags-input, .ti-input) {
+    background: var(--field-bg) !important;
+    border: 1px solid var(--field-border) !important;
+    border-radius: var(--field-radius) !important;
+}
+
+/* ── дом pages/catalog.css · без доказательства ── */
+@media (hover: hover) and (pointer: fine) {
+    .b-checkbox-dropdown_trigger:hover,
+    .b-collection-filters :is(.season-selector_add, .range-selector_apply, .range-selector-box_hint, .year-dropdown_trigger):hover {
+        border-color: var(--field-border-hover) !important;
+        color: rgb(var(--text-strong)) !important;
+    }
+    .b-collection-filters :is(.range-selector_reset, .season-selector_remove):hover {
+        color: rgba(var(--accent), 1);
+    }
+}
+
+/* ── дом pages/dashboard.css · перебивает правило выше в этом файле ── */
+@media screen and (max-width: 1023px) {
+    .p-dashboards-show .v2 .my-list {
+        background: color-mix(in srgb, var(--glass-deep) 82%, transparent);
+        border: 1px solid rgba(var(--glass-light), .16);
+        box-shadow: var(--plate-shadow-strong);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+    }
+    .p-dashboards-show .v2 .my-list,
+    .p-dashboards-show .v2 .my-list .label,
+    .p-dashboards-show .v2 .my-list .label span,
+    .p-dashboards-show .v2 .my-list .notice,
+    .p-dashboards-show .v2 .my-list .misc,
+    .p-dashboards-show .v2 .my-list .date,
+    .p-dashboards-show .history .notice,
+    .p-dashboards-show .history .misc,
+    .p-dashboards-show .c-history .entry .misc,
+    .p-dashboards-show .v2 .f-user .notice,
+    .p-profiles .profile-head .c-history .entry .misc,
+    .p-profiles .profile-head .c-history .entry .date {
+        color: rgba(var(--text), .88);
+        opacity: 1;
+    }
+}
+
+/* ── дом pages/catalog.css · без доказательства ── */
+.l-menu .b-block_list li,
+.l-menu .b-block_list li :is(a, a:link, a:visited, a:focus, a:focus-visible, a:active),
+.b-collection-filters .b-block_list li,
+.b-collection-filters .b-block_list li :is(a, a:link, a:visited, a:focus, a:focus-visible, a:active),
+.c-filters .c-ms-option:not(#u),
+.c-filters .c-ms-option:not(#u):is(:focus, :focus-visible, :active) {
+    -webkit-tap-highlight-color: transparent;
+    background-color: transparent !important;
+    color: rgb(var(--text)) !important;
+}
+.l-menu .b-block_list li:is(:focus, :focus-visible, :active, .selected),
+.l-menu .b-block_list li.selected :is(a, a:link, a:visited, a:focus, a:focus-visible, a:active),
+.b-collection-filters .b-block_list li:is(:focus, :focus-visible, :active, .selected),
+.b-collection-filters .b-block_list li.selected :is(a, a:link, a:visited, a:focus, a:focus-visible, a:active),
+.c-filters .c-ms-option:not(#u):is(:active, .is-on) {
+    background: color-mix(in srgb, rgb(var(--accent)) 18%, rgba(var(--glass), .55)) !important;
+    color: rgb(var(--text-strong)) !important;
+    border-radius: var(--plate-radius);
+    box-shadow: none !important;
+}
+/* ── дом pages/catalog.css · перебивает правило выше в этом файле ── */
+@media (hover: none), (pointer: coarse) {
+    .l-menu .b-block_list li:hover,
+    .l-menu .b-block_list li:hover a,
+    .b-collection-filters .b-block_list li:hover,
+    .b-collection-filters .b-block_list li:hover a,
+    .c-filters .c-ms-option:not(#u):hover {
+        color: rgb(var(--text)) !important;
+        background-color: transparent !important;
+    }
+    .l-menu .b-block_list li.selected:hover,
+    .l-menu .b-block_list li.selected:hover a,
+    .b-collection-filters .b-block_list li.selected:hover,
+    .b-collection-filters .b-block_list li.selected:hover a,
+    .c-filters .c-ms-option:not(#u).is-on:hover {
+        color: rgb(var(--text-strong)) !important;
+        background: color-mix(in srgb, rgb(var(--accent)) 18%, rgba(var(--glass), .55)) !important;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .l-menu .b-block_list li:hover,
+    .b-collection-filters .b-block_list li:hover,
+    .c-filters .c-ms-option:not(#u):hover {
+        background: color-mix(in srgb, rgb(var(--accent)) 14%, rgba(var(--glass), .45)) !important;
+        color: rgb(var(--text-strong)) !important;
+        border-radius: var(--plate-radius);
+        box-shadow: none !important;
+    }
+}
+/* ── дом pages/messages.css · без доказательства ── */
+body#messages_index .l-content > .subheadline,
+body#dialogs_index .l-content > .subheadline,
+body#dialogs_show .l-content > .subheadline,
+body.p-messages .l-content > .subheadline,
+body.p-dialogs .l-content > .subheadline {
+    clear: both;
+    position: relative;
+    z-index: 0;
+    margin-top: 4px;
+}
+
+/* ── дом pages/forum.css · без доказательства ── */
+.p-user_tools .b-useful_card {
+    background: var(--plate-bg) !important;
+    border: 1px solid rgba(var(--glass-light), .10);
+    border-radius: var(--plate-radius-lg);
+    color: rgb(var(--text));
+    box-shadow: var(--plate-shadow);
+    overflow: hidden;
+}
+.p-user_tools .b-useful_card .poster,
+.p-user_tools .b-useful_card .poster img {
+    border-radius: var(--plate-radius-lg) var(--plate-radius-lg) 0 0;
+    border: 0;
+    margin-bottom: 0;
+}
+.p-user_tools .b-useful_card .body {
+    background: var(--plate-bg) !important;
+    border: 0;
+    border-radius: 0 0 var(--plate-radius-lg) var(--plate-radius-lg);
+    box-shadow: none;
+    color: rgb(var(--text));
+    margin-top: 0;
+}
+.p-user_tools .b-useful_card .title a {
+    color: rgb(var(--text-strong));
+}
+.p-user_tools .b-useful_card .description {
+    color: rgba(var(--text), .88);
+}
+.p-user_tools .b-useful_search,
+.p-user_tools .b-useful_search input,
+.p-user_tools .b-useful_filter {
+    background: var(--field-bg) !important;
+    border: 1px solid var(--field-border) !important;
+    border-radius: var(--field-radius) !important;
+    color: var(--field-text) !important;
+    box-shadow: none;
+}
+.p-user_tools .b-useful_controls :is(a, button, .b-button, .b-link_button):not(.vote) {
+    background: var(--btn-bg) !important;
+    color: var(--btn-text) !important;
+    border: 0;
+    border-radius: var(--plate-radius);
+    box-shadow: var(--plate-shadow-soft);
+}
+.p-user_tools .b-useful_card .vote {
+    background: color-mix(in srgb, var(--glass-deep) 55%, transparent);
+    border: 0;
+    border-radius: 8px;
+}
+@media (hover: hover) and (pointer: fine) {
+    .p-user_tools .b-useful_controls :is(a, button, .b-button, .b-link_button):not(.vote):hover {
+        background: var(--btn-bg-hover) !important;
+        color: var(--btn-text) !important;
+    }
+    .p-user_tools .b-useful_search:hover,
+    .p-user_tools .b-useful_filter:hover {
+        border-color: var(--field-border-hover) !important;
+    }
+    .p-user_tools .b-useful_card:hover {
+        transform: none;
+    }
+}
+
+/* v1.7.22: автор в карточке «Полезного» и фильтры-пилюли (Все типы / Программа / Стиль / Другое).
+   Сайт красил их белым (#fff, при наведении на автора — светло-серый #f0f2f4). Теперь стекло
+   темы и акцент; наведение только меняет цвет, ничего не сдвигает. */
+.p-user_tools .b-useful_card .author {
+    color: rgba(var(--text-2), 1);
+    transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.p-user_tools .b-useful_chip {
+    background: var(--field-bg) !important;
+    border: 1px solid var(--field-border) !important;
+    color: rgba(var(--text-2), 1) !important;
+    box-shadow: none !important;
+}
+.p-user_tools .b-useful_chip.is-active {
+    background: rgba(var(--accent), .24) !important;
+    border-color: rgba(var(--accent), .6) !important;
+    color: rgb(var(--text-strong)) !important;
+}
+.p-user_tools .b-useful_chip:focus-visible {
+    box-shadow: 0 0 0 3px rgba(var(--accent), .3) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+    .p-user_tools .b-useful_card .author:hover {
+        background: rgba(var(--accent), .16);
+        box-shadow: inset 0 0 0 1px rgba(var(--accent), .35);
+        color: rgba(var(--accent), 1);
+    }
+    .p-user_tools .b-useful_chip:hover:not(.is-active) {
+        border-color: rgba(var(--accent), .6) !important;
+        color: rgba(var(--accent), 1) !important;
+    }
+}

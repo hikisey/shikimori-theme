@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Разбор src/ на плоский список правил в порядке каскада + оценка безопасности переноса."""
 import re, os
-SRC=os.environ.get('SRC','/workspace/st/src')
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+SRC=os.environ.get('SRC',str(HERE.parents[2]/'src'))
 def man(): return [l.strip() for l in open(os.path.join(SRC,'manifest.txt')) if l.strip() and not l.startswith('#')]
 def skipc(s,i): return s.find('*/',i+2)+2
 def blk_end(s,i):
@@ -214,7 +216,7 @@ def ctx_disjoint(a,b):
     return False
 # ---- page-scope disjointness (body classes/ids) ----
 import json as _j
-_COMBOS=[set(c) for c in _j.load(open('/workspace/rf/bodycombos.json'))]
+_COMBOS=[set(c) for c in _j.loads((HERE/'bodycombos.json').read_text())]
 _BODYTOK=set().union(*_COMBOS)
 BASE={'.p-profiles','.p-db_entries','.p-animes','.p-people','.p-characters','.p-mangas','.p-ranobe'}
 def strip_fn(sel):
@@ -243,7 +245,11 @@ def page_disjoint(s1,s2):
     return False
 def vnorm(v): return ' '.join(v.replace('!important','').split()).lower()
 import pickle as _p
-_IDX=_p.load(open(os.environ.get('CLSIDX','/workspace/rf/clsidx.pkl'),'rb'))
+# Без индекса не делаем выводов о несовместимости классов.
+_IDX={}
+if 'CLSIDX' in os.environ:
+    with open(os.environ['CLSIDX'],'rb') as index:
+        _IDX=_p.load(index)
 def subj_classes(sel):
     s=sel
     while re.search(r'\([^()]*\)',s): s=re.sub(r'\([^()]*\)','',s)
@@ -259,7 +265,6 @@ def class_disjoint(s1,s2):
         it=_IDX[c] if it is None else it&_IDX[c]
         if not it: return True
     return False
-_IDX=_p.load(open(os.environ.get('CLSIDX','/workspace/rf/clsidx.pkl'),'rb'))
 def subj_tokens(sel):
     s=sel
     while re.search(r'\([^()]*\)',s): s=re.sub(r'\([^()]*\)','',s)

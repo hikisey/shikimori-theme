@@ -1,7 +1,8 @@
 # python3 remap.py map.tsv TAG > newmap.tsv : строки map (по late.css из TAG) -> строки в текущем late.css
-import sys,subprocess,re,collections;sys.path.insert(0,'/workspace/rf');import cascade as C
-old=subprocess.check_output(['git','-C','/workspace/st','show',sys.argv[2]+':src/overrides/late.css']).decode()
-cur=open('/workspace/st/src/overrides/late.css',encoding='utf-8').read()
+import sys,subprocess,re,collections;import cascade as C
+from pathlib import Path
+old=subprocess.check_output(['git','-C',Path(C.SRC).parent,'show',sys.argv[2]+':src/overrides/late.css']).decode()
+cur=(Path(C.SRC)/'overrides/late.css').read_text(encoding='utf-8')
 def blocks(s):
     out={}
     for (st,en,pre,bs) in C.parse_blocks(s):

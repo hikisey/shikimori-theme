@@ -2,6 +2,7 @@
 """Темы-варианты: themes/<slug>/site.css собирается из корневого site.css (тот же текст, импорты и
 комментарии) с заменой значений палитры. Запускать после каждого изменения site.css и при выпуске
 (после замены версии в site.css): python3 tools/build_themes.py
+Из тех же импортов и палитр собираются README и текст для клуба в docs/club.bbcode.
 Палитру темы по умолчанию (DEFAULT) скрипт пишет и в сам корневой site.css. Скриншот темы — preview.webp
 (компьютер и телефон одной картинкой, tools/preview_pair.py).
 Обои темы лежат рядом (bg.webp ≤3840, bg_m.webp 1080×1920) и подключаются с raw.githubusercontent.com по тегу
@@ -28,8 +29,8 @@ BASE = {
 DESC = {
     "moon": ("месяц в ночных облаках, на телефоне — вороны и газетная бумага; синее стекло и лунно-голубой акцент.",
              "облака — автор неизвестен (Pinterest), увеличены до 4K нейросетью Real-ESRGAN; вороны — Telegram-канал [@wallpaper_hd_svstmrn](https://t.me/wallpaper_hd_svstmrn)."),
-    "crimson": ("графит и алый акцент; до v1.7.21 это была тема по умолчанию.",
-                "обои — как в прежней основной теме; баннер — Pinterest, автор неизвестен."),
+    "crimson": ("графитовое стекло и алый акцент.",
+                "авторы обоев и баннера неизвестны, баннер найден на Pinterest."),
     "neon": ("ночной квартал в неоне: тёплый тёмный фон и мятный акцент.",
              "обои «Neon Shallows», автор неизвестен (найдены на Pinterest и wallpapersden.com)."),
     "torii": ("ворота-тории в туманном лесу: зелёное стекло и шалфейный акцент.",
@@ -93,45 +94,65 @@ def apply(s, v):
     return s
 
 
+def update_info(site):
+    """Версия в заголовке, в четырёх импортах и в подвале должна совпадать."""
+    footer = (ROOT / "src/layout/footer.css").read_text(encoding="utf-8")
+    version = re.search(r'--theme-version:\s*"(\d+\.\d+\.\d+)"', footer)
+    if not version:
+        sys.exit("Проверьте --theme-version в src/layout/footer.css: ожидается X.Y.Z.")
+    ver = "v" + version.group(1)
+    imports = re.findall(r"^\s*(@import\b[^\n]+)", re.sub(r"/\*.*?\*/", "", site, flags=re.S), re.M)
+    expected = [
+        f'@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/{ver}/css/part_{i:02d}.css");'
+        for i in range(1, 5)
+    ]
+    if imports != expected or not site.startswith(f"/* shiki glass {ver} —"):
+        sys.exit(f"Проверьте site.css: ожидаются заголовок {ver} и четыре импорта {ver} по порядку.")
+    return ver, "\n".join(imports)
+
+
 def main():
     path = ROOT / "site.css"
     site = path.read_text(encoding="utf-8")
-    ver = re.search(r"/(v\d+\.\d+\.\d+)/css/part_01\.css", site).group(1)
+    ver, imports = update_info(site)
     # корневой site.css = тема по умолчанию
     site = apply(site, values(DEFAULT, ver))
     path.write_text(site, encoding="utf-8")
     print("site.css: палитра темы по умолчанию —", THEMES[DEFAULT][0])
+    styles = {}
     for slug, (name, _) in THEMES.items():
         s = apply(site, values(slug, ver))
         s = s.replace("/* shiki glass " + ver + " —", f"/* shiki glass {ver}, тема «{name}» —", 1)
         out = ROOT / "themes" / slug / "site.css"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(s, encoding="utf-8")
+        styles[slug] = s.rstrip("\n")
         print(out.relative_to(ROOT), len(s.encode()), "байт")
+    guide = readme(ver, imports, styles)
+    club(ver, imports, styles, guide)
 
 
-def readme():
-    """Раздел README между <!-- themes:start --> и <!-- themes:end -->: на каждую тему заголовок, описание,
-    скриншот (компьютер и телефон одной картинкой, всегда виден) и сворачиваемый блок с полным site.css."""
+def readme(ver, imports, styles):
+    """Обновление одним блоком и отдельный раздел для первой установки."""
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf-8")
+    for section in ("update", "themes"):
+        start, end = f"<!-- {section}:start -->", f"<!-- {section}:end -->"
+        if text.count(start) != 1 or text.count(end) != 1 or text.index(start) >= text.index(end):
+            sys.exit(f"Проверьте метки раздела {section} в README.md")
+    a, b = "<!-- update:start -->", "<!-- update:end -->"
+    block = f"{a}\n\n**shiki glass {ver}**\n\n```css\n{imports}\n```\n\n"
+    text = text[:text.index(a)] + block + text[text.index(b):]
     a, b = "<!-- themes:start -->", "<!-- themes:end -->"
-    if a not in text or b not in text:
-        return
     out = [a, ""]
     for slug in THEMES:
         name = THEMES[slug][0]
         desc, src = DESC[slug]
-        if slug == DEFAULT:
-            title = f"{name} (по умолчанию)"
-            note = "Это обычный <code>site.css</code> из корня репозитория (раздел «Установка»)."
-        else:
-            title, note = name, ""
-        css = (ROOT / "themes" / slug / "site.css").read_text(encoding="utf-8")
+        title = name + (" (по умолчанию)" if slug == DEFAULT else "")
         out += [
             f"### {title}",
             "",
-            f"{desc[0].upper() + desc[1:]} {note}".rstrip(),
+            desc[0].upper() + desc[1:],
             "",
             # компьютер и телефон — одной картинкой (tools/preview_pair.py): одинаковой высоты
             # и в одном масштабе и на компьютере, и в мобильном GitHub
@@ -143,7 +164,7 @@ def readme():
             f"<summary>CSS-код темы «{name}»</summary>",
             "",
             "```css",
-            css.rstrip("\n"),
+            styles[slug],
             "```",
             "",
             "</details>",
@@ -151,10 +172,106 @@ def readme():
         ]
     out.append(b)
     i, j = text.index(a), text.index(b) + len(b)
-    path.write_text(text[:i] + "\n".join(out) + text[j:], encoding="utf-8")
-    print("README.md: раздел тем обновлён")
+    text = text[:i] + "\n".join(out) + text[j:]
+    guide = palette_guide(text)
+    path.write_text(text, encoding="utf-8")
+    print("README.md: обновлены инструкции и готовые темы")
+    return guide
+
+
+def palette_guide(text):
+    """Шикимори не разбирает [table]. Превращаем таблицу README в список для телефона."""
+    section = text.partition("## Цвета, обои и баннер\n")[2].partition("\n## ")[0]
+    intro, _, table = section.partition("| Переменная | Что меняет |")
+    rows = re.findall(r"^\| (`--[^|]+) \| ([^|]+) \|$", table, re.M)
+    if not rows or len(rows) != table.count("\n| `--"):
+        sys.exit("Проверьте таблицу «Цвета, обои и баннер» в README.md")
+    def bb(s):
+        return re.sub(r"`([^`]+)`|\*\*([^*]+)\*\*", lambda m: f"[b]{m[1] or m[2]}[/b]", s.strip())
+    items = "\n".join(f"{bb(key)} — {bb(desc)}" for key, desc in rows)
+    tips = table.split("\n\n", 1)[1].replace("> [!WARNING]\n> ", "")
+    return (bb(intro) + "\n\n[spoiler=Настройки палитры: переменная и что она меняет]\n"
+            + items + "\n[/spoiler]\n\n" + bb(tips))
+
+
+def club(ver, imports, styles, guide):
+    """Готовое описание клуба shiki glass на shikimori.rip. Публикация вручную."""
+    repo = "https://github.com/Hikisey/shikimori-theme"
+    raw = f"https://raw.githubusercontent.com/Hikisey/shikimori-theme/{ver}"
+    out = [f"""[center][size=18][b]shiki glass[/b][/size]
+Тёмная стеклянная тема для shikimori.io и shikimori.rip
+Компьютер и телефон · [url={repo}/releases/tag/{ver}]Что нового в {ver}[/url][/center]
+
+[size=15][b]Обновить до {ver}[/b][/size]
+
+Уже пользуетесь shiki glass? Для всех шести оформлений подходит один блок. Промежуточные версии можно пропустить.
+
+1. Скопируйте все четыре строки ниже.
+2. Откройте [b]Настройки → Внешний вид сайта → Стили сайта[/b].
+3. Замените [b]только четыре строки @import[/b] от part_01.css до part_04.css. Всё ниже оставьте как есть — сохранятся цвета, обои, баннер и личные стили.
+4. Нажмите [b]Сохранить[/b] и обновите страницу.
+
+```css
+{imports}
+```
+Версию смотрите в строках @import или внизу страницы на компьютере. Номера в комментариях и ссылках на обои менять не нужно.
+
+Если на GitHub уже вышла новая версия, скопируйте [url={repo}#обновление]актуальный блок обновления[/url].
+
+[hr]
+[size=15][b]Установить впервые или сменить оформление[/b][/size]
+
+Выберите оформление в разделе «Готовые темы». Раскройте «CSS-код темы», скопируйте код [b]целиком[/b] и вставьте в пустое поле «Стили сайта». Нажмите [b]Сохранить[/b] и обновите страницу. Четыре строки из блока обновления уже внутри.
+
+Если у вас есть свои стили, сначала сохраните их копию. Чтобы добавить shiki glass со стандартным оформлением к своему CSS, вставьте четыре строки из блока обновления в самый верх поля. На shikimori.io дополнительные импорты после них могут не загрузиться.
+
+[hr]
+[size=15][b]Цвета, обои и баннер[/b][/size]
+
+{guide}
+
+[spoiler=Если установлены только четыре строки: пример настройки]
+Добавьте этот блок под четырьмя строками @import. Замените адреса в кавычках на свои или удалите строки с ненужными картинками.
+```css
+@media screen and (min-width: 1px) {{
+  html:root {{
+    --accent: 150, 184, 236;
+    --bg-image: url("https://…/обои.webp");
+    --bg-image-mobile: url("https://…/обои-телефон.webp");
+    --profile-banner: url("https://…/баннер.webp");
+  }}
+}}
+```
+[/spoiler]
+
+[hr]
+[size=15][b]Готовые темы[/b][/size]
+"""]
+    for slug, (name, _) in THEMES.items():
+        title = name + (" (по умолчанию)" if slug == DEFAULT else "")
+        out.append(f"""[b]{title}[/b] — {DESC[slug][0]}
+[img]{raw}/themes/{slug}/preview.webp[/img]
+[spoiler=CSS-код темы «{name}» — скопируйте целиком]
+```css
+{styles[slug]}
+```
+Тот же файл: [url={raw}/themes/{slug}/site.css]raw[/url] · [url={repo}/blob/{ver}/themes/{slug}/site.css]GitHub[/url][/spoiler]
+""")
+    out.append(f"""[hr]
+[size=15][b]Помощь[/b][/size]
+
+Если строк @import у темы больше или меньше четырёх, сохраните копию стиля и замените все импорты shiki glass блоком выше. Отдельная строка с CodeMirror_dark.css не нужна: редактор встроен.
+
+Если какая-то часть не загрузилась, откройте сброс кеша на своём сайте: [url=https://shikimori.io/tests/reset_styles_cache]shikimori.io[/url] · [url=https://shikimori.rip/tests/reset_styles_cache]shikimori.rip[/url]. Вставьте адрес этой части из строк @import, отправьте форму, сохраните стиль ещё раз и обновите страницу.
+
+[url={repo}]Инструкция на GitHub[/url] · [url={repo}/releases]История обновлений[/url] · [url=https://shikimori.rip/clubs/50056-shiki-glass-tema-dlya-shikimori/topics/5017626-bagi-i-predlozheniya]Баги и предложения[/url]
+
+Основа темы: [url=https://github.com/ed-main]E-design от ed-main[/url].
+""")
+    path = ROOT / "docs/club.bbcode"
+    path.write_text("\n".join(out), encoding="utf-8")
+    print("docs/club.bbcode: описание для вставки в клуб")
 
 
 if __name__ == "__main__":
     main()
-    readme()

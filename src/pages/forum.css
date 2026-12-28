@@ -15,8 +15,7 @@
     position: relative;
     padding: 0 1px;
     margin: 2px !important;
-    transition: var(--ease-base), width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s !important;
+    transition: var(--ease-base), var(--sg-no-layout) !important;
     border: none !important;
     border-radius: var(--plate-radius);
 }
@@ -76,8 +75,7 @@
     background: var(--plate-bg);
     color: rgba(var(--text-2), 1);
     border: none;
-    transition: var(--ease-base), width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s;
+    transition: var(--ease-base), var(--sg-no-layout);
     border-radius: var(--plate-radius-lg);
     box-shadow: 0 2px 6px 2px rgba(var(--shade), 0.05) !important;
 }
@@ -207,7 +205,7 @@
 
 .b-animes-menu .menu-topics-block .history-entry-tooltip .tooltip-details a {
     color: rgba(var(--text-strong), 1) !important;
-    transition: var(--ease-fast), width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s, min-height 0s;
+    transition: var(--ease-fast), var(--sg-no-layout);
 }
 
 /*Новый тех ред */
@@ -900,7 +898,6 @@
 .b-topic.b-review-topic > .inner header img {
     border-radius: 50%;
 }
-.p-user_tools .b-useful_card .vote.up { color: rgb(var(--text-strong)); }
 .p-user_tools .b-useful_card .vote.up { color: rgb(var(--text-strong)); }
 
 @media (hover: hover) and (pointer: fine) {

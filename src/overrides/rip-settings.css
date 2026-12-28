@@ -1,0 +1,57 @@
+/* ===== overrides/rip-settings =====
+   Карточки типов аккаунта и синхронизация на shikimori.rip. */
+
+/* v1.6.1 */
+.block-rip-settings,
+.block-rip-account-type {
+    background: var(--plate-bg) !important;
+    border: 1px solid rgba(var(--glass-light), .12) !important;
+    border-radius: var(--plate-radius-lg);
+    box-shadow: var(--plate-shadow);
+    color: rgb(var(--text)) !important;
+}
+.block-rip-title { color: rgb(var(--text-strong)) !important; }
+.block-rip-settings :is(h2, h3, h4, p, li, label, span),
+.block-rip-account-type :is(h3, p),
+.block-rip-list li,
+.block-rip-actions,
+.block-rip-actions :is(p, div, span) { color: rgb(var(--text)) !important; }
+.block-rip-info {
+    background: color-mix(in srgb, rgb(var(--accent)) 12%, rgba(var(--glass), .45)) !important;
+    border: 1px solid rgba(var(--accent), .28) !important;
+    border-radius: var(--plate-radius);
+    color: rgb(var(--text)) !important;
+}
+.block-rip-settings :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]):not([type="submit"]) {
+    background: var(--field-bg) !important;
+    border: 1px solid var(--field-border) !important;
+    border-radius: var(--field-radius) !important;
+    color: var(--field-text) !important;
+}
+.block-rip-account-type.is-active {
+    background: color-mix(in srgb, rgb(var(--accent)) 16%, rgba(var(--glass), .5)) !important;
+    border-color: rgba(var(--accent), .55) !important;
+    color: rgb(var(--text-strong)) !important;
+}
+.block-rip-account-type.is-active :is(h3, p) { color: rgb(var(--text-strong)) !important; }
+.block-rip-badge { background: rgba(88, 176, 124, .92) !important; color: #f4fff8 !important; }
+.block-rip-sync .btn-rip-save,
+.block-rip-actions .btn-rip-save {
+    background: var(--btn-bg) !important;
+    color: var(--btn-text) !important;
+    border: 0 !important;
+    transform: none !important;
+}
+.block-rip-list li::before { color: rgba(var(--accent), 1) !important; }
+@media (hover: hover) and (pointer: fine) {
+    .block-rip-account-type:hover:not(.is-active) {
+        background: color-mix(in srgb, rgb(var(--accent)) 10%, rgba(var(--glass), .4)) !important;
+        border-color: rgba(var(--accent), .35) !important;
+    }
+    .block-rip-sync .btn-rip-save:hover,
+    .block-rip-actions .btn-rip-save:hover {
+        background: var(--btn-bg-hover) !important;
+        color: var(--btn-text) !important;
+        transform: none !important;
+    }
+}

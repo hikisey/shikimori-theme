@@ -1,5 +1,5 @@
 # python3 closure.py  -> для каждого модуля: наибольший набор блоков late (по догадке плана), который можно перенести вместе
-import sys,json,collections;sys.path.insert(0,'/workspace/rf')
+import sys,json,collections
 from plan import *
 EV={}
 for a,b,r in json.load(open(os.environ.get('EVF','comatch2.json'))): EV[(a,b)]=r
@@ -9,7 +9,7 @@ def evid(x):
     return bool(r['a'] and r['b']) or C.class_disjoint2(x[2],x[3])
 late='overrides/late.css';L0=modstart[late];s=texts[late]
 blocks=collections.OrderedDict()
-for r in rules[L0:]: blocks.setdefault(r['top'],[]).append(r)
+for r in rules[L0:modend[late]]: blocks.setdefault(r['top'],[]).append(r)
 plan=json.load(open('plan.json'))
 tg={tuple(b['top']):b['tgt'] for b in plan}
 skip=set(json.loads(sys.argv[1])) if len(sys.argv)>1 else set()

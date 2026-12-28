@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # mkstyle_cm.py <parts_dir> <site.css> <out.css> <extra.css> : как mkstyle, но extra.css подключается после частей (как 5-й @import)
 import sys,glob,os,re,subprocess,urllib.parse,shutil,tempfile
-T='/workspace/st/tools'
+T=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 d,site,out,extra=sys.argv[1:5]
 tmp=tempfile.mkdtemp()
 parts=sorted(glob.glob(os.path.join(d,'part_*.css')))

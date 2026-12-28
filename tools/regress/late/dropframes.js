@@ -2,10 +2,10 @@
 // Открывает меню скриптом openJS (например, добавляет .active), ставит все анимации/переходы страницы
 // на паузу и снимает кадры в моменты t (мс от начала) — видно, как появляются меню и его тень.
 // clipSel — элемент меню; кадр = его рамка + pad со всех сторон (тень видна).
-const fs=require('fs');const pw=(()=>{try{return require('playwright-core')}catch(e){return require('/workspace/pw/node_modules/playwright-core')}})();const nc=require('/workspace/rf/netcache');
+const fs=require('fs');const launch=require('../../browser');const nc=require('../netcache');
 const [css,pg,out,dev,openJS,sel,ts,pad='60',reduce]=process.argv.slice(2);
 const D={pc:{viewport:{width:1366,height:900}},tab:{viewport:{width:1024,height:768},isMobile:true,hasTouch:true},phone:{viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true}};
-(async()=>{const b=await pw.chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--hide-scrollbars']});
+(async()=>{const b=await launch('chromium',['--hide-scrollbars']);
 const o=Object.assign({},D[dev]||D.pc);if(reduce)o.reducedMotion='reduce';const ctx=await b.newContext(o);const p=await ctx.newPage();await nc(p,{block:['media']});
 await p.setContent(fs.readFileSync(pg,'utf8').replace('<!--THEME-->','<style id="custom_css">'+fs.readFileSync(css,'utf8').replace(/<\/style/gi,'')+'</style>'),{waitUntil:'load',timeout:90000}).catch(()=>{});
 await p.waitForTimeout(800);

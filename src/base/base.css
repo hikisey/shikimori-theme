@@ -54,8 +54,7 @@
 .b-mention span {
     color: rgba(var(--accent), 1) !important;
     cursor: pointer;
-    transition: var(--ease-base), width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s;
+    transition: var(--ease-base), var(--sg-no-layout);
 }
 
 .b-link:hover,
@@ -82,8 +81,7 @@
     padding: 4px 18px !important;
     color: rgba(var(--link), 1) !important;
     background: var(--plate-bg-strong) !important;
-    transition: var(--ease-base), width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s !important;
+    transition: var(--ease-base), var(--sg-no-layout) !important;
     border: none !important;
     border-radius: var(--plate-radius);
     text-align: center;
@@ -111,7 +109,7 @@ a:hover {
 .b-js-link {
     border: none;
     padding: 0 8px 0 8px;
-    transition: var(--ease-fast), width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s, min-height 0s;
+    transition: var(--ease-fast), var(--sg-no-layout);
 }
 
 .b-js-link:hover {

@@ -4,8 +4,7 @@
 /* справа выборы фильтров в списке аниме */
 .b-block_list li {
     color: rgba(var(--text), 1);
-    transition: 0.1s ease-out, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-    min-height 0s;
+    transition: 0.1s ease-out, var(--sg-no-layout);
     font-family: var(--font-family);
 }
 

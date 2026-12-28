@@ -1,0 +1,255 @@
+/* ===== overrides/about-kits =====
+   Карточки наборов «О себе» и предпросмотр в редакторе. */
+
+/* ── дом kits/about-kits.css · без доказательства ── */
+@media screen and (min-width: 50px) {
+
+    .about .b-catalog_entry,
+    .about .b-catalog_entry:last-child {
+        display: inline-block;
+        margin: 0 !important;
+        padding: 0;
+        float: none !important;
+        clear: none !important;
+        vertical-align: top;
+        background: none !important;
+        box-shadow: none !important;
+        pointer-events: none;
+    }
+    .about .cc-9-g0 > .c-column .cover,
+    .about .cc-8-g0 > .c-column .cover,
+    .about .cc-7-g0 > .c-column .cover,
+    .about .cc-6-g0 > .c-column .cover,
+    .about .cc-5-g0 > .c-column .cover {
+        background: none !important;
+        box-shadow: none !important;
+        padding: 0;
+    }
+}
+
+@media screen and (min-width: 250px) {
+    .about .b-catalog_entry,
+    .about .b-catalog_entry:last-child {
+        width: calc(100% / 2) !important;
+    }
+}
+
+@media screen and (min-width: 300px) {
+    .about .b-catalog_entry,
+    .about .b-catalog_entry:last-child {
+        width: calc(100% / 3) !important;
+    }
+}
+
+@media screen and (min-width: 400px) {
+    .about .b-catalog_entry,
+    .about .b-catalog_entry:last-child {
+        width: calc(100% / 4) !important;
+    }
+}
+
+@media screen and (min-width: 550px) {
+    .about .b-catalog_entry,
+    .about .b-catalog_entry:last-child {
+        width: calc(100% / 5) !important;
+    }
+}
+
+@media screen and (min-width: 767px) {
+    .about .b-catalog_entry,
+    .about .b-catalog_entry:last-child {
+        width: calc(100% / 6) !important;
+    }
+}
+
+@media screen and (min-width: 850px) {
+    .about .b-catalog_entry,
+    .about .b-catalog_entry:last-child {
+        width: calc(100% / 7) !important;
+    }
+}
+
+@media screen and (min-width: 925px) {
+    .about .b-catalog_entry,
+    .about .b-catalog_entry:last-child {
+        width: calc(100% / 8) !important;
+    }
+}
+
+.about .Animes_Mangas .b-catalog_entry,
+.about .Animes_Mangas .b-catalog_entry:last-child {
+    display: inline-block;
+    margin: 0 0 4rem !important;
+    clear: none !important;
+    float: none !important;
+    padding: 0;
+    z-index: 10;
+    background: none !important;
+    box-shadow: none !important;
+    border-radius: 0.25rem;
+    vertical-align: top;
+    pointer-events: all;
+}
+
+.about .Animes_Mangas .b-catalog_entry .cover .title {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    height: calc(100% + 3rem);
+    text-align: center;
+    padding: 57.5% 0.65rem 0;
+    text-shadow: 1px 0 2px rgba(var(--shade), 0.8), -1px 0 2px rgba(var(--shade), 0.8), 0 1px 2px rgba(var(--shade), 0.8), 0 -1px 2px rgba(var(--shade), 0.8);
+    box-shadow: 0 2px 6px 0  rgba(var(--shade), 0.251);
+    font-size: 15px;
+    z-index: -1;
+    opacity: 1;
+    pointer-events: none;
+    background: var(--tone-171616);
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    white-space: normal;
+    top: 0;
+    line-height: 1.5;
+    color: #cce0d1;
+    font-weight: bold;
+    border: solid 2px var(--tone-373737);
+    border-radius: 0.25rem;
+}
+
+.about .Animes_Mangas .b-catalog_entry .cover .misc {
+    display: block;
+    line-height: 1;
+    position: absolute;
+    top: 0.7rem;
+    left: -3rem;
+    z-index: 10;
+    font-size: 15px !important;
+    text-shadow: 1px 0 2px rgba(var(--shade), 0.8), -1px 0 2px rgba(var(--shade), 0.8), 0 1px 2px rgba(var(--shade), 0.8), 0 -1px 2px rgba(var(--shade), 0.8);
+    pointer-events: none;
+    transition: left .4s ease, opacity .4s ease;
+    opacity: 0;
+}
+
+.about .Animes_Mangas .b-catalog_entry {
+    transition: none;
+    box-shadow: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .about .Animes_Mangas .b-catalog_entry:hover {
+        transform: none;
+    }
+}
+
+@media screen and (max-width: 250px) {
+    .about .Animes_Mangas .b-catalog_entry .cover .misc {
+        display: none;
+    }
+}
+
+.about .Animes_Mangas-1 .b-catalog_entry,
+.about .Animes_Mangas-1 .b-catalog_entry:last-child {
+    display: inline-block;
+    margin: 0 0 4rem !important;
+    clear: none !important;
+    float: none !important;
+    padding: 0;
+    z-index: 10;
+    background: none !important;
+    box-shadow: none !important;
+    border-radius: 0.25rem;
+    vertical-align: top;
+    pointer-events: all;
+}
+
+.about .Animes_Mangas-1 .b-catalog_entry .cover .title {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    height: calc(100% + 3rem);
+    text-align: center;
+    padding: 130% 0.65rem 0;
+    text-shadow: 1px 0 2px rgba(var(--shade), 0.8), -1px 0 2px rgba(var(--shade), 0.8), 0 1px 2px rgba(var(--shade), 0.8), 0 -1px 2px rgba(var(--shade), 0.8);
+    box-shadow: 0 2px 6px 0  rgba(var(--shade), 0.251);
+    font-size: 15px;
+    z-index: -1;
+    opacity: 1;
+    pointer-events: none;
+    background: var(--tone-171616);
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    white-space: normal;
+    top: 0;
+    line-height: 1.5;
+    color: #cce0d1;
+    font-weight: bold;
+    border: solid 2px var(--tone-373737);
+    border-radius: 0.25rem;
+}
+
+.about .Animes_Mangas-1 .b-catalog_entry .cover .misc {
+    display: block;
+    line-height: 1;
+    position: absolute;
+    top: 0.7rem;
+    left: -3rem;
+    z-index: 10;
+    font-size: 15px !important;
+    text-shadow: 1px 0 2px rgba(var(--shade), 0.8), -1px 0 2px rgba(var(--shade), 0.8), 0 1px 2px rgba(var(--shade), 0.8), 0 -1px 2px rgba(var(--shade), 0.8);
+    pointer-events: none;
+    transition: left .4s ease, opacity .4s ease;
+    opacity: 0;
+}
+
+.about .Animes_Mangas-1 .b-catalog_entry {
+    transition: none;
+    box-shadow: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .about .Animes_Mangas-1 .b-catalog_entry:hover {
+        transform: none;
+    }
+}
+
+div.Ssylki-anime-v-1-standard:hover .b-link {
+    opacity: 0;
+}
+
+div.Ssylki-anime-v-1:hover .b-link {
+    opacity: 0;
+}
+
+div.Ssylki-Characters:hover .b-link {
+    opacity: 1;
+}
+
+/* ── дом pages/settings.css · без доказательства ── */
+* .about .k-0-1 .c-column,
+* .about .k-0-1 .c-column:last-child,
+* .about .k-0-1 .b-catalog_entry,
+* .about .k-0-1 .b-catalog_entry:last-child,
+* .p-profiles-edit .k-0-1 .c-column,
+* .p-profiles-edit .k-0-1 .c-column:last-child,
+* .p-profiles-edit .k-0-1 .b-catalog_entry,
+* .p-profiles-edit .k-0-1 .b-catalog_entry:last-child,
+* .k-0-1 .cc-4>.c-column,
+* .k-0-1 .cc-6-g0>.c-column,
+* .k-0-1 .cc-6-g0>.c-column:last-child,
+* .b-comments .k-0-1 .c-column,
+* .b-comments .k-0-1 .c-column:last-child,
+* .b-comments .k-0-1 .b-catalog_entry,
+* .b-comments .k-0-1 .b-catalog_entry:last-child,
+* .b-comments .k-0-1 .cc-4>.c-column,
+* .b-comments .k-0-1 .cc-6-g0>.c-column,
+* .b-comments .k-0-1 .cc-6-g0>.c-column:last-child {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0;
+}

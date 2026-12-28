@@ -1,8 +1,8 @@
-import sys,collections,json;sys.path.insert(0,'/workspace/rf')
+import sys,collections,json
 from plan import *
 late='overrides/late.css';L0=modstart[late]
 blocks=collections.OrderedDict()
-for r in rules[L0:]: blocks.setdefault(r['top'],[]).append(r)
+for r in rules[L0:modend[late]]: blocks.setdefault(r['top'],[]).append(r)
 pairs=set();plan=[]
 for top,rs in blocks.items():
     g=guess(rs);tgt=g[0][0] if g else None

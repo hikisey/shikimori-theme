@@ -65,7 +65,7 @@ body.localized_names-ru .name-ru:hover {
 }
 
 body.localized_names-ru .name-ru:before {
-    transition: var(--ease-fast), width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s, min-height 0s;
+    transition: var(--ease-fast), var(--sg-no-layout);
 }
 
 .l-page {

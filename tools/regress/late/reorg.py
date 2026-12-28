@@ -1,6 +1,6 @@
 # python3 reorg.py [--apply]  — раскладывает late.css по разделам (хозяин-модуль, причина),
 # сохраняя относительный порядок всех пар правил, которые могут перебивать друг друга (lateedges.json + улики корпуса)
-import sys,json,re,collections,heapq;sys.path.insert(0,'/workspace/rf')
+import sys,json,re,collections,heapq,os
 import cascade as C
 SRC=C.SRC;M=C.man()
 s=open(SRC+'/overrides/late.css',encoding='utf-8').read()

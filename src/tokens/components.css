@@ -85,4 +85,9 @@
     --ease-out: cubic-bezier(.22, 1, .36, 1);
     --ease-fast: 0.2s ease;
     --ease-base: 0.3s ease;
+
+    /* После общего transition отключаем переходы размеров и отступов.
+       Второй вариант также исключает opacity и min-width, но оставляет left. */
+    --sg-no-layout: width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s, min-height 0s;
+    --sg-no-layout-fade: margin 0s, padding 0s, opacity 0s, font-size 0s, width 0s, height 0s, top 0s, bottom 0s, line-height 0s, min-height 0s, min-width 0s;
 }

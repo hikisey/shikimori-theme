@@ -1,0 +1,132 @@
+/* ===== overrides/global =====
+   Просмотр изображений, уменьшение движения, карточки инструментов и окна тегов. */
+
+/* ── весь сайт: корень html и просмотр картинок ── */
+/* v1.6.11 — квадратик при нажатии на телефоне: системная подсветка касания и рамка фокуса после тапа */
+/* свойство наследуется: достаточно корня (сайт сам ставит только transparent) */
+html {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* v1.6.22: на ПК полоса прокрутки остаётся видимой при просмотре постера.
+   magnific ставит на html инлайн overflow: hidden и margin-right — инлайн
+   бьёт обычные правила, но не !important. Телефоны (узже 1024) не трогаем.
+   Серая подложка .mfp-figure:after (#444) убирается, остаётся снимок на фоне. */
+@media screen and (min-width: 1024px) {
+    html {
+        overflow-y: scroll !important;
+        margin-right: 0 !important;
+        scrollbar-gutter: stable;
+    }
+    body[style*="margin-right"] { margin-right: 0 !important; }
+    /* подложка не должна накрывать 10px-полосу (::webkit-scrollbar) */
+    .mfp-bg,
+    .mfp-wrap {
+        position: fixed;
+        left: 0;
+        right: 10px;
+        width: auto !important;
+    }
+}
+/* ── дом components/modals.css · без доказательства ── */
+.mfp-image-holder .mfp-content,
+.mfp-figure {
+    background: none !important;
+    box-shadow: none !important;
+}
+.mfp-image-holder .mfp-bottom-bar { display: none !important; }
+.mfp-image-holder img.mfp-img { padding: 0 !important; }
+
+/* ── весь сайт: «Уменьшение движения», должно остаться последним ── */
+/* Включено «Уменьшение движения» в системе: бесконечные украшения (мигание
+   спойлеров, радужные рамки наборов, волна вкладок) проигрываются один раз,
+   обои не наезжают. Крутилки загрузки и карусель истории на телефоне
+   работают как обычно. Если настройка выключена, блок ничего не стоит. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-iteration-count: 1 !important;
+    }
+    .b-ajax:after,
+    .ajax-loading:after,
+    .p-profiles .profile-head .c-history .entry:first-child {
+        animation-iteration-count: infinite !important;
+    }
+    body::before {
+        transition: none !important;
+    }
+}
+
+/* ----- карточки раздела «Полезное» (.b-useful_card, shikimori.rip/useful и топики «Опубликован новый инструмент»)
+   у сайта белый фон и тёмный текст; в топике ленты .body карточки ещё и получал отступ тела топика ----- */
+.b-useful_card.b-useful_card:not(#u) {
+    background: var(--plate-bg);
+    backdrop-filter: var(--plate-blur);
+    -webkit-backdrop-filter: blur(5px);
+    box-shadow: var(--plate-shadow);
+    border-radius: var(--card-radius);
+}
+.b-useful_card.b-useful_card:not(#u) .poster {
+    background-color: rgba(var(--glass), 0.6);
+}
+.b-useful_card.b-useful_card:not(#u) > .body {
+    margin: 0 !important;
+    padding: 14px 16px 16px !important;
+}
+.b-useful_card.b-useful_card:not(#u) .title a {
+    color: rgba(var(--text-strong), 1);
+}
+.b-useful_card.b-useful_card:not(#u) .description,
+.b-useful_card.b-useful_card:not(#u) .author {
+    color: rgba(var(--text-2), 1);
+}
+.b-useful_card.b-useful_card:not(#u) .vote,
+.b-useful_card.b-useful_card:not(#u) .moderation .moderate {
+    background-color: transparent;
+}
+.b-useful_card.b-useful_card:not(#u) .action {
+    background-color: rgba(var(--glass), 0.85);
+    color: rgba(var(--text), 1);
+}
+@media (hover: hover) and (pointer: fine) {
+    .b-useful_card.b-useful_card:not(#u):hover {
+        box-shadow: var(--card-hover-shadow);
+    }
+    .b-useful_card.b-useful_card:not(#u) .title a:hover {
+        color: rgba(var(--link), 1);
+    }
+    .b-useful_card.b-useful_card:not(#u) .author:hover {
+        background-color: rgba(var(--glass), 0.6);
+        color: rgba(var(--link), 1);
+    }
+}
+
+/* v2.0.1: кнопки окна «добавить тэг» / свой список — стекло и акцент
+   (общее .b-button из поздних правил перекрывало фон в pages/anime.css) */
+.b-custom_list_popup .btn-rip-save,
+.b-custom_list_popup .popup-buttons .b-button,
+.b-add_tag_popup .create-new-tag-trigger,
+.b-custom_list_popup .create-new-tag-trigger {
+    /* rgb() вокруг --accent: без него color-mix невалиден и декларация отбрасывается */
+    background: color-mix(in srgb, rgb(var(--accent)) 40%, transparent) !important;
+    border: 1px solid rgba(var(--accent), .55) !important;
+    color: rgb(var(--text-strong)) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+.b-custom_list_popup .cancel {
+    background: color-mix(in srgb, var(--glass-deep) 70%, transparent) !important;
+    border: 1px solid rgba(var(--glass-light), .22) !important;
+    color: rgb(var(--text)) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+    .b-custom_list_popup .btn-rip-save:hover,
+    .b-custom_list_popup .popup-buttons .b-button:hover,
+    .b-add_tag_popup .create-new-tag-trigger:hover,
+    .b-custom_list_popup .create-new-tag-trigger:hover {
+        background: color-mix(in srgb, rgb(var(--accent)) 52%, transparent) !important;
+        transform: none !important;
+        box-shadow: none !important;
+    }
+}

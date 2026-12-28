@@ -1,10 +1,10 @@
 # python3 lateedges.py -> lateedges.json: пары правил внутри late.css, порядок которых нельзя менять (статически)
-import sys,json,collections;sys.path.insert(0,'/workspace/rf')
+import sys,json,collections
 from plan import *
 late='overrides/late.css';L0=modstart[late];s=texts[late]
-blocks=list(collections.OrderedDict((r['top'],None) for r in rules[L0:]).keys())
+blocks=list(collections.OrderedDict((r['top'],None) for r in rules[L0:modend[late]]).keys())
 bid={t:k for k,t in enumerate(blocks)}
-R=[r for r in rules[L0:] if r['decls']]
+R=[r for r in rules[L0:modend[late]] if r['decls']]
 pairs=[];edges=set()
 for a in range(len(R)):
     X=R[a]

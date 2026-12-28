@@ -1,5 +1,5 @@
 import re,os,sys,collections
-sys.path.insert(0,'/workspace/rf');import cascade as C
+import cascade as C
 SRC=C.SRC;M=C.man()
 texts={f:open(os.path.join(SRC,f),encoding='utf-8').read() for f in M}
 rules=[];modstart={}
@@ -11,7 +11,7 @@ def toks(sel):
     return set(re.findall(r'[.#][\w-]+',sel))
 tokmod=collections.defaultdict(collections.Counter)
 for r in rules:
-    if r['file']=='overrides/late.css': continue
+    if r['file'].startswith('overrides/'): continue
     for s in r['sels']:
         for t in toks(s): tokmod[t][r['file']]+=1
 PAGE={'.p-profiles':'pages/profile.css','.p-profiles-show':'pages/profile.css','#profiles_show':'pages/profile.css','.profile-head':'pages/profile.css',
@@ -52,7 +52,7 @@ def conflicts(R,P,L,ignore=set()):
 if __name__=='__main__':
     late='overrides/late.css';L0=modstart[late]
     blocks=collections.OrderedDict()
-    for r in rules[L0:]:
+    for r in rules[L0:modend[late]]:
         blocks.setdefault(r['top'],[]).append(r)
     s=texts[late]
     tot_ok=0

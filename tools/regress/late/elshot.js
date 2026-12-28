@@ -1,7 +1,7 @@
 // node elshot.js style.css page.html out.png dev(pc|phone) selector [pad] [hoverSel]
-const fs=require('fs');const pw=require('/workspace/pw/node_modules/playwright-core');const nc=require('./netcache');
+const fs=require('fs');const launch=require('../../browser');const nc=require('../netcache');
 const [css,pg,out,dev,sel,pad='20',hov]=process.argv.slice(2);
-(async()=>{const b=await pw.chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--hide-scrollbars']});
+(async()=>{const b=await launch('chromium',['--hide-scrollbars']);
 const ctx=await b.newContext(dev==='phone'?{viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true}:{viewport:{width:1366,height:900}});
 const p=await ctx.newPage();await nc(p,{block:['media']});
 const h=fs.readFileSync(pg,'utf8').replace('<!--THEME-->','<style id="custom_css">'+fs.readFileSync(css,'utf8').replace(/<\/style/gi,'')+'</style>');

@@ -1,0 +1,665 @@
+[center][size=18][b]shiki glass[/b][/size]
+Тёмная стеклянная тема для shikimori.io и shikimori.rip
+Компьютер и телефон · [url=https://github.com/Hikisey/shikimori-theme/releases/tag/v2.3.0]Что нового в v2.3.0[/url][/center]
+
+[size=15][b]Обновить до v2.3.0[/b][/size]
+
+Уже пользуетесь shiki glass? Для всех шести оформлений подходит один блок. Промежуточные версии можно пропустить.
+
+1. Скопируйте все четыре строки ниже.
+2. Откройте [b]Настройки → Внешний вид сайта → Стили сайта[/b].
+3. Замените [b]только четыре строки @import[/b] от part_01.css до part_04.css. Всё ниже оставьте как есть — сохранятся цвета, обои, баннер и личные стили.
+4. Нажмите [b]Сохранить[/b] и обновите страницу.
+
+```css
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_01.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_02.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_03.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_04.css");
+```
+Версию смотрите в строках @import или внизу страницы на компьютере. Номера в комментариях и ссылках на обои менять не нужно.
+
+Если на GitHub уже вышла новая версия, скопируйте [url=https://github.com/Hikisey/shikimori-theme#обновление]актуальный блок обновления[/url].
+
+[hr]
+[size=15][b]Установить впервые или сменить оформление[/b][/size]
+
+Выберите оформление в разделе «Готовые темы». Раскройте «CSS-код темы», скопируйте код [b]целиком[/b] и вставьте в пустое поле «Стили сайта». Нажмите [b]Сохранить[/b] и обновите страницу. Четыре строки из блока обновления уже внутри.
+
+Если у вас есть свои стили, сначала сохраните их копию. Чтобы добавить shiki glass со стандартным оформлением к своему CSS, вставьте четыре строки из блока обновления в самый верх поля. На shikimori.io дополнительные импорты после них могут не загрузиться.
+
+[hr]
+[size=15][b]Цвета, обои и баннер[/b][/size]
+
+По умолчанию установлена «лунная ночь». В любой готовой теме найдите блок [b]«Палитра»[/b]. Чтобы перекрасить кнопки, ссылки, ник и подсветку, обычно достаточно поменять [b]--accent[/b]. Цвет задаётся тремя числами через запятую, например [b]150, 184, 236[/b].
+
+Сохраните первые две строки блока ([b]@media[/b] и [b]html:root[/b]), чтобы настройки работали и на телефоне.
+
+[spoiler=Настройки палитры: переменная и что она меняет]
+[b]--accent[/b] — главный цвет: ссылки, кнопки, ник, подсветка
+[b]--link[/b] — только ссылки, если нужен отдельный цвет
+[b]--bg-image[/b] / [b]--bg-image-mobile[/b] — обои на компьютере / на телефоне
+[b]--bg-color[/b] / [b]--bg-color-mobile[/b] — цвет под обоями, пока они загружаются
+[b]--bg-dim[/b] — затемнение обоев: [b]0[/b] — без затемнения, [b]1[/b] — совсем тёмные
+[b]--bg-blur[/b] / [b]--bg-blur-mobile[/b] — размытие обоев на компьютере / на телефоне
+[b]--profile-banner[/b] — картинка-баннер над профилем
+[b]--profile-banner-height[/b] — высота баннера на компьютере
+[b]--glass[/b] — цвет стеклянных блоков, меню и окон; чем темнее, тем лучше читается текст
+[b]--glass-blur[/b] — сила размытия под стеклом
+[b]--text[/b] — основной текст
+[b]--text-2[/b] — подписи и второстепенный текст
+[/spoiler]
+
+Чтобы заменить обои или баннер, вставьте прямую ссылку на картинку между кавычками в [b]url("…")[/b]. Для светлых обоев попробуйте [b]--bg-dim: .7;[/b], чтобы текст было легче читать. На iPhone размытие стекла фиксировано.
+
+В ссылке на свою картинку не должно быть символа [b]@[/b], иначе Шикимори её не покажет.
+
+[spoiler=Если установлены только четыре строки: пример настройки]
+Добавьте этот блок под четырьмя строками @import. Замените адреса в кавычках на свои или удалите строки с ненужными картинками.
+```css
+@media screen and (min-width: 1px) {
+  html:root {
+    --accent: 150, 184, 236;
+    --bg-image: url("https://…/обои.webp");
+    --bg-image-mobile: url("https://…/обои-телефон.webp");
+    --profile-banner: url("https://…/баннер.webp");
+  }
+}
+```
+[/spoiler]
+
+[hr]
+[size=15][b]Готовые темы[/b][/size]
+
+[b]лунная ночь (по умолчанию)[/b] — месяц в ночных облаках, на телефоне — вороны и газетная бумага; синее стекло и лунно-голубой акцент.
+[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/moon/preview.webp[/img]
+[spoiler=CSS-код темы «лунная ночь» — скопируйте целиком]
+```css
+/* shiki glass v2.3.0, тема «лунная ночь» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* Для обновления замените только четыре строки ниже. Настройки под ними сохранятся. */
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_01.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_02.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_03.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_04.css");
+
+/* Если какая-то из четырёх частей не загрузилась (Шикимори хранит ошибку 8 часов),
+   в левом нижнем углу появится надпись с её номером. Тогда откройте
+   https://shikimori.io/tests/reset_styles_cache (или shikimori.rip/tests/reset_styles_cache)
+   и вставьте туда адрес этой части. Когда всё загрузилось, надписи нет. */
+@media screen and (min-width: 1px) {
+  html::after {
+    content: var(--sg-p1, "shiki glass: не загрузилась часть 1. ") var(--sg-p2, "shiki glass: не загрузилась часть 2. ") var(--sg-p3, "shiki glass: не загрузилась часть 3. ") var(--sg-p4, "shiki glass: не загрузилась часть 4. ");
+    position: fixed;
+    left: 8px;
+    bottom: 8px;
+    z-index: 2147483647;
+    max-width: calc(100vw - 16px);
+    color: #ff8080;
+    font: bold 12px/1.4 sans-serif;
+    text-shadow: 0 1px 2px #000;
+    pointer-events: none;
+  }
+}
+
+/* ===================== Палитра ===================== */
+/* Цвета задаются тремя числами R, G, B через запятую (без rgb()).
+   Сохраните строки @media и html:root, чтобы настройки работали и на телефоне. */
+@media screen and (min-width: 1px) {
+  html:root {
+    /* Акцент */
+    --accent: 150, 184, 236;           /* главный цвет темы: ссылки, значки, подсветка; из него же кнопки и ник */
+    --link: var(--accent);             /* цвет ссылок; можно задать отдельно, например 120, 170, 255 */
+
+    /* Фон */
+    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/moon/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
+    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/moon/bg_m.webp");  /* обои на телефоне */
+    --bg-color: 75, 95, 123;         /* цвет под обоями, пока они грузятся (средний тон обоев) */
+    --bg-color-mobile: 62, 74, 92;  /* то же на телефоне */
+    --bg-zoom: 1;                   /* приближение обоев на ПК, 1 — без зума */
+    --bg-blur: 0px;                    /* размытие обоев на ПК, например 4px */
+    --bg-blur-mobile: 1.5px;           /* размытие обоев на телефоне */
+    --bg-dim: .4;                      /* затемнение обоев: 0 — нет, 1 — совсем тёмные; для светлых обоев — .7 */
+    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/moon/banner.webp");  /* баннер в профиле */
+    --profile-banner-height: 300px;    /* высота баннера; картинка не растягивается, лишнее обрезается */
+    --profile-banner-height-mobile: 170px; /* высота баннера на телефоне (аватар и ник ложатся на его нижний край) */
+    --profile-banner-glow: .5;         /* яркость свечения под баннером (цвет берётся из картинки), 0 — выключить */
+    --profile-banner-position: center; /* какую часть картинки показывать: center, top, bottom или, например, 50% 30% */
+
+    /* Стекло (блоки, меню, окна) */
+    --glass: 18, 24, 38;               /* цвет стекла; тёмные оттенки панели, меню и окон считаются из него. Чем темнее, тем лучше читается текст */
+    --glass-light: 255, 255, 255;      /* рамки и блики на стекле */
+    --glass-blur: 5px;                 /* размытие под стеклом (телефон, стрелки лент) */
+
+    /* Текст */
+    --text: 232, 238, 250;             /* основной текст — мягко-белый */
+    --text-2: 170, 182, 204;           /* второстепенный текст и подписи */
+    --text-3: 138, 150, 172;           /* приглушённый текст: даты, счётчики */
+    --text-strong: 255, 255, 255;      /* самый яркий текст (заголовки карточек, текст на кнопках) */
+
+    /* Оценки и шкалы (можно не трогать) */
+    --very-high-rating: 129, 199, 132; /* очень высокая */
+    --high-rating: 156, 204, 101;      /* высокая */
+    --average-rating: 255, 202, 40;    /* средняя */
+    --small-rating: 239, 108, 108;     /* низкая */
+    --time-filled: var(--accent);      /* шкала времени: заполненная часть */
+    --time-empty: 30, 38, 54;          /* шкала времени: пустая часть */
+    --anime-inprocess: var(--accent);  /* аниме: смотрю (по умолчанию из акцента) */
+    --anime-complete: var(--accent);   /* аниме: просмотрено */
+    --manga-inprocess: var(--accent);  /* манга: читаю */
+    --manga-complete: var(--accent);   /* манга: прочитано */
+  }
+}
+
+/* ===================== Дополнительно ===================== */
+/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
+
+/* Полупрозрачная рамка вокруг страницы: */
+/*
+@media (min-width: 1200px) {
+  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
+}
+*/
+
+/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
+/*
+.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
+*/
+```
+Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/moon/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.0/themes/moon/site.css]GitHub[/url][/spoiler]
+
+[b]алая[/b] — графитовое стекло и алый акцент.
+[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/crimson/preview.webp[/img]
+[spoiler=CSS-код темы «алая» — скопируйте целиком]
+```css
+/* shiki glass v2.3.0, тема «алая» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* Для обновления замените только четыре строки ниже. Настройки под ними сохранятся. */
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_01.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_02.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_03.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_04.css");
+
+/* Если какая-то из четырёх частей не загрузилась (Шикимори хранит ошибку 8 часов),
+   в левом нижнем углу появится надпись с её номером. Тогда откройте
+   https://shikimori.io/tests/reset_styles_cache (или shikimori.rip/tests/reset_styles_cache)
+   и вставьте туда адрес этой части. Когда всё загрузилось, надписи нет. */
+@media screen and (min-width: 1px) {
+  html::after {
+    content: var(--sg-p1, "shiki glass: не загрузилась часть 1. ") var(--sg-p2, "shiki glass: не загрузилась часть 2. ") var(--sg-p3, "shiki glass: не загрузилась часть 3. ") var(--sg-p4, "shiki glass: не загрузилась часть 4. ");
+    position: fixed;
+    left: 8px;
+    bottom: 8px;
+    z-index: 2147483647;
+    max-width: calc(100vw - 16px);
+    color: #ff8080;
+    font: bold 12px/1.4 sans-serif;
+    text-shadow: 0 1px 2px #000;
+    pointer-events: none;
+  }
+}
+
+/* ===================== Палитра ===================== */
+/* Цвета задаются тремя числами R, G, B через запятую (без rgb()).
+   Сохраните строки @media и html:root, чтобы настройки работали и на телефоне. */
+@media screen and (min-width: 1px) {
+  html:root {
+    /* Акцент */
+    --accent: 232, 108, 108;           /* главный цвет темы: ссылки, значки, подсветка; из него же кнопки и ник */
+    --link: var(--accent);             /* цвет ссылок; можно задать отдельно, например 120, 170, 255 */
+
+    /* Фон */
+    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/crimson/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
+    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/crimson/bg_m.webp");  /* обои на телефоне */
+    --bg-color: 151, 128, 128;         /* цвет под обоями, пока они грузятся (средний тон обоев) */
+    --bg-color-mobile: 167, 148, 145;  /* то же на телефоне */
+    --bg-zoom: 1.08;                   /* приближение обоев на ПК, 1 — без зума */
+    --bg-blur: 0px;                    /* размытие обоев на ПК, например 4px */
+    --bg-blur-mobile: 1.5px;           /* размытие обоев на телефоне */
+    --bg-dim: .5;                      /* затемнение обоев: 0 — нет, 1 — совсем тёмные; для светлых обоев — .7 */
+    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/crimson/banner.webp");  /* баннер в профиле */
+    --profile-banner-height: 300px;    /* высота баннера; картинка не растягивается, лишнее обрезается */
+    --profile-banner-height-mobile: 170px; /* высота баннера на телефоне (аватар и ник ложатся на его нижний край) */
+    --profile-banner-glow: .5;         /* яркость свечения под баннером (цвет берётся из картинки), 0 — выключить */
+    --profile-banner-position: center; /* какую часть картинки показывать: center, top, bottom или, например, 50% 30% */
+
+    /* Стекло (блоки, меню, окна) */
+    --glass: 30, 34, 42;               /* цвет стекла; тёмные оттенки панели, меню и окон считаются из него. Чем темнее, тем лучше читается текст */
+    --glass-light: 255, 255, 255;      /* рамки и блики на стекле */
+    --glass-blur: 5px;                 /* размытие под стеклом (телефон, стрелки лент) */
+
+    /* Текст */
+    --text: 236, 240, 247;             /* основной текст — мягко-белый */
+    --text-2: 170, 178, 192;           /* второстепенный текст и подписи */
+    --text-3: 140, 148, 160;           /* приглушённый текст: даты, счётчики */
+    --text-strong: 255, 255, 255;      /* самый яркий текст (заголовки карточек, текст на кнопках) */
+
+    /* Оценки и шкалы (можно не трогать) */
+    --very-high-rating: 129, 199, 132; /* очень высокая */
+    --high-rating: 156, 204, 101;      /* высокая */
+    --average-rating: 255, 202, 40;    /* средняя */
+    --small-rating: 239, 108, 108;     /* низкая */
+    --time-filled: var(--accent);      /* шкала времени: заполненная часть */
+    --time-empty: 34, 38, 46;          /* шкала времени: пустая часть */
+    --anime-inprocess: var(--accent);  /* аниме: смотрю (по умолчанию из акцента) */
+    --anime-complete: var(--accent);   /* аниме: просмотрено */
+    --manga-inprocess: var(--accent);  /* манга: читаю */
+    --manga-complete: var(--accent);   /* манга: прочитано */
+  }
+}
+
+/* ===================== Дополнительно ===================== */
+/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
+
+/* Полупрозрачная рамка вокруг страницы: */
+/*
+@media (min-width: 1200px) {
+  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
+}
+*/
+
+/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
+/*
+.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
+*/
+```
+Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/crimson/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.0/themes/crimson/site.css]GitHub[/url][/spoiler]
+
+[b]неоновый квартал[/b] — ночной квартал в неоне: тёплый тёмный фон и мятный акцент.
+[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/neon/preview.webp[/img]
+[spoiler=CSS-код темы «неоновый квартал» — скопируйте целиком]
+```css
+/* shiki glass v2.3.0, тема «неоновый квартал» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* Для обновления замените только четыре строки ниже. Настройки под ними сохранятся. */
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_01.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_02.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_03.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_04.css");
+
+/* Если какая-то из четырёх частей не загрузилась (Шикимори хранит ошибку 8 часов),
+   в левом нижнем углу появится надпись с её номером. Тогда откройте
+   https://shikimori.io/tests/reset_styles_cache (или shikimori.rip/tests/reset_styles_cache)
+   и вставьте туда адрес этой части. Когда всё загрузилось, надписи нет. */
+@media screen and (min-width: 1px) {
+  html::after {
+    content: var(--sg-p1, "shiki glass: не загрузилась часть 1. ") var(--sg-p2, "shiki glass: не загрузилась часть 2. ") var(--sg-p3, "shiki glass: не загрузилась часть 3. ") var(--sg-p4, "shiki glass: не загрузилась часть 4. ");
+    position: fixed;
+    left: 8px;
+    bottom: 8px;
+    z-index: 2147483647;
+    max-width: calc(100vw - 16px);
+    color: #ff8080;
+    font: bold 12px/1.4 sans-serif;
+    text-shadow: 0 1px 2px #000;
+    pointer-events: none;
+  }
+}
+
+/* ===================== Палитра ===================== */
+/* Цвета задаются тремя числами R, G, B через запятую (без rgb()).
+   Сохраните строки @media и html:root, чтобы настройки работали и на телефоне. */
+@media screen and (min-width: 1px) {
+  html:root {
+    /* Акцент */
+    --accent: 96, 204, 146;           /* главный цвет темы: ссылки, значки, подсветка; из него же кнопки и ник */
+    --link: var(--accent);             /* цвет ссылок; можно задать отдельно, например 120, 170, 255 */
+
+    /* Фон */
+    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/neon/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
+    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/neon/bg_m.webp");  /* обои на телефоне */
+    --bg-color: 34, 21, 17;         /* цвет под обоями, пока они грузятся (средний тон обоев) */
+    --bg-color-mobile: 30, 20, 17;  /* то же на телефоне */
+    --bg-zoom: 1;                   /* приближение обоев на ПК, 1 — без зума */
+    --bg-blur: 2px;                    /* размытие обоев на ПК, например 4px */
+    --bg-blur-mobile: 1.5px;           /* размытие обоев на телефоне */
+    --bg-dim: .55;                      /* затемнение обоев: 0 — нет, 1 — совсем тёмные; для светлых обоев — .7 */
+    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/neon/banner.webp");  /* баннер в профиле */
+    --profile-banner-height: 300px;    /* высота баннера; картинка не растягивается, лишнее обрезается */
+    --profile-banner-height-mobile: 170px; /* высота баннера на телефоне (аватар и ник ложатся на его нижний край) */
+    --profile-banner-glow: .5;         /* яркость свечения под баннером (цвет берётся из картинки), 0 — выключить */
+    --profile-banner-position: center; /* какую часть картинки показывать: center, top, bottom или, например, 50% 30% */
+
+    /* Стекло (блоки, меню, окна) */
+    --glass: 18, 16, 17;               /* цвет стекла; тёмные оттенки панели, меню и окон считаются из него. Чем темнее, тем лучше читается текст */
+    --glass-light: 255, 255, 255;      /* рамки и блики на стекле */
+    --glass-blur: 5px;                 /* размытие под стеклом (телефон, стрелки лент) */
+
+    /* Текст */
+    --text: 238, 236, 234;             /* основной текст — мягко-белый */
+    --text-2: 180, 174, 172;           /* второстепенный текст и подписи */
+    --text-3: 146, 140, 138;           /* приглушённый текст: даты, счётчики */
+    --text-strong: 255, 255, 255;      /* самый яркий текст (заголовки карточек, текст на кнопках) */
+
+    /* Оценки и шкалы (можно не трогать) */
+    --very-high-rating: 129, 199, 132; /* очень высокая */
+    --high-rating: 156, 204, 101;      /* высокая */
+    --average-rating: 255, 202, 40;    /* средняя */
+    --small-rating: 239, 108, 108;     /* низкая */
+    --time-filled: var(--accent);      /* шкала времени: заполненная часть */
+    --time-empty: 34, 30, 30;          /* шкала времени: пустая часть */
+    --anime-inprocess: var(--accent);  /* аниме: смотрю (по умолчанию из акцента) */
+    --anime-complete: var(--accent);   /* аниме: просмотрено */
+    --manga-inprocess: var(--accent);  /* манга: читаю */
+    --manga-complete: var(--accent);   /* манга: прочитано */
+  }
+}
+
+/* ===================== Дополнительно ===================== */
+/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
+
+/* Полупрозрачная рамка вокруг страницы: */
+/*
+@media (min-width: 1200px) {
+  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
+}
+*/
+
+/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
+/*
+.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
+*/
+```
+Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/neon/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.0/themes/neon/site.css]GitHub[/url][/spoiler]
+
+[b]туманные тории[/b] — ворота-тории в туманном лесу: зелёное стекло и шалфейный акцент.
+[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/torii/preview.webp[/img]
+[spoiler=CSS-код темы «туманные тории» — скопируйте целиком]
+```css
+/* shiki glass v2.3.0, тема «туманные тории» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* Для обновления замените только четыре строки ниже. Настройки под ними сохранятся. */
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_01.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_02.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_03.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_04.css");
+
+/* Если какая-то из четырёх частей не загрузилась (Шикимори хранит ошибку 8 часов),
+   в левом нижнем углу появится надпись с её номером. Тогда откройте
+   https://shikimori.io/tests/reset_styles_cache (или shikimori.rip/tests/reset_styles_cache)
+   и вставьте туда адрес этой части. Когда всё загрузилось, надписи нет. */
+@media screen and (min-width: 1px) {
+  html::after {
+    content: var(--sg-p1, "shiki glass: не загрузилась часть 1. ") var(--sg-p2, "shiki glass: не загрузилась часть 2. ") var(--sg-p3, "shiki glass: не загрузилась часть 3. ") var(--sg-p4, "shiki glass: не загрузилась часть 4. ");
+    position: fixed;
+    left: 8px;
+    bottom: 8px;
+    z-index: 2147483647;
+    max-width: calc(100vw - 16px);
+    color: #ff8080;
+    font: bold 12px/1.4 sans-serif;
+    text-shadow: 0 1px 2px #000;
+    pointer-events: none;
+  }
+}
+
+/* ===================== Палитра ===================== */
+/* Цвета задаются тремя числами R, G, B через запятую (без rgb()).
+   Сохраните строки @media и html:root, чтобы настройки работали и на телефоне. */
+@media screen and (min-width: 1px) {
+  html:root {
+    /* Акцент */
+    --accent: 134, 196, 168;           /* главный цвет темы: ссылки, значки, подсветка; из него же кнопки и ник */
+    --link: var(--accent);             /* цвет ссылок; можно задать отдельно, например 120, 170, 255 */
+
+    /* Фон */
+    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/torii/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
+    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/torii/bg_m.webp");  /* обои на телефоне */
+    --bg-color: 54, 94, 80;         /* цвет под обоями, пока они грузятся (средний тон обоев) */
+    --bg-color-mobile: 48, 86, 72;  /* то же на телефоне */
+    --bg-zoom: 1;                   /* приближение обоев на ПК, 1 — без зума */
+    --bg-blur: 0px;                    /* размытие обоев на ПК, например 4px */
+    --bg-blur-mobile: 1.5px;           /* размытие обоев на телефоне */
+    --bg-dim: .45;                      /* затемнение обоев: 0 — нет, 1 — совсем тёмные; для светлых обоев — .7 */
+    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/torii/banner.webp");  /* баннер в профиле */
+    --profile-banner-height: 300px;    /* высота баннера; картинка не растягивается, лишнее обрезается */
+    --profile-banner-height-mobile: 170px; /* высота баннера на телефоне (аватар и ник ложатся на его нижний край) */
+    --profile-banner-glow: .5;         /* яркость свечения под баннером (цвет берётся из картинки), 0 — выключить */
+    --profile-banner-position: center; /* какую часть картинки показывать: center, top, bottom или, например, 50% 30% */
+
+    /* Стекло (блоки, меню, окна) */
+    --glass: 16, 26, 24;               /* цвет стекла; тёмные оттенки панели, меню и окон считаются из него. Чем темнее, тем лучше читается текст */
+    --glass-light: 255, 255, 255;      /* рамки и блики на стекле */
+    --glass-blur: 5px;                 /* размытие под стеклом (телефон, стрелки лент) */
+
+    /* Текст */
+    --text: 234, 242, 238;             /* основной текст — мягко-белый */
+    --text-2: 172, 188, 182;           /* второстепенный текст и подписи */
+    --text-3: 140, 156, 150;           /* приглушённый текст: даты, счётчики */
+    --text-strong: 255, 255, 255;      /* самый яркий текст (заголовки карточек, текст на кнопках) */
+
+    /* Оценки и шкалы (можно не трогать) */
+    --very-high-rating: 129, 199, 132; /* очень высокая */
+    --high-rating: 156, 204, 101;      /* высокая */
+    --average-rating: 255, 202, 40;    /* средняя */
+    --small-rating: 239, 108, 108;     /* низкая */
+    --time-filled: var(--accent);      /* шкала времени: заполненная часть */
+    --time-empty: 28, 40, 37;          /* шкала времени: пустая часть */
+    --anime-inprocess: var(--accent);  /* аниме: смотрю (по умолчанию из акцента) */
+    --anime-complete: var(--accent);   /* аниме: просмотрено */
+    --manga-inprocess: var(--accent);  /* манга: читаю */
+    --manga-complete: var(--accent);   /* манга: прочитано */
+  }
+}
+
+/* ===================== Дополнительно ===================== */
+/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
+
+/* Полупрозрачная рамка вокруг страницы: */
+/*
+@media (min-width: 1200px) {
+  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
+}
+*/
+
+/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
+/*
+.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
+*/
+```
+Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/torii/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.0/themes/torii/site.css]GitHub[/url][/spoiler]
+
+[b]туманное озеро[/b] — пагоды у туманного озера: графитовое стекло и серо-бирюзовый акцент.
+[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/lake/preview.webp[/img]
+[spoiler=CSS-код темы «туманное озеро» — скопируйте целиком]
+```css
+/* shiki glass v2.3.0, тема «туманное озеро» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* Для обновления замените только четыре строки ниже. Настройки под ними сохранятся. */
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_01.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_02.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_03.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_04.css");
+
+/* Если какая-то из четырёх частей не загрузилась (Шикимори хранит ошибку 8 часов),
+   в левом нижнем углу появится надпись с её номером. Тогда откройте
+   https://shikimori.io/tests/reset_styles_cache (или shikimori.rip/tests/reset_styles_cache)
+   и вставьте туда адрес этой части. Когда всё загрузилось, надписи нет. */
+@media screen and (min-width: 1px) {
+  html::after {
+    content: var(--sg-p1, "shiki glass: не загрузилась часть 1. ") var(--sg-p2, "shiki glass: не загрузилась часть 2. ") var(--sg-p3, "shiki glass: не загрузилась часть 3. ") var(--sg-p4, "shiki glass: не загрузилась часть 4. ");
+    position: fixed;
+    left: 8px;
+    bottom: 8px;
+    z-index: 2147483647;
+    max-width: calc(100vw - 16px);
+    color: #ff8080;
+    font: bold 12px/1.4 sans-serif;
+    text-shadow: 0 1px 2px #000;
+    pointer-events: none;
+  }
+}
+
+/* ===================== Палитра ===================== */
+/* Цвета задаются тремя числами R, G, B через запятую (без rgb()).
+   Сохраните строки @media и html:root, чтобы настройки работали и на телефоне. */
+@media screen and (min-width: 1px) {
+  html:root {
+    /* Акцент */
+    --accent: 156, 186, 196;           /* главный цвет темы: ссылки, значки, подсветка; из него же кнопки и ник */
+    --link: var(--accent);             /* цвет ссылок; можно задать отдельно, например 120, 170, 255 */
+
+    /* Фон */
+    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/lake/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
+    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/lake/bg_m.webp");  /* обои на телефоне */
+    --bg-color: 93, 98, 99;         /* цвет под обоями, пока они грузятся (средний тон обоев) */
+    --bg-color-mobile: 93, 98, 99;  /* то же на телефоне */
+    --bg-zoom: 1;                   /* приближение обоев на ПК, 1 — без зума */
+    --bg-blur: 0px;                    /* размытие обоев на ПК, например 4px */
+    --bg-blur-mobile: 1.5px;           /* размытие обоев на телефоне */
+    --bg-dim: .5;                      /* затемнение обоев: 0 — нет, 1 — совсем тёмные; для светлых обоев — .7 */
+    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/lake/banner.webp");  /* баннер в профиле */
+    --profile-banner-height: 300px;    /* высота баннера; картинка не растягивается, лишнее обрезается */
+    --profile-banner-height-mobile: 170px; /* высота баннера на телефоне (аватар и ник ложатся на его нижний край) */
+    --profile-banner-glow: .5;         /* яркость свечения под баннером (цвет берётся из картинки), 0 — выключить */
+    --profile-banner-position: center; /* какую часть картинки показывать: center, top, bottom или, например, 50% 30% */
+
+    /* Стекло (блоки, меню, окна) */
+    --glass: 22, 24, 27;               /* цвет стекла; тёмные оттенки панели, меню и окон считаются из него. Чем темнее, тем лучше читается текст */
+    --glass-light: 255, 255, 255;      /* рамки и блики на стекле */
+    --glass-blur: 5px;                 /* размытие под стеклом (телефон, стрелки лент) */
+
+    /* Текст */
+    --text: 236, 238, 238;             /* основной текст — мягко-белый */
+    --text-2: 176, 180, 182;           /* второстепенный текст и подписи */
+    --text-3: 144, 148, 150;           /* приглушённый текст: даты, счётчики */
+    --text-strong: 255, 255, 255;      /* самый яркий текст (заголовки карточек, текст на кнопках) */
+
+    /* Оценки и шкалы (можно не трогать) */
+    --very-high-rating: 129, 199, 132; /* очень высокая */
+    --high-rating: 156, 204, 101;      /* высокая */
+    --average-rating: 255, 202, 40;    /* средняя */
+    --small-rating: 239, 108, 108;     /* низкая */
+    --time-filled: var(--accent);      /* шкала времени: заполненная часть */
+    --time-empty: 34, 37, 40;          /* шкала времени: пустая часть */
+    --anime-inprocess: var(--accent);  /* аниме: смотрю (по умолчанию из акцента) */
+    --anime-complete: var(--accent);   /* аниме: просмотрено */
+    --manga-inprocess: var(--accent);  /* манга: читаю */
+    --manga-complete: var(--accent);   /* манга: прочитано */
+  }
+}
+
+/* ===================== Дополнительно ===================== */
+/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
+
+/* Полупрозрачная рамка вокруг страницы: */
+/*
+@media (min-width: 1200px) {
+  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
+}
+*/
+
+/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
+/*
+.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
+*/
+```
+Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/lake/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.0/themes/lake/site.css]GitHub[/url][/spoiler]
+
+[b]фиолетовое небо[/b] — фиолетовое ночное небо и баннер «Пурпурные облака»: фиолетовое стекло и сиреневый акцент.
+[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/purple/preview.webp[/img]
+[spoiler=CSS-код темы «фиолетовое небо» — скопируйте целиком]
+```css
+/* shiki glass v2.3.0, тема «фиолетовое небо» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* Для обновления замените только четыре строки ниже. Настройки под ними сохранятся. */
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_01.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_02.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_03.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_04.css");
+
+/* Если какая-то из четырёх частей не загрузилась (Шикимори хранит ошибку 8 часов),
+   в левом нижнем углу появится надпись с её номером. Тогда откройте
+   https://shikimori.io/tests/reset_styles_cache (или shikimori.rip/tests/reset_styles_cache)
+   и вставьте туда адрес этой части. Когда всё загрузилось, надписи нет. */
+@media screen and (min-width: 1px) {
+  html::after {
+    content: var(--sg-p1, "shiki glass: не загрузилась часть 1. ") var(--sg-p2, "shiki glass: не загрузилась часть 2. ") var(--sg-p3, "shiki glass: не загрузилась часть 3. ") var(--sg-p4, "shiki glass: не загрузилась часть 4. ");
+    position: fixed;
+    left: 8px;
+    bottom: 8px;
+    z-index: 2147483647;
+    max-width: calc(100vw - 16px);
+    color: #ff8080;
+    font: bold 12px/1.4 sans-serif;
+    text-shadow: 0 1px 2px #000;
+    pointer-events: none;
+  }
+}
+
+/* ===================== Палитра ===================== */
+/* Цвета задаются тремя числами R, G, B через запятую (без rgb()).
+   Сохраните строки @media и html:root, чтобы настройки работали и на телефоне. */
+@media screen and (min-width: 1px) {
+  html:root {
+    /* Акцент */
+    --accent: 186, 122, 255;           /* главный цвет темы: ссылки, значки, подсветка; из него же кнопки и ник */
+    --link: var(--accent);             /* цвет ссылок; можно задать отдельно, например 120, 170, 255 */
+
+    /* Фон */
+    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/purple/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
+    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/purple/bg_m.webp");  /* обои на телефоне */
+    --bg-color: 64, 30, 66;         /* цвет под обоями, пока они грузятся (средний тон обоев) */
+    --bg-color-mobile: 62, 32, 64;  /* то же на телефоне */
+    --bg-zoom: 1.08;                   /* приближение обоев на ПК, 1 — без зума */
+    --bg-blur: 2px;                    /* размытие обоев на ПК, например 4px */
+    --bg-blur-mobile: 1.5px;           /* размытие обоев на телефоне */
+    --bg-dim: .38;                      /* затемнение обоев: 0 — нет, 1 — совсем тёмные; для светлых обоев — .7 */
+    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/purple/banner.webp");  /* баннер в профиле */
+    --profile-banner-height: 300px;    /* высота баннера; картинка не растягивается, лишнее обрезается */
+    --profile-banner-height-mobile: 170px; /* высота баннера на телефоне (аватар и ник ложатся на его нижний край) */
+    --profile-banner-glow: .5;         /* яркость свечения под баннером (цвет берётся из картинки), 0 — выключить */
+    --profile-banner-position: center; /* какую часть картинки показывать: center, top, bottom или, например, 50% 30% */
+
+    /* Стекло (блоки, меню, окна) */
+    --glass: 30, 18, 40;               /* цвет стекла; тёмные оттенки панели, меню и окон считаются из него. Чем темнее, тем лучше читается текст */
+    --glass-light: 255, 255, 255;      /* рамки и блики на стекле */
+    --glass-blur: 8px;                 /* размытие под стеклом (телефон, стрелки лент) */
+
+    /* Текст */
+    --text: 240, 236, 247;             /* основной текст — мягко-белый */
+    --text-2: 178, 168, 196;           /* второстепенный текст и подписи */
+    --text-3: 140, 148, 160;           /* приглушённый текст: даты, счётчики */
+    --text-strong: 255, 255, 255;      /* самый яркий текст (заголовки карточек, текст на кнопках) */
+
+    /* Оценки и шкалы (можно не трогать) */
+    --very-high-rating: 129, 199, 132; /* очень высокая */
+    --high-rating: 156, 204, 101;      /* высокая */
+    --average-rating: 255, 202, 40;    /* средняя */
+    --small-rating: 239, 108, 108;     /* низкая */
+    --time-filled: var(--accent);      /* шкала времени: заполненная часть */
+    --time-empty: 34, 38, 46;          /* шкала времени: пустая часть */
+    --anime-inprocess: var(--accent);  /* аниме: смотрю (по умолчанию из акцента) */
+    --anime-complete: var(--accent);   /* аниме: просмотрено */
+    --manga-inprocess: var(--accent);  /* манга: читаю */
+    --manga-complete: var(--accent);   /* манга: прочитано */
+  }
+}
+
+/* ===================== Дополнительно ===================== */
+/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
+
+/* Полупрозрачная рамка вокруг страницы: */
+/*
+@media (min-width: 1200px) {
+  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
+}
+*/
+
+/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
+/*
+.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
+*/
+```
+Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/purple/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.0/themes/purple/site.css]GitHub[/url][/spoiler]
+
+[hr]
+[size=15][b]Помощь[/b][/size]
+
+Если строк @import у темы больше или меньше четырёх, сохраните копию стиля и замените все импорты shiki glass блоком выше. Отдельная строка с CodeMirror_dark.css не нужна: редактор встроен.
+
+Если какая-то часть не загрузилась, откройте сброс кеша на своём сайте: [url=https://shikimori.io/tests/reset_styles_cache]shikimori.io[/url] · [url=https://shikimori.rip/tests/reset_styles_cache]shikimori.rip[/url]. Вставьте адрес этой части из строк @import, отправьте форму, сохраните стиль ещё раз и обновите страницу.
+
+[url=https://github.com/Hikisey/shikimori-theme]Инструкция на GitHub[/url] · [url=https://github.com/Hikisey/shikimori-theme/releases]История обновлений[/url] · [url=https://shikimori.rip/clubs/50056-shiki-glass-tema-dlya-shikimori/topics/5017626-bagi-i-predlozheniya]Баги и предложения[/url]
+
+Основа темы: [url=https://github.com/ed-main]E-design от ed-main[/url].

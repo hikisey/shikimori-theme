@@ -1,0 +1,78 @@
+/* ===== overrides/entries =====
+   Оценки, просмотр, редактор стилей и элементы главной. */
+
+/* ── дом pages/anime.css · перебивает правило выше в этом файле ── */
+.b-anime_theme :is(.episodes, .sequence, .artists),
+.shiki-votes,
+.mal-based,
+.b-rate .score-notice,
+.b-entry-info .key { color: rgb(var(--text-2)) !important; }
+/* ── дом pages/profile.css · без доказательства ── */
+.b-anime_theme :is(.title, .info) { color: rgb(var(--text)) !important; }
+/* ── дом pages/anime.css · без доказательства ── */
+.b-rate :is(.score-value, .text-score) {
+    color: rgb(var(--text-strong)) !important; font-family: var(--font-family) !important;
+}
+.watch-online :is(.b-link_button, .watch-online-play),
+.watch-online > a.kind {
+    background: var(--btn-bg) !important;
+    color: var(--btn-text) !important;
+    border: 0 !important;
+    white-space: nowrap;
+    font-size: 0 !important;
+}
+.watch-online :is(.b-link_button, .watch-online-play):before,
+.watch-online > a.kind:before {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--btn-text) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+    .watch-online :is(.b-link_button, .watch-online-play):hover,
+    .watch-online > a.kind:hover { background: var(--btn-bg-hover) !important; color: var(--btn-text) !important; }
+}
+
+/* ── дом pages/settings.css · без доказательства ── */
+/* v1.6.5: «Сохранить» у CSS под редактором, не fixed в углу */
+.b-edit_styles .editor-container { display: flex; flex-direction: column; }
+/* ── дом components/editor.css · без доказательства ── */
+.b-edit_styles .editor-container > .buttons.m15 {
+    position: sticky !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: 10px;
+    margin: 12px 0 0 auto !important;
+    order: 20;
+    z-index: 6;
+}
+/* ── дом pages/settings.css · без доказательства ── */
+.p-profiles-edit .b-edit_styles .editor-container :is(input, button)[type="submit"] {
+    background: var(--btn-bg) !important;
+    color: var(--btn-text) !important;
+    border: 0 !important;
+}
+@media (hover: hover) and (pointer: fine) {
+    .p-profiles-edit .b-edit_styles .editor-container :is(input, button)[type="submit"]:hover {
+        background: var(--btn-bg-hover) !important;
+    }
+}
+/* ── дом pages/dashboard.css · без доказательства ── */
+.p-dashboards-show .v2 .block2 > .subheadline-buttons :is(a.b-link_button, .js-toggle-site-news) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid rgba(var(--text), .16) !important;
+    border-radius: 12px;
+    background: rgba(var(--text), .07) !important;
+    box-shadow: none;
+    color: rgba(var(--text), .85) !important;
+    font-weight: 600;
+    line-height: 22px;
+    font-size: 12px !important;
+    letter-spacing: .2px;
+    text-transform: none;
+    cursor: pointer;
+}

@@ -1,12 +1,12 @@
 // node comatch.js pairs.json out.json  — для каждой пары селекторов: сколько элементов матчат оба (по всему корпусу)
-const {chromium}=require('/workspace/pw/node_modules/playwright');const fs=require('fs');const path=require('path');
+const launch=require('../../browser');const fs=require('fs');const path=require('path');
 const pairs=JSON.parse(fs.readFileSync(process.argv[2]));const out=process.argv[3];
 const files=[...fs.readdirSync('pages').filter(f=>f.endsWith('.html')).map(f=>'pages/'+f),...fs.readdirSync('corpus').filter(f=>f.endsWith('.html')).map(f=>'corpus/'+f)];
 function san(s){return s.replace(/::?(before|after|placeholder|marker|selection|first-line|first-letter|backdrop|-webkit-[\w-]+|-moz-[\w-]+)(\([^)]*\))?/g,'').replace(/:(hover|focus|focus-visible|focus-within|active|visited|target|checked|indeterminate|placeholder-shown|autofill|-webkit-autofill)\b(?!-)/g,'').trim()||'*'}
 (async()=>{
  const sels=[...new Set(pairs.flat())];const S=sels.map(san);
  const res=pairs.map(()=>({co:0,a:0,b:0,pages:[]}));const cnt=new Map();
- const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const ctx=await b.newContext({javaScriptEnabled:false});const p=await ctx.newPage();
+ const b=await launch();const ctx=await b.newContext({javaScriptEnabled:false});const p=await ctx.newPage();
  for(const f of files){
   let h=fs.readFileSync(f,'utf8').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<link[^>]*>/gi,'').replace(/<img/gi,'<x-img').replace(/<iframe[\s\S]*?<\/iframe>/gi,'');
   // img->x-img ломает теги img в селекторах; вернём: используем атрибут src отключение

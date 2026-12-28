@@ -20,12 +20,15 @@ import argparse, glob, os, re, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = os.path.join(ROOT, 'tools')
 # унаследованный приём иконочного шрифта: url("/\x/…") — 5 мест; плюс \fXXX в content
-HOVER_MAX = 185  # правил с :hover вне (hover: hover) — число может только уменьшаться
+HOVER_MAX = 178  # правил с :hover вне (hover: hover) — число может только уменьшаться
 ALLOWED_BACKSLASH = re.compile(r'''content:\s*['"](?:\\f[0-9a-f]{3})+['"]|url\("/\\x/''', re.I)
 
 
 def run(cmd):
-    return subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True)
+    except OSError as e:
+        sys.exit(f'не удалось запустить {cmd[0]}: {e}')
 
 
 def main():
@@ -41,12 +44,16 @@ def main():
     if r.returncode:
         print(r.stderr or r.stdout); sys.exit('сборка не прошла')
     parts = sorted(glob.glob(os.path.join(a.out, 'part_*.css')))
-    for f in glob.glob(os.path.join(a.out, '*.shiki')):
-        os.remove(f)
-    run([sys.executable, os.path.join(T, 'shiki_compile.py')] + parts)
-    for p in parts:
+    if len(parts) != 4:
+        sys.exit(f'site.css ожидает 4 части, собрано {len(parts)}')
+    r = run([sys.executable, os.path.join(T, 'shiki_compile.py')] + parts)
+    if r.returncode:
+        sys.exit(r.stderr or r.stdout or 'ошибка эмуляции фильтра')
+    for index, p in enumerate(parts, 1):
         src = open(p, encoding='utf-8').read()
         out = open(p + '.shiki', encoding='utf-8').read()
+        if out.count(f'--sg-p{index}: "";') != 1:
+            ok = False; print(f'МЕТКА: проверьте --sg-p{index} в {p}')
         nb = re.sub(r'/\*.*?\*/', '', src, flags=re.S)
         if nb.count('{') != out.count('{') or nb.count('}') != out.count('}'):
             ok = False
@@ -61,7 +68,7 @@ def main():
             ok = False; print(f'СЛЭШ: {bad} обратных слэшей вне content/иконочного шрифта в {os.path.basename(p)}')
     r = run([sys.executable, os.path.join(T, 'shiki_url_check.py')] + parts)
     if r.returncode:
-        ok = False; print(r.stdout)
+        ok = False; print(r.stderr or r.stdout)
     # :hover вне @media (hover: hover) — только счётчик (старые цветовые правила остались из истории)
     total = 0
     for p in parts:
@@ -114,18 +121,19 @@ def main():
     if room < 5000:
         print('ВНИМАНИЕ: запас меньше 5 КБ')
     if a.page:
-        site = open(os.path.join(ROOT, 'site.css'), encoding='utf-8').read()
-        site = re.sub(r'@import url\("[^"]*"\);', '', site)
-        open(os.path.join(a.out, 'site_palette.css'), 'w', encoding='utf-8').write(site)
-        run([sys.executable, os.path.join(T, 'shiki_compile.py'), os.path.join(a.out, 'site_palette.css')])
-        css = ''.join(open(p + '.shiki', encoding='utf-8').read() + '\n' for p in parts)
-        css += open(os.path.join(a.out, 'site_palette.css.shiki'), encoding='utf-8').read()
-        css = css.replace('https://camo.example/x?url=', '')
-        css = re.sub(r'url\((["\']?)(https?%3A[^)"\']*)', lambda m: 'url(' + m.group(1) + __import__('urllib.parse').parse.unquote(m.group(2)), css)
-        open(os.path.join(a.out, 'style.css'), 'w', encoding='utf-8').write(css)
+        style = os.path.join(a.out, 'style.css')
+        r = run([sys.executable, os.path.join(T, 'regress', 'mkstyle.py'), a.out,
+                 os.path.join(ROOT, 'site.css'), style])
+        if r.returncode:
+            sys.exit(r.stderr or r.stdout or 'ошибка подготовки стиля')
         png = os.path.join(a.out, 'shot_phone.png' if a.phone else 'shot_pc.png')
-        r = run(['node', os.path.join(T, 'shot.js'), os.path.abspath(a.page), os.path.join(a.out, 'style.css'), png, 'phone' if a.phone else 'pc'])
-        print(r.stdout.strip() or r.stderr.strip())
+        if os.path.isfile(png):
+            os.remove(png)
+        r = run(['node', os.path.join(T, 'shot.js'), os.path.abspath(a.page), style, png, 'phone' if a.phone else 'pc'])
+        print((r.stdout + r.stderr).strip())
+        if r.returncode or not os.path.isfile(png) or not os.path.getsize(png):
+            ok = False
+            print('СКРИНШОТ: не удалось создать', png)
     print('ИТОГ:', 'ok' if ok else 'есть ошибки')
     sys.exit(0 if ok else 1)
 

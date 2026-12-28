@@ -3,7 +3,8 @@
 
 Модули склеиваются в порядке манифеста, из потока убираются комментарии
 (в src/ они остаются; Шикимори всё равно вырезает их при загрузке, а в лимит
-размера файла они входили), и поток режется на части между
+размера файла они входили). Отступы после границ правил и деклараций
+записываются табуляцией, и поток режется на части между
 правилами верхнего уровня: часть набирается, пока не превысит --max байт
 (по умолчанию 155 000). Модуль может начаться в одной части и кончиться в
 следующей. Каскад от нарезки не меняется: part_01 + part_02 + … == модули подряд.
@@ -21,6 +22,7 @@
 в site.css показывает в углу экрана, какая часть не загрузилась.
 """
 import argparse, glob, os, re, sys
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HARD_LIMIT = 160_000   # байт на часть; ~231 КБ Шикимори уже не импортировал
@@ -37,6 +39,8 @@ def modules():
             p = os.path.join(ROOT, 'src', line)
             if not os.path.isfile(p):
                 sys.exit(f'нет модуля из манифеста: src/{line}')
+            if p in out:
+                sys.exit(f'повтор модуля в манифесте: src/{line}')
             out.append(p)
     known = {os.path.abspath(p) for p in out}
     for p in glob.glob(os.path.join(ROOT, 'src', '**', '*.css'), recursive=True):
@@ -52,12 +56,16 @@ def top_level_cuts(s):
         c = s[i]
         if s.startswith('/*', i):
             j = s.find('*/', i + 2)
-            i = n if j < 0 else j + 2
+            if j < 0:
+                sys.exit(f'незакрытый комментарий около символа {i}')
+            i = j + 2
             continue
         if c in '"\'':
             j = i + 1
             while j < n and s[j] != c:
                 j += 2 if s[j] == '\\' else 1
+            if j >= n:
+                sys.exit(f'незакрытая строка около символа {i}')
             i = j + 1
             continue
         if c == '{':
@@ -109,13 +117,21 @@ def strip_comments(s):
     return t
 
 
+def normalize_indent(s):
+    """Не трогаем продолжения значений (включая переменные) и селекторов."""
+    return re.sub(r'(?<=[;{}]\n)(?:    )+', lambda m: '\t' * (len(m[0]) // 4), s)
+
+
 def split(s, limit):
     cuts = top_level_cuts(s) + [len(s)]
-    parts, start, last = [], 0, 0
+    parts, start, last, size = [], 0, 0, 0
     for c in cuts:
-        if len(s[start:c].encode()) > limit and last > start:
+        added = len(s[last:c].encode())
+        if size + added > limit and last > start:
             parts.append(s[start:last])
             start = last
+            size = 0
+        size += added
         last = c
     parts.append(s[start:])
     return [p.strip('\n') + '\n' for p in parts if p.strip()]
@@ -127,53 +143,66 @@ def main():
     ap.add_argument('--max', type=int, default=155_000, help='наибольший размер части в байтах (по умолчанию 155000)')
     ap.add_argument('--out', default=os.path.join(ROOT, 'css'))
     a = ap.parse_args()
-    if a.max > HARD_LIMIT:
-        sys.exit(f'--max больше {HARD_LIMIT}: большие файлы Шикимори не импортирует')
+    if not 0 < a.max <= HARD_LIMIT:
+        sys.exit(f'--max должен быть от 1 до {HARD_LIMIT}')
     mods = modules()
+    texts = {Path(p): Path(p).read_text(encoding='utf-8') for p in mods}
     if a.version:
+        if not re.fullmatch(r'\d+\.\d+\.\d+', a.version):
+            ap.error('--version: ожидается X.Y.Z')
         hit = 0
-        for p in mods:
-            t = open(p, encoding='utf-8').read()
+        for p, t in texts.items():
             t2, n = re.subn(r'--theme-version: "[^"]*";', f'--theme-version: "{a.version}";', t)
             if n:
-                open(p, 'w', encoding='utf-8').write(t2)
+                footer = p
+                texts[p] = t2
                 hit += n
         if hit != 1:
             sys.exit(f'--theme-version найден {hit} раз(а), ожидался ровно 1')
-    texts = [open(p, encoding='utf-8').read().rstrip('\n') + '\n\n' for p in mods]
-    s = ''.join(texts)
+    s = ''.join(t.rstrip('\n') + '\n\n' for t in texts.values())
     top_level_cuts(s)  # проверка скобок
-    s = strip_comments(s)
-    top_level_cuts(s)
-    vm = re.search(r'--theme-version: "([^"]*)"', s)
-    ver = vm.group(1) if vm else 'X.Y.Z'
+    s = normalize_indent(strip_comments(s))
+    versions = re.findall(r'--theme-version: "(\d+\.\d+\.\d+)";', s)
+    if len(versions) != 1:
+        sys.exit('ожидается одна версия --theme-version в формате X.Y.Z')
+    ver = versions[0]
     banner = f'/* shiki glass v{ver} — тема и обновления: https://github.com/Hikisey/shikimori-theme */\n'
     pack_limit = a.max - len(banner.encode()) - 40
     parts = split(s, pack_limit)
-    os.makedirs(a.out, exist_ok=True)
-    for old in glob.glob(os.path.join(a.out, 'part_*.css')):
-        os.remove(old)
-    names = []
+    if not parts:
+        sys.exit('пустая сборка')
+    if len(parts) > MAX_PARTS:
+        sys.exit(f'частей {len(parts)} > {MAX_PARTS}: shikimori.io подключает только 4 первых @import')
+    files = {}
     for k, p in enumerate(parts, 1):
         name = f'part_{k:02d}.css'
         p = banner + f'html:root {{ --sg-p{k}: ""; }}\n\n' + p
-        open(os.path.join(a.out, name), 'w', encoding='utf-8').write(p)
-        size = len(p.encode())
-        print(f'{name}  {size:6d} байт  {p.count(chr(10)):5d} строк')
-        if size > HARD_LIMIT:
-            sys.exit(f'{name}: больше {HARD_LIMIT} байт — Шикимори может не импортировать')
-        names.append(name)
-    if len(names) > MAX_PARTS:
-        sys.exit(f'частей {len(names)} > {MAX_PARTS}: shikimori.io подключает только 4 первых @import')
-    room = MAX_PARTS * a.max - sum(os.path.getsize(os.path.join(a.out, x)) for x in names)
-    print(f'модулей: {len(mods)}, частей: {len(parts)}, всего {len(s.encode())} байт, запас {room} байт')
+        files[name] = p.encode()
+        if len(files[name]) > a.max:
+            sys.exit(f'{name}: правило не помещается в {a.max} байт')
+
+    # До проверки всей сборки не трогаем ни прошлые части, ни версию исходника.
+    dest = Path(a.out)
+    dest.mkdir(parents=True, exist_ok=True)
+    for name, data in files.items():
+        (dest / name).write_bytes(data)
+        lines = data.count(b'\n')
+        print(f'{name}  {len(data):6d} байт  {lines:5d} строк')
+    for old in dest.glob('part_*.css'):
+        if old.name not in files:
+            old.unlink()
+    if a.version:
+        footer.write_text(texts[footer], encoding='utf-8')
+    total = sum(map(len, files.values()))
+    room = MAX_PARTS * a.max - total
+    print(f'модулей: {len(mods)}, частей: {len(parts)}, всего {total} байт, запас {room} байт')
     if room < 5000:
         print('ВНИМАНИЕ: запас меньше 5 КБ — следующая правка может дать пятую часть')
-    m = re.search(r'--theme-version: "([^"]*)"', s)
-    tag = 'v' + m.group(1) if m else 'vX.Y.Z'
+    tag = 'v' + ver
     print('\nстроки для «Внешнего вида сайта»:')
-    for n in names:
+    for n in files:
         print(f'@import url("{RAW.format(tag=tag, name=n)}");')
 
 
-main()
+if __name__ == '__main__':
+    main()

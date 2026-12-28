@@ -1,18 +1,19 @@
 // node cdiff.js A.css B.css out.json [pagesGlob...]  — computed-style diff, Chromium, widths 1366/1100/390
-const fs=require('fs'),path=require('path');const pw=(()=>{try{return require('playwright-core')}catch(e){return require('/workspace/pw/node_modules/playwright-core')}})();const nc=require('./netcache');
+const fs=require('fs'),path=require('path'),launch=require('../browser'),nc=require('./netcache');
 const [A,B,out,...pages]=process.argv.slice(2);
+if(!pages.length)throw new Error('Укажите HTML-фикстуры');
 const ca=fs.readFileSync(A,'utf8'),cb=fs.readFileSync(B,'utf8');
 const KILL='*,*::before,*::after{transition:none!important;animation:none!important}';
 const W=(process.env.WIDTHS||'1366,390').split(',').map(Number);
 (async()=>{
- const b=await pw.chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+ const b=await launch();
  const res={};let total=0;
  for(const w of W){
   const ctx=await b.newContext(w<800?{viewport:{width:w,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true}:{viewport:{width:w,height:900}});
   for(const pg of pages){
    const p=await ctx.newPage();await nc(p,{block:['image','font','media']});
    const h=fs.readFileSync(pg,'utf8').replace('<!--THEME-->','<style id="tt"></style><style>'+KILL+'</style>');
-   await p.setContent(h,{waitUntil:'load',timeout:60000}).catch(()=>{});
+   await p.setContent(h,{waitUntil:'load',timeout:60000});
    const r=await p.evaluate(async([ca,cb])=>{
     const st=document.getElementById('tt');
     const els=[...document.querySelectorAll('body, body *')];

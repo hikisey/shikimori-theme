@@ -1,0 +1,380 @@
+/* ===== overrides/profile-cards =====
+   Профиль, подписи на постерах и карточки каталога. */
+
+/* ── дом pages/profile.css · без доказательства ── */
+@media screen and (max-width: 767px) {
+
+    section.l-page.l-page aside.l-menu .to-process[data-dynamic$="_ad"],
+    section.l-page.l-page aside.l-menu [class*="b-spns"],
+    section.l-page.l-page aside.l-menu [class*="spns_"],
+    section.l-page.l-page aside.l-menu .c-filters > :empty {
+        display: none !important;
+    }
+    html body.p-profiles .profile-head .c-info .c-lists-info,
+    html body.p-profiles .profile-head:hover .c-info .c-lists-info {
+        display: flex !important;
+        flex-direction: column;
+        gap: 10px;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    html body.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar,
+    html body.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar:hover {
+        position: relative !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 10px 12px 12px !important;
+        box-sizing: border-box;
+        line-height: normal !important;
+        border-radius: var(--plate-radius-lg);
+        background: color-mix(in srgb, var(--glass-deep) 55%, transparent) !important;
+        backdrop-filter: var(--plate-blur);
+        -webkit-backdrop-filter: blur(5px);
+        border: 1px solid rgba(var(--glass-light), .06);
+        transform: none !important;
+    }
+    html body.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar .compatibility > *,
+    html body.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar .compatibility .rate {
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+        margin: 0 !important;
+        line-height: 20px !important;
+    }
+    body.p-profiles-show .cc-2a > .c-column {
+        width: auto !important;
+        margin: 0 !important;
+        padding: 10px !important;
+        box-sizing: border-box;
+        border-radius: var(--plate-radius-lg);
+        background: color-mix(in srgb, var(--glass-deep) 50%, transparent);
+        backdrop-filter: var(--plate-blur);
+        -webkit-backdrop-filter: blur(5px);
+        border: 1px solid rgba(var(--glass-light), .06);
+        min-width: 0;
+    }
+    body.p-profiles-show .cc-friends .b-user img {
+        width: 30px !important;
+        height: 30px !important;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 !important;
+    }
+}
+
+/* ── дом pages/anime.css · без доказательства ── */
+@media screen and (max-width: 480px) {
+    .b-db_entry > .c-image .c-actions .b-subposter-action {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        position: relative;
+        width: 100% !important;
+        min-width: 0;
+        height: auto !important;
+        min-height: 54px;
+        margin: 0 !important;
+        padding: 8px 4px !important;
+        box-sizing: border-box;
+        text-align: center !important;
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--glass-deep) 55%, transparent);
+        backdrop-filter: var(--plate-blur);
+        -webkit-backdrop-filter: blur(5px);
+        border: 1px solid rgba(var(--glass-light), .06);
+    }
+    .b-db_entry > .c-image .c-actions .b-subposter-action::after {
+        content: attr(data-text);
+        display: block;
+        width: 100% !important;
+        text-align: center !important;
+        font-size: clamp(10.5px, 3vw, 12px);
+        line-height: 1.25;
+        white-space: normal;
+        overflow-wrap: break-word;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+        color: rgb(var(--text));
+    }
+}
+
+/* ── дом pages/profile.css · перебивает правило выше в этом файле ── */
+@media screen and (max-width: 767px) {
+
+    .b-catalog_entry .misc,
+    .b-catalog_entry .misc span,
+    .l-page header.head .notice,
+    .pagination,
+    .pagination span,
+    .pagination .link.disabled,
+    .hint,
+    .b-input .hint,
+    .b-form .hint,
+    .b-nothing_here,
+    .p-profiles .profile-head .c-brief .notice,
+    .p-profiles .profile-head .c-brief .notice span,
+    .p-profiles-show .lifetime .times .time,
+    .p-profiles-show .lifetime .title .label,
+    .p-profiles-show .lifetime .title .value,
+    .b-clubs,
+    .b-clubs .b-nothing_here,
+    .b-entry-info .key {
+        color: var(--text-soft) !important;
+        opacity: 1 !important;
+    }
+}
+
+/* ── дом kits/about-kits.css · без доказательства ── */
+@media (hover: none) {
+
+    .b-catalog_entry .cover:active,
+    .b-db_entry-variant-photo:active,
+    .about .b-catalog_entry .cover:active {
+        transform: scale(.97);
+        transition: transform .08s ease;
+    }
+}
+
+/* ── дом pages/lists.css · без доказательства ── */
+@media screen and (min-width: 768px) {
+
+
+    .p-user_rates-index .l-content > .subheadline,
+    .p-user_rates-index .list-groups header .subheadline {
+        height: 38px !important;
+        min-height: 38px;
+        padding: 0 16px 0 14px !important;
+        box-sizing: border-box;
+        border-radius: 12px !important;
+        background: rgba(var(--glass), .62) !important;
+        border: 1px solid rgba(var(--glass-light), .07) !important;
+        border-left: 3px solid rgb(var(--accent)) !important;
+        box-shadow: 0 6px 18px color-mix(in srgb, var(--glass-shadow) 35%, transparent) !important;
+        backdrop-filter: blur(calc(var(--glass-blur) * 1.6)) saturate(115%);
+        -webkit-backdrop-filter: blur(8px) saturate(115%);
+        color: rgba(var(--text), .92) !important;
+        letter-spacing: .04em;
+        display: flex !important;
+        align-items: center;
+    }
+}
+
+/* ── дом pages/anime.css · без доказательства ── */
+img.studio-logo,
+.p-studios .studio img.logo {
+    max-width: 100%;
+    height: auto;
+    padding: 5px 7px !important;
+    /* v1.6.6: убрана белая подложка — логотип сам себе карточка
+       (белая рамка ломала Ghibli/OLM двойной рамкой, белый Madhouse был невидим) */
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: var(--plate-radius);
+    image-rendering: auto;
+    transform: none;
+    --logo-tone: opacity(1);
+    --logo-edge: drop-shadow(0 0 1px rgba(var(--text), 0.9));
+    filter: var(--logo-tone) var(--logo-edge);
+    transition: transform var(--ease-fast), filter var(--ease-fast);
+}
+
+/* ── дом pages/profile.css · перебивает settings.css, правило выше в этом файле ── */
+@media screen and (max-width: 767px) {
+    @supports not (backdrop-filter: blur(1px)) {
+        @supports not (-webkit-backdrop-filter: blur(1px)) {
+
+            html body.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar,
+            body.p-profiles-show .cc-2a > .c-column,
+            html body#profiles_show .profile-content .c-left .lifetime,
+            html body#profiles_show .profile-content .c-left .activity,
+            .p-profiles .profile-head .c-brief header.head {
+                background: color-mix(in srgb, var(--glass-deep) 80%, transparent) !important;
+            }
+        }
+    }
+}
+
+/* ── дом pages/profile.css · перебивает правило выше в этом файле ── */
+@media screen and (max-width: 767px) {
+
+    /* Сетка вместо display:contents и :has(): iOS Safari пересчитывал их с опозданием,
+       и до первого касания ниже профиля статистика наезжала на «комментарии»,
+       а ⇄ уезжала за правый край и расширяла страницу. */
+    html body.p-profiles-show .profile-head {
+        overflow-x: clip;
+    }
+    html body.p-profiles-show .profile-head .c-info {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+        gap: 10px;
+        position: relative !important;
+        padding-right: 0 !important;
+        box-sizing: border-box;
+    }
+    html body.p-profiles-show .profile-head .c-info .c-lists-info {
+        grid-column: 1;
+        grid-row: 1;
+        min-width: 0;
+    }
+    html body.p-profiles-show .profile-head .c-info .c-lists-info .b-stats_bar {
+        position: static !important;
+        min-width: 0;
+        width: auto !important;
+    }
+    html body.p-profiles-show .profile-head .c-info .c-additionals {
+        display: flex !important;
+        grid-column: 1;
+        grid-row: 2;
+        position: static !important;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        align-items: stretch;
+        width: auto !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        text-align: center;
+        order: 2;
+        background: none !important;
+        box-shadow: none !important;
+    }
+    /* «Список аниме» на всю ширину, «правки» и «комментарии» строкой под ним */
+    html body.p-profiles-show .profile-head .c-info .c-additionals > div {
+        display: flex;
+        flex: 1 1 0;
+        flex-direction: row;
+        gap: 10px;
+        justify-content: center;
+        align-items: stretch;
+        min-width: 0;
+        height: auto;
+        margin: 0 !important;
+    }
+    html body.p-profiles-show .profile-head .c-info .c-additionals :is(a, span),
+    html body.p-profiles-show .profile-head .c-info .c-additionals div a[href$="/comments"],
+    html body.p-profiles-show .profile-head .c-info .c-additionals div a[href$="/reviews"] {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100% !important;
+        max-width: none;
+        min-width: 0;
+        flex: 1 1 0;
+        height: auto !important;
+        min-height: 44px !important;
+        margin: 0 !important;
+        padding: 8px 10px !important;
+        box-sizing: border-box;
+        border-radius: var(--plate-radius-lg) !important;
+        background: color-mix(in srgb, var(--glass-deep) 55%, transparent) !important;
+        backdrop-filter: var(--glass-filter);
+        -webkit-backdrop-filter: blur(5px) saturate(110%);
+        border: 1px solid rgba(var(--glass-light), .06);
+        box-shadow: none !important;
+        line-height: 1.25 !important;
+        text-align: center;
+        white-space: normal;
+    }
+
+    /* ⇄ отсчитывается от .c-info (полосы static), столбиком над правым краем */
+    html body.p-profiles-show .profile-head .c-info .c-lists-info .b-stats_bar .compatibility {
+        right: 0 !important;
+        bottom: calc(100% + 8px) !important;
+    }
+    html body.p-profiles-show .profile-head .c-info .c-lists-info .b-stats_bar.manga:not(:first-child) .compatibility {
+        bottom: calc(100% + 60px) !important;
+    }
+}
+
+/* ── дом pages/dashboard.css · перебивает правило выше в этом файле ── */
+.p-dashboards-show .v2 :is(.fc-ongoings, .cc-ongoings) .inner > .b-catalog_entry,
+.b-catalog_entry.c-column {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* ── дом kits/about-kits.css · без доказательства ── */
+.b-catalog_entry > .title,
+.b-catalog_entry .cover > .title,
+.b-catalog_entry .title.left_aligned {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+
+.b-catalog_entry > .misc,
+.b-catalog_entry .cover > .misc,
+.b-catalog_entry .title + .misc,
+.b-catalog_entry .collection_score + .misc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.4em;
+    min-width: 0;
+    max-width: 100%;
+    margin-top: 0.2em;
+    box-sizing: border-box;
+}
+
+.b-catalog_entry .misc .studio,
+.b-catalog_entry > .misc > span,
+.b-catalog_entry .cover > .misc > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ── дом components/cards.css · без доказательства ── */
+/* общее правило body * [class*="_marker"] красит маркер в серую плашку — перебиваем */
+body .b-catalog_entry .collection_score .collection_score_marker {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin: 0 !important;
+    padding: 2px 8px;
+    border-radius: 999px;
+    /* v1.7.23: без backdrop-filter. Плашка почти непрозрачная (82%), размытие под ней было
+       почти незаметно, но каждая из ~40 плашек каталога — отдельный проход размытия в каждом
+       кадре прокрутки (на слабой видеокарте прокрутка колесом подтормаживала). Фон на 6% плотнее. */
+    background: color-mix(in srgb, var(--glass-deep) 88%, transparent) !important;
+    border: 1px solid rgba(var(--glass-light), .12) !important;
+    box-shadow: 0 2px 8px rgba(var(--shade), .35) !important;
+    color: rgb(var(--text-strong)) !important;
+    font-size: 11px !important;
+    font-weight: 600;
+    line-height: 15px !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.b-catalog_entry .collection_score .score_marker_star {
+    color: rgb(var(--accent));
+    font-size: 10px;
+}
+
+.b-catalog_entry > .collection_score,
+.b-catalog_entry .title + .collection_score {
+    display: inline-flex;
+    align-items: center;
+    position: static !important;
+    float: none;
+    clear: both;
+    margin-top: 2px;
+    max-width: 100%;
+}

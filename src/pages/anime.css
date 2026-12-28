@@ -106,8 +106,7 @@
 	color: rgba(var(--accent), 1);
 	border: none !important;
 	margin-top: 0;
-	transition: 0.1s ease, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-	min-height 0s !important;
+	transition: 0.1s ease, var(--sg-no-layout) !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -129,8 +128,7 @@
 	background: var(--plate-bg-strong);
 	border-radius: var(--plate-radius);
 	padding: 2px 11px;
-	transition: 0.1s ease, width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s,
-	min-height 0s !important;
+	transition: 0.1s ease, var(--sg-no-layout) !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -192,7 +190,7 @@
 }
 
 .c-actions .new_comment:before {
-	transition: var(--ease-fast), width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s, min-height 0s;
+	transition: var(--ease-fast), var(--sg-no-layout);
 	color: rgba(var(--accent), 1);
 }
 
@@ -202,7 +200,7 @@
 }
 
 .c-actions .new_review:before {
-	transition: var(--ease-fast), width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s, min-height 0s;
+	transition: var(--ease-fast), var(--sg-no-layout);
 	color: rgba(var(--accent), 1);
 }
 
@@ -212,7 +210,7 @@
 
 .c-actions .fav-add:before {
 	color: rgba(var(--accent), 1);
-	transition: var(--ease-fast), width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s, min-height 0s;
+	transition: var(--ease-fast), var(--sg-no-layout);
 }
 
 .c-actions .fav-add:hover:before {
@@ -220,7 +218,7 @@
 }
 
 .c-actions .edit:before {
-	transition: var(--ease-fast), width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s, min-height 0s;
+	transition: var(--ease-fast), var(--sg-no-layout);
 	color: rgba(var(--accent), 1);
 }
 
@@ -1248,155 +1246,4 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 		background: color-mix(in srgb, rgb(var(--accent)) 52%, transparent) !important;
 		color: rgb(var(--text-strong)) !important;
 	}
-}
-
-/* «Оценки людей» — переключатель «Учитывать не указавших возраст»: сайт сам
-   добавляет .is-visible только во вкладке возраста, а label:has(input) из forms.css
-   делал его видимым везде — прячем без .is-visible; видимая метка — стеклянная
-   пилюля с тумблером (родной .knob перекрашиваем, сам input прячем и оставляем
-   фокус с клавиатуры); подпись наследует цвет метки, поэтому наведение не
-   превращает её в тёмную (правило сайта для .caption при hover).
-   кнопки, переключатель вида, диаграмма и панели фильтра/сравнения — под тему;
-   нажатие не сжимает кнопки и не убирает их обводку (общее button:active из late.css).
-   v2.2.14: плавные переключения вида и панели фильтра без JS:
-   - фильтр: постоянная обёртка .b-scores_stats-popover держит стеклянную поверхность
-	 в ::before, а её высота плавно раскрывается и складывается (Vue мгновенно монтирует
-	 и снимает .b-scores_popover). Чипы и зазоры чуть уже, а внутренние отступы панели
-	 14px по бокам/сверху и 18px снизу, поэтому форма помещается в одну высоту 415px
-	 на всех ширинах сайдбара (768–1600 проверено); при открытии снизу добавляется
-	 14px отступа (margin-bottom), чтобы окно не прилипало к столбикам рейтинга;
-   - кнопки вида: активная подложка — скользящая капсула ::before (позиция по :has()
-	 у nth-child); блок .b-scores_stats — сетка, у которой высота строки графика
-	 учитывает все строки оценок (на разных страницах их разное число).
-	 Минимум для круга 130px, для возраста и пола 100px. Под столбиками нет пустого
-	 запаса, а кнопки вида опускаются/поднимаются вслед за диаграммой;
-   - содержимое (столбики, кольцо, легенда, карточки сравнения) появляется с лёгким
-	 сдвигом/ростом; :not(.is-loading) перезапускает анимации после каждой загрузки;
-   - затемнение .b-shade на пк всегда в слое и плавно проявляется/гаснет, поэтому
-	 окно сравнения не даёт вспышки фона при закрытии; само окно сайт удаляет из DOM
-	 синхронно — его исчезновение чистым CSS не анимируется. Затемнение выпадающих
-	 меню/поиска шапки (.is-submenu / .is-search-shade) идёт отдельным слоем z-index 9
-	 под шапкой (z-index 10), иначе оно перехватывало мышь и меню мигали бесконечно.
-   v2.2.16: Turbolinks показывает кешированный снимок страницы перед свежим рендером
-   (html[data-turbolinks-preview]) — анимации не запускаются на превью, иначе
-   «Оценки людей» прыгали дважды (на снимке и после подгрузки). Та же лесенка
-   появления добавлена блоку «В списках у людей» (#rates_statuses_stats): строки
-   поднимаются (sg-rise), полоски растут слева направо (shiki-score-bar). */
-.b-scores_stats .b-scores_stats-unknown{display:none!important}
-.b-scores_stats .b-scores_stats-unknown.is-visible{display:flex!important;align-items:center;gap:6px;max-width:100%;min-height:24px;margin:8px 0 0;padding:4px 7px 4px 5px;border-radius:8px;background:rgba(var(--glass),.38);box-shadow:inset 0 0 0 1px var(--plate-line);color:rgb(var(--text-2));font-size:10.5px;line-height:14px;transition:background-color var(--ease-fast),color var(--ease-fast)}
-.b-scores_stats .b-scores_stats-unknown .caption{color:inherit!important}
-.b-scores_stats .b-scores_stats-unknown>input{position:absolute!important;opacity:0!important;pointer-events:none}
-.b-scores_stats .b-scores_stats-unknown .knob{background:rgba(var(--glass-light),.16);box-shadow:inset 0 0 0 1px var(--plate-line);transition:background-color var(--ease-fast),box-shadow var(--ease-fast)}
-.b-scores_stats .b-scores_stats-unknown input:checked+.knob{background:rgba(var(--accent),.72);box-shadow:inset 0 0 0 1px rgba(var(--accent),.9)}
-.b-scores_stats .b-scores_stats-unknown.is-visible:has(input:focus-visible){outline:2px solid rgba(var(--accent),.75);outline-offset:2px}
-.b-scores_stats{--h:0px;display:grid;grid:auto auto auto minmax(var(--h),max-content) auto/minmax(0,1fr)}
-.b-scores_stats:has(.is-pie.is-active){--h:130px}
-.b-scores_stats:has(:is(.is-age,.is-sex).is-active){--h:100px}
-.b-scores_stats :is(.b-scores_stats-tool,.b-scores_stats-view){
-	color:rgb(var(--text-2));
-	transition:background-color var(--ease-fast),color var(--ease-fast),box-shadow var(--ease-fast),scale var(--press-d,.32s) var(--press-e,cubic-bezier(.34,1.56,.64,1));
-}
-.b-scores_stats .b-scores_stats-tool{border-radius:var(--plate-radius);background:rgba(var(--glass),.5);box-shadow:inset 0 0 0 1px var(--plate-line);}
-.b-scores_stats .b-scores_stats-tool.is-active,
-.b-scores_stats.is-filtered .b-scores_stats-tool.is-filter{background:rgba(var(--accent),.3);box-shadow:inset 0 0 0 1px rgba(var(--accent),.55);color:rgb(var(--accent));}
-.b-scores_stats .b-scores_stats-views{position:relative;isolation:isolate;gap:2px;padding:2px;border-color:var(--plate-line);border-radius:var(--plate-radius);background:rgba(var(--glass),.45);}
-.b-scores_stats .b-scores_stats-views::before{content:"";position:absolute;z-index:0;top:2px;left:2px;width:28px;height:24px;border-radius:var(--plate-radius);background:rgba(var(--accent),.4);box-shadow:inset 0 0 0 1px rgba(var(--accent),.55);translate:0;pointer-events:none;}
-.b-scores_stats .b-scores_stats-views:has(>:nth-child(2).is-active)::before{translate:30px;}
-.b-scores_stats .b-scores_stats-views:has(>:nth-child(3).is-active)::before{translate:60px;}
-.b-scores_stats .b-scores_stats-views:has(>:nth-child(4).is-active)::before{translate:90px;}
-.b-scores_stats .b-scores_stats-view{position:relative;z-index:1;width:28px;height:24px;border-radius:var(--plate-radius);box-shadow:inset 0 0 #0000;}
-.b-scores_stats .b-scores_stats-view.is-active{background:transparent!important;box-shadow:none!important;color:rgb(var(--text-strong))!important;}
-.b-scores_stats .b-scores_stats-popover{position:relative;height:0;overflow:hidden;border-radius:var(--plate-radius-lg);box-shadow:var(--plate-shadow-strong);}
-.b-scores_stats .b-scores_stats-popover:has(.b-scores_popover){height:415px;margin-bottom:14px}
-.b-scores_stats .b-scores_stats-popover::before{content:"";position:absolute;inset:0;z-index:0;border:1px solid var(--plate-line);border-radius:inherit;background:color-mix(in srgb,var(--glass-deep) 90%,transparent);pointer-events:none;}
-.b-scores_stats .b-scores_stats-popover>.b-scores_popover{position:relative;z-index:1;padding:14px 14px 18px;background:transparent;border-color:transparent;border-radius:0;box-shadow:none;}
-.b-scores_popover .head{color:rgb(var(--text-strong));}
-.b-scores_stats .b-scores_stats-active .chip{background:rgba(var(--accent),.16)!important;color:rgb(var(--text))!important;}
-.b-scores_pie .legend{line-height:13px}
-.b-scores_pie :is(.value,.name){color:rgb(var(--text-strong))!important;}
-.b-scores_pie :is(.label,.percent){color:rgb(var(--text-2))!important;}
-.b-scores_pie .slice{filter:brightness(1.35);}
-.b-scores_filter .label{color:rgb(var(--text-2));}
-.b-scores_filter .segmented{border-color:var(--plate-line);border-radius:var(--plate-radius);background:rgba(var(--glass),.45);}
-.b-scores_filter .segmented button{background:transparent;color:rgb(var(--text-2));}
-.b-scores_filter .segmented button+button{box-shadow:inset 1px 0 var(--plate-line);}
-.b-scores_filter .segmented button.active{background:rgba(var(--accent),.45);color:rgb(var(--text-strong));}
-.b-scores_filter .range input{background:rgba(var(--glass),.45);border-radius:8px;color:rgb(var(--text));}
-.b-scores_filter .chip{padding-inline:5px;background:rgba(var(--glass),.5);box-shadow:inset 0 0 0 1px var(--plate-line);color:rgb(var(--text));}
-.b-scores_filter .presets{gap:3px;}
-.b-scores_filter .chip.active{background:rgba(var(--accent),.22);color:rgb(var(--text-strong));}
-.b-scores_filter .segmented button,
-.b-scores_filter .chip,
-.b-scores_compare .icon-button,
-.b-scores_compare .compare-add{transition:background-color var(--ease-fast),color var(--ease-fast),border-color var(--ease-fast);}
-.b-modal.is-scores_compare>.inner{border-radius:var(--plate-radius-lg);}
-.b-scores_compare :is(.compare-title,.card-title){color:rgb(var(--text-strong));}
-.b-scores_compare .card-meta,
-.b-scores_chart .score,
-.b-scores_chart .percent{color:rgb(var(--text-2));}
-.b-scores_compare .card-meta b{color:rgb(var(--text));}
-.b-scores_compare .compare-card{border-color:var(--plate-line);border-radius:var(--plate-radius);background:rgba(var(--glass),.35);}
-.b-scores_compare .color-0{--scores-color:rgb(var(--accent))!important;}
-.b-scores_compare .color-1{--scores-color:var(--accent-warm)!important;}
-.b-scores_chart .track{border-radius:3px;background:rgba(var(--glass-light),.06);}
-.b-scores_compare .compare-add{border:1.5px dashed rgba(var(--glass-light),.24)!important;border-radius:var(--plate-radius);background:rgba(var(--glass),.25);color:rgb(var(--text-2));}
-@media (hover:hover) and (pointer:fine){
-	.b-scores_stats .b-scores_stats-unknown.is-visible:hover{background:rgba(var(--accent),.12);color:rgb(var(--text-strong))}
-	.b-scores_stats .b-scores_stats-tool:hover{background:rgba(var(--accent),.2);box-shadow:inset 0 0 0 1px rgba(var(--accent),.55);color:rgb(var(--accent));}
-	.b-scores_stats .b-scores_stats-view:not(.is-active):hover{background:rgba(var(--accent),.18);color:rgb(var(--accent));}
-	.b-scores_filter .segmented button:not(.active):hover{background:rgba(var(--accent),.14);color:rgb(var(--accent));}
-	.b-scores_filter .chip:not(.active):hover{background:rgba(var(--accent),.16);color:rgb(var(--accent));}
-	.b-scores_compare .icon-button:hover{background:rgba(var(--accent),.16);color:rgb(var(--accent));}
-	.b-scores_compare .compare-add:hover{border-color:rgba(var(--accent),.6)!important;background:rgba(var(--accent),.1);color:rgb(var(--accent));}
-}
-.b-scores_stats :is(.b-scores_stats-tool,.b-scores_stats-view,.reset):active,
-.b-scores_filter :is(.segmented button,.chip):active{transform:none!important;filter:none!important;box-shadow:var(--sp,none)!important;}
-.b-scores_stats :is(.b-scores_stats-tool,.b-scores_stats-view.is-active):active{--sp:inset 0 0 0 1px rgba(var(--accent),.55);}
-.b-scores_filter .chip:active{--sp:inset 0 0 0 1px var(--plate-line);}
-.b-scores_filter .segmented button+button:active{--sp:inset 1px 0 var(--plate-line);}
-@media (prefers-reduced-motion:no-preference){
-	html[data-turbolinks-preview] :is(.b-scores_stats,#rates_statuses_stats) *{animation:none!important;transition:none!important}
-	.b-scores_stats{transition:grid-template-rows .3s var(--ease-out);}
-	.b-scores_stats .b-scores_stats-popover{transition:height .32s var(--ease-out),margin .32s}
-	.b-scores_stats .b-scores_stats-popover>.b-scores_popover{animation:sg-rise .28s var(--ease-out) backwards;}
-	.b-scores_stats .b-scores_stats-views::before{transition:translate .36s cubic-bezier(.34,1.56,.64,1);}
-	.b-scores_stats :is(.b-scores_stats-tool,.b-scores_stats-view):active{--press-d:.08s;--press-e:ease-out;scale:.9;}
-	.b-scores_compare .b-scores_chart .bar{animation:shiki-score-bar .42s var(--ease-out) var(--sc-d,0s) backwards;}
-	#rates_statuses_stats .line{animation:sg-rise .5s var(--ease-out) var(--sc-d,0s) backwards;}
-	.b-scores_stats #rates_scores_stats:not(.is-loading) .bar,
-	#rates_statuses_stats .bar{animation:shiki-score-bar .7s var(--ease-out) var(--sc-d,0s) backwards;}
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(2){--sc-d:.03s;}
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(3){--sc-d:.06s;}
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(4){--sc-d:.09s;}
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(5){--sc-d:.12s;}
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(6){--sc-d:.15s;}
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(7){--sc-d:.18s;}
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(8){--sc-d:.21s;}
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(9){--sc-d:.24s;}
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(10){--sc-d:.27s;}
-	.b-scores_stats .b-scores_stats-pie:not(.is-loading) .b-scores_pie{animation:sg-pop .28s var(--ease-out) backwards;}
-	.b-scores_stats .b-scores_stats-pie:not(.is-loading) .b-scores_pie .donut svg{animation:shiki-pie-ring .45s var(--ease-out) backwards;}
-	.b-scores_stats .b-scores_stats-pie:not(.is-loading) .b-scores_pie .center{animation:sg-pop .3s var(--ease-out) .08s backwards;}
-	.b-scores_stats .b-scores_stats-pie:not(.is-loading) .b-scores_pie .legend li{animation:sg-rise .3s var(--ease-out) var(--sc-d,0s) backwards;}
-	.b-scores_compare .compare-card{animation:sg-rise .3s var(--ease-out) backwards;}
-	.b-scores_compare .compare-card:nth-child(2){animation-delay:.06s;}
-	.b-scores_compare .compare-card:nth-child(3){animation-delay:.12s;}
-}
-/* Сектор без возраста часто занимает почти всё кольцо. Убираем высветление. */
-.b-scores_stats:has(.is-age.is-active) .slice[fill="#c3cbd4"] {
-	fill: rgba(var(--accent), .52);
-	filter: none;
-}
-.b-scores_stats:has(.is-age.is-active) li[title^="не указан:"] .swatch {
-	background: rgba(var(--accent), .52) !important;
-}
-@media screen and (min-width:768px) {
-	/* базово затемнение под шапкой (её z-index 10), как на сайте: иначе оно перехватывает
-	   мышь у выпадающих меню, и они бесконечно мигают; поверх — только у модалок */
-	.b-shade{display:block;opacity:0;pointer-events:none;z-index:9}
-	:is(.b-shade.active,body:has(.b-modal.is-scores_compare) .b-shade){opacity:1;pointer-events:auto;z-index:1000}
-	:is(.is-submenu,.is-search-shade)+.l-page+.b-shade{opacity:1;pointer-events:auto}
-}
-@media screen and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-	.b-shade { transition: opacity .26s ease; }
 }

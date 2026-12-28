@@ -1,0 +1,25 @@
+/* ===== components/shade =====
+   Затемнение под меню и окнами, в том числе под сравнением оценок. */
+
+@media screen and (min-width:768px) {
+	/* базово затемнение под шапкой (её z-index 10), как на сайте: иначе оно перехватывает
+	   мышь у выпадающих меню, и они бесконечно мигают; поверх — только у модалок */
+	.b-shade {
+		display: block;
+		opacity: 0;
+		pointer-events: none;
+		z-index: 9;
+	}
+	:is(.b-shade.active,body:has(.b-modal.is-scores_compare) .b-shade) {
+		opacity: 1;
+		pointer-events: auto;
+		z-index: 1000;
+	}
+	:is(.is-submenu,.is-search-shade)+.l-page+.b-shade {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+@media screen and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+	.b-shade { transition: opacity .26s ease; }
+}

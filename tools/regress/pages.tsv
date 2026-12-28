@@ -1,0 +1,15 @@
+# Публичные страницы без входа. Для проверки обеих разметок имена пар отличаются доменом.
+io-anime	https://shikimori.io/animes/1-cowboy-bebop
+rip-anime	https://shikimori.rip/animes/1-cowboy-bebop
+io-profile	https://shikimori.io/hikisey
+rip-profile	https://shikimori.rip/hikisey
+io-catalog	https://shikimori.io/animes
+rip-catalog	https://shikimori.rip/animes
+io-home	https://shikimori.io/
+rip-home	https://shikimori.rip/
+io-forum	https://shikimori.io/forum
+rip-forum	https://shikimori.rip/forum
+io-clubs	https://shikimori.io/clubs
+rip-clubs	https://shikimori.rip/clubs
+io-manga	https://shikimori.io/mangas/2-berserk
+rip-manga	https://shikimori.rip/mangas/2-berserk

@@ -1,5 +1,5 @@
 # python3 selsmap.py map.tsv [map2...]  (SRC = дерево, к которому относятся строки) -> sels.json
-import sys,os,json,collections;sys.path.insert(0,'/workspace/rf');import cascade as C
+import sys,os,json,collections;import cascade as C
 SRC=C.SRC;late=open(os.path.join(SRC,'overrides/late.css'),encoding='utf-8').read()
 tops={}
 for (st,en,pre,bs) in C.parse_blocks(late):

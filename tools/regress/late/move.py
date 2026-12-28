@@ -1,9 +1,9 @@
 # python3 move.py map.tsv [--apply]   map.tsv: <late line> <target module>   (target '-' = оставить)
-import sys,collections,json;sys.path.insert(0,'/workspace/rf')
+import sys,collections,json
 from plan import *
 late='overrides/late.css';L0=modstart[late];s=texts[late]
 blocks=collections.OrderedDict()
-for r in rules[L0:]: blocks.setdefault(r['top'],[]).append(r)
+for r in rules[L0:modend[late]]: blocks.setdefault(r['top'],[]).append(r)
 byline={s.count('\n',0,t[0])+1:t for t in blocks}
 # старт блока по строке: строка, где начинается первый непробельный символ блока
 def first_line(t):

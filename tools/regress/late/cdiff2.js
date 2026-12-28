@@ -8,19 +8,21 @@
 // st*:  принудительные :hover/:focus/:focus-visible/:active/:focus-within (CDP CSS.forcePseudoState)
 //       на элементах, подходящих под селекторы тем с этими состояниями; сравниваются предки цели и поддерево родителя.
 const fs=require('fs'),path=require('path'),cp=require('child_process');
-const pw=(()=>{try{return require('playwright-core')}catch(e){return require('/workspace/pw/node_modules/playwright-core')}})();
-const nc=require('./netcache');
+const launch=require('../../browser'),nc=require('../netcache');
 const [A,B,out,...fx]=process.argv.slice(2);
 const JOBS=+(process.env.JOBS||4);
 const CONFIGS=(process.env.CONFIGS||'pc1920,pc1280,rm1280,an1280,st1280,tab1024,ph390,rm390,an390,st390').split(',');
 if(!process.env.WORKER){
+ if(!fx.length)throw new Error('Укажите HTML-фикстуры');
+ if(!Number.isInteger(JOBS)||JOBS<1)throw new Error('JOBS должен быть положительным целым');
+ if(CONFIGS.some(c=>!/^(?:pc\d+|tab\d+|ph\d+|(?:an|rm|st)(?:1280|390))$/.test(c)))throw new Error('Неизвестная конфигурация в CONFIGS');
  fs.mkdirSync(out,{recursive:true});const res=path.join(out,'results.jsonl');
  if(process.env.RESUME&&fs.existsSync(res)){const done={};for(const l of fs.readFileSync(res,'utf8').split('\n').filter(Boolean)){try{const r=JSON.parse(l);if(r.err)continue;(done[r.fx]=done[r.fx]||new Set()).add(r.cfg)}catch(e){}}
-  const need=CONFIGS.length;const before=fx.length;for(let i=fx.length-1;i>=0;i--){const d=done[path.basename(fx[i])];if(d&&(d.size>=need||[...d].some(c=>/^(pc|tab|ph)$/.test(c))&&d.size>=need-2))fx.splice(i,1)}
+   const before=fx.length;for(let i=fx.length-1;i>=0;i--){const d=done[path.basename(fx[i])];if(d&&CONFIGS.every(c=>d.has(c)))fx.splice(i,1)}
   console.log('RESUME: skip',before-fx.length,'left',fx.length)} else fs.writeFileSync(res,'');
  const slices=[...Array(JOBS)].map((_,i)=>fx.filter((_,j)=>j%JOBS===i));let left=JOBS;const t0=Date.now();
  for(let i=0;i<JOBS;i++){const ch=cp.spawn(process.execPath,[__filename,A,B,out,...slices[i]],{env:{...process.env,WORKER:String(i)},stdio:['ignore','inherit','inherit']});
-  ch.on('exit',()=>{if(--left===0)summary(res,t0)})}
+   ch.on('exit',code=>{if(code!==0)process.exitCode=1;if(--left===0)summary(res,t0)})}
  return;
 }
 function summary(res,t0){
@@ -29,6 +31,7 @@ function summary(res,t0){
  for(const r of L){if(r.err){err++;continue}tot+=r.n;byCfg[r.cfg]=(byCfg[r.cfg]||0)+r.n;for(const [k,v] of Object.entries(r.byProp||{}))byProp[k]=(byProp[k]||0)+v}
  const s={fixtures:new Set(L.map(r=>r.fx)).size,runs:L.length,errors:err,totalDiffs:tot,byCfg,byProp:Object.fromEntries(Object.entries(byProp).sort((a,b)=>b[1]-a[1]).slice(0,40)),minutes:((Date.now()-t0)/60000).toFixed(1)};
  fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(s,null,1));console.log('SUMMARY',JSON.stringify(s));
+ if(err||!L.length)process.exitCode=1;
 }
 const ca=fs.readFileSync(A,'utf8'),cb=fs.readFileSync(B,'utf8');
 const KILL='*,*::before,*::after,*::placeholder{transition:none!important;animation:none!important;caret-color:transparent!important}';
@@ -69,9 +72,10 @@ window.__desc=i=>{const e=__els()[i];let s=e.tagName.toLowerCase();if(e.id)s+='#
 `;
 async function load(ctx,html,css){const p=await ctx.newPage();await nc(p,{block:['image','font','media']});
  await p.addInitScript(pageFns);
- await p.setContent(html.replace('<!--THEME-->','<style id="tt">'+css.replace(/<\/style/gi,'')+'</style><style id="kk">'+KILL+'</style>'),{waitUntil:'load',timeout:90000}).catch(()=>{});
+ if(!html.includes('<!--THEME-->'))throw new Error('Нет метки <!--THEME-->');
+ await p.setContent(html.replace('<!--THEME-->',()=>'<style id="tt">'+css.replace(/<\/style/gi,'')+'</style><style id="kk">'+KILL+'</style>'),{waitUntil:'load',timeout:90000});
  await p.evaluate(pageFns);await p.evaluate(()=>{document.body&&document.body.offsetHeight});return p}
-async function setKill(p,on){await p.evaluate(([on,K])=>{document.getElementById('kk').textContent=on?K:'';document.body.offsetHeight},[on,KILL]).catch(()=>{});}
+async function setKill(p,on){await p.evaluate(([on,K])=>{document.getElementById('kk').textContent=on?K:'';document.body.offsetHeight},[on,KILL]);}
 async function compare(pa,pb,idx,mode){
  let [ha,hb]=await Promise.all([pa.evaluate(([i,m,s])=>__snap(i,m,s),[idx,mode,SK]),pb.evaluate(([i,m,s])=>__snap(i,m,s),[idx,mode,SK])]);
  if(ha.some((v,k)=>v!==hb[k])){await new Promise(r=>setTimeout(r,150));[ha,hb]=await Promise.all([pa.evaluate(([i,m,s])=>__snap(i,m,s),[idx,mode,SK]),pb.evaluate(([i,m,s])=>__snap(i,m,s),[idx,mode,SK])]);}
@@ -87,7 +91,7 @@ async function compare(pa,pb,idx,mode){
 }
 const DEV={pc:{viewport:{width:1280,height:900}},tab:{viewport:{width:1024,height:768},isMobile:true,hasTouch:true,deviceScaleFactor:1},ph:{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1}};
 (async()=>{
- const b=await pw.chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+ const b=await launch();
  const res=fs.createWriteStream(path.join(out,'results.jsonl'),{flags:'a'});
  const emit=(o)=>res.write(JSON.stringify(o)+'\n');
  for(const f of fx){

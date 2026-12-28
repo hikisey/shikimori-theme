@@ -24,7 +24,12 @@ components/forms.css
 components/motion.css
 pages/clubs.css
 pages/profile.css
+pages/profile-mobile.css
+pages/profile-layout.css
 pages/anime.css
+# Сохраняют место в каскаде после общих правил страницы тайтла.
+components/ratings.css
+components/shade.css
 pages/settings.css
 pages/catalog.css
 pages/messages.css
@@ -37,7 +42,17 @@ pages/year-review.css
 kits/custom-posters.css
 kits/about-kits.css
 layout/footer.css
+# Поздние правила: порядок групп сохраняет каскад прежнего late.css.
 overrides/late.css
+overrides/mobile.css
+overrides/about-kits.css
+overrides/controls.css
+overrides/profile-cards.css
+overrides/collections.css
+overrides/players.css
+overrides/rip-settings.css
+overrides/entries.css
+overrides/global.css
 # сторонний CSS: последним, на месте бывшего 5-го @import в site.css (после частей темы)
 vendor/codemirror-dark.css
 # цвет рамки редактора кода из палитры темы (после vendor-файла, тот же вес селекторов)
