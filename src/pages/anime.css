@@ -1267,8 +1267,8 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 	 14px отступа (margin-bottom), чтобы окно не прилипало к столбикам рейтинга;
    - кнопки вида: активная подложка — скользящая капсула ::before (позиция по :has()
 	 у nth-child); блок .b-scores_stats — сетка, у которой высота строки графика
-	 переключается под вид (столбики 118px, пирог 130px со строкой легенды 13px,
-	 возраст/пол 100px) и плавно анимируется, поэтому под столбиками нет пустого
+	 учитывает все строки оценок (на разных страницах их разное число).
+	 Минимум для круга 130px, для возраста и пола 100px. Под столбиками нет пустого
 	 запаса, а кнопки вида опускаются/поднимаются вслед за диаграммой;
    - содержимое (столбики, кольцо, легенда, карточки сравнения) появляется с лёгким
 	 сдвигом/ростом; :not(.is-loading) перезапускает анимации после каждой загрузки;
@@ -1289,7 +1289,7 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 .b-scores_stats .b-scores_stats-unknown .knob{background:rgba(var(--glass-light),.16);box-shadow:inset 0 0 0 1px var(--plate-line);transition:background-color var(--ease-fast),box-shadow var(--ease-fast)}
 .b-scores_stats .b-scores_stats-unknown input:checked+.knob{background:rgba(var(--accent),.72);box-shadow:inset 0 0 0 1px rgba(var(--accent),.9)}
 .b-scores_stats .b-scores_stats-unknown.is-visible:has(input:focus-visible){outline:2px solid rgba(var(--accent),.75);outline-offset:2px}
-.b-scores_stats{--h:118px;display:grid;grid:auto auto auto var(--h) auto/minmax(0,1fr)}
+.b-scores_stats{--h:0px;display:grid;grid:auto auto auto minmax(var(--h),max-content) auto/minmax(0,1fr)}
 .b-scores_stats:has(.is-pie.is-active){--h:130px}
 .b-scores_stats:has(:is(.is-age,.is-sex).is-active){--h:100px}
 .b-scores_stats :is(.b-scores_stats-tool,.b-scores_stats-view){
@@ -1361,10 +1361,10 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 	.b-scores_stats .b-scores_stats-popover>.b-scores_popover{animation:sg-rise .28s var(--ease-out) backwards;}
 	.b-scores_stats .b-scores_stats-views::before{transition:translate .36s cubic-bezier(.34,1.56,.64,1);}
 	.b-scores_stats :is(.b-scores_stats-tool,.b-scores_stats-view):active{--press-d:.08s;--press-e:ease-out;scale:.9;}
-	.b-scores_stats #rates_scores_stats:not(.is-loading) .bar,
 	.b-scores_compare .b-scores_chart .bar{animation:shiki-score-bar .42s var(--ease-out) var(--sc-d,0s) backwards;}
-	#rates_statuses_stats .line{animation:sg-rise .3s var(--ease-out) var(--sc-d,0s) backwards;}
-	#rates_statuses_stats .bar{animation:shiki-score-bar .42s var(--ease-out) var(--sc-d,0s) backwards;}
+	#rates_statuses_stats .line{animation:sg-rise .5s var(--ease-out) var(--sc-d,0s) backwards;}
+	.b-scores_stats #rates_scores_stats:not(.is-loading) .bar,
+	#rates_statuses_stats .bar{animation:shiki-score-bar .7s var(--ease-out) var(--sc-d,0s) backwards;}
 	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(2){--sc-d:.03s;}
 	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(3){--sc-d:.06s;}
 	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(4){--sc-d:.09s;}

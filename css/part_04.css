@@ -1,4 +1,4 @@
-/* shiki glass v2.2.16 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.2.17 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p4: ""; }
 
 .p-year_reviews .b-year_review .b-yr_user-site {
@@ -1635,7 +1635,7 @@ div.Ssylki-anime:hover .Text-2 {
 
 :root {
     --theme-name: "shiki glass";
-    --theme-version: "2.2.16";
+    --theme-version: "2.2.17";
 }
 
 .l-footer:before {
