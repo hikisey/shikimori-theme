@@ -1,5 +1,26 @@
-/* shiki glass v2.3.0 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.3.1 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p4: ""; }
+
+.Ssylki-Characters > strong > a::before {
+	content: "";
+	position: absolute;
+	right: 0;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 100%;
+	filter: contrast(103%) grayscale(5%);
+	margin: auto;
+	background-color: var(--tone-151414);
+	background-repeat: no-repeat !important;
+	border-radius: 0.2rem 0.2rem 0 0;
+	transition: filter var(--ease-base);
+}
+
+.Ssylki-0 {
+	position: relative;
+	margin: 5px 5px 5px 2px;
+}
 
 .Ssylki-anime {
 	position: relative;
@@ -463,7 +484,7 @@ div.Ssylki-anime:hover .Text-2 {
 
 :root {
 	--theme-name: "shiki glass";
-	--theme-version: "2.3.0";
+	--theme-version: "2.3.1";
 }
 
 .l-footer:before {

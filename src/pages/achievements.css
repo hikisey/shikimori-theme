@@ -77,16 +77,29 @@ body.p-achievements.p-profiles img {
     clip-path: inset(0 round var(--sg-clip-r));
 }
 
-#profiles_show .b-achievement .c-image .inner,
-#profiles_show .cc-franchises .b-badge img {
-    transition: 0s ease-out, transform .4s ease-out;
+@media screen and (max-width: 1023px) and (hover: hover) and (pointer: fine) {
+    /* overrides/mobile.css отключает переходы у всех ссылок при наведении. */
+    #profiles_show .cc-franchises .b-badge,
+    #profiles_show .achievements .b-achievement.is-badge {
+        transition: filter .4s ease-out !important;
+    }
 }
 
 @media (hover: hover) and (pointer: fine) {
-    #profiles_show .b-achievement .c-image .inner:hover,
+    /* Без задержки: при быстром уходе курсора переход сразу меняет направление.
+       У франшиз зум и прозрачность на самой картинке, у авторов зум на .inner. */
+    #profiles_show .b-achievement .c-image .inner {
+        transition: transform .4s var(--sg-zoom-ease);
+    }
+    #profiles_show .cc-franchises .b-badge img {
+        transition: transform .4s var(--sg-zoom-ease), opacity .4s ease-out;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    #profiles_show .b-achievement.is-badge:hover .c-image .inner,
     #profiles_show .cc-franchises .b-badge:hover img {
         transform: scale(1.1);
-        transition: 0s ease-out, transform .4s ease-out;
     }
 }
 
@@ -117,7 +130,7 @@ body.p-achievements.p-profiles img {
     visibility: visible;
     opacity: 0;
     line-height: 10px;
-    transition: 0s, padding 0.4s, opacity 0.4s, filter 0.4s, height 0.4s;
+    transition: opacity .4s ease-out, height .4s ease-out;
     text-overflow: clip;
     white-space: normal;
     word-break: break-word;
@@ -922,10 +935,8 @@ body.p-achievements.p-profiles .l-top_menu-v2 .submenu > a.active {
     }
     #profiles_show.p-profiles-show .achievements .cc-authors .b-achievement {
         width: 100%;
-        box-shadow: 0 0 0 2px rgba(var(--glass), 0.6);
         padding: 2px;
         margin: 15px 1% 15px 1%;
-        transition: 0s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
     }
     #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:nth-child(5),
     #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:nth-child(6),
@@ -946,8 +957,8 @@ body.p-achievements.p-profiles .l-top_menu-v2 .submenu > a.active {
         transform: scale(1.065);
     }
 
-    @media (hover: hover) and (pointer: fine) {
-        #profiles_show .b-achievement .c-image .inner:hover,
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        #profiles_show .b-achievement.is-badge:hover .c-image .inner,
         #profiles_show .cc-franchises .b-badge:hover img {
             transform: scale(1.15);
         }
@@ -955,38 +966,34 @@ body.p-achievements.p-profiles .l-top_menu-v2 .submenu > a.active {
     #profiles_show .b-achievement.is-badge .c-image,
     #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
         --sg-clip-r: 0.5rem;
-        border-radius: var(--sg-clip-r);
-        overflow: hidden;
-        isolation: isolate;
-        clip-path: inset(0 round var(--sg-clip-r));
     }
     #profiles_show .achievements .c-column:nth-child(1) .cc-achievements .b-achievement,
     #profiles_show .achievements .c-column:nth-child(2) .cc-achievements .b-achievement {
         border-radius: 0.5rem;
-        box-shadow: 0 0 0 2px rgba(var(--glass), 0.6);
         padding: 2px;
-        transition: 0s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
     }
-    /* франшизы: контур внутри клипа (inset), иначе внешняя тень и тики по углам
-       торчат квадратами за скруглённой рамкой; зум картинки режет clip-path выше */
+    /* У франшиз нет .c-image. overflow обрезает зум по внутреннему краю
+       рамки, а внешняя тень самой ссылки остаётся видимой. */
     #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
-        --sg-clip-r: 0.5rem;
-        border-radius: var(--sg-clip-r);
-        clip-path: inset(0 round var(--sg-clip-r));
-        box-shadow: inset 0 0 0 2px rgba(var(--glass), 0.6);
-        transition: 0s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
+        clip-path: none;
+        border: 2px solid transparent;
+    }
+    #profiles_show .achievements .c-column:nth-child(1) .cc-achievements .b-achievement,
+    #profiles_show .achievements .c-column:nth-child(2) .cc-achievements .b-achievement,
+    #profiles_show.p-profiles-show .achievements .cc-authors .b-achievement,
+    #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
+        box-shadow: 0 0 0 2px rgba(var(--glass), 0.6);
+        transition: box-shadow .45s ease-out, filter .4s ease-out;
     }
 
     @media (hover: hover) and (pointer: fine) {
         #profiles_show .achievements .c-column:nth-child(1) .cc-achievements .b-achievement:hover,
         #profiles_show .achievements .c-column:nth-child(2) .cc-achievements .b-achievement:hover,
-        #profiles_show.p-profiles-show .achievements .cc-authors .b-achievement:hover {
+        #profiles_show.p-profiles-show .achievements .cc-authors .b-achievement:hover,
+        #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover {
             box-shadow: -20px 20px 0 -17px color-mix(in srgb, var(--tone-3e3e3e) 85%, transparent),
                20px -20px 0 -17px var(--tone-383838), 20px 20px 0 -20px rgba(var(--shade), 0.8),
                0 0 0 2px rgba(var(--shade), 0.8);
-        }
-        #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover {
-            box-shadow: inset 0 0 0 2px rgba(var(--shade), 0.8);
         }
     }
 }

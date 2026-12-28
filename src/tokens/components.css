@@ -83,6 +83,8 @@
 
     /* плавность наведения и переходов */
     --ease-out: cubic-bezier(.22, 1, .36, 1);
+    /* Только зум обоев и картинок достижений. */
+    --sg-zoom-ease: cubic-bezier(.3, .1, .25, 1);
     --ease-fast: 0.2s ease;
     --ease-base: 0.3s ease;
 

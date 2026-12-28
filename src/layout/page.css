@@ -570,8 +570,7 @@ body#dashboards_show .b-catalog_entry.b-catalog_entry {
 
 /* ===================== Оформление ===================== */
 /* --- Обои с плавным зумом --- */
-/* Обои сразу приближены (без анимации при загрузке страницы),
-   плавно отъезжают, когда курсор уходит на вкладки браузера, и возвращаются. */
+/* Обои плавно отъезжают, когда курсор уходит на вкладки браузера. */
 html { background: rgb(var(--bg-color)); }
 
 body { background: none !important; }
@@ -582,10 +581,8 @@ body::before {
     inset: 0;
     z-index: -1;
     background: var(--bg-image) center / cover no-repeat;
-    transform: scale(var(--bg-zoom));
+    transform: scale(1);
     filter: blur(var(--bg-blur));
-    /* одинаковая анимация на приближение и отдаление */
-    transition: transform 2.5s var(--ease-out);
     pointer-events: none;
     /* v1.7.21: без will-change: transform и backface-visibility: hidden. С ними слой обоев жил отдельно,
        и размытие (filter) браузер заново считал в каждом кадре прокрутки — при быстрой прокрутке кадр
@@ -594,8 +591,19 @@ body::before {
        плавный зум (transition) браузер на время анимации выносит в слой сам */
 }
 
-html:not(:hover) body::before {
-    transform: scale(1);
+@media screen and (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    /* Короткие пересечения границы окна не запускают зум. */
+    body::before {
+        transition: transform 2.5s var(--sg-zoom-ease) 120ms;
+    }
+    html:hover body::before {
+        transform: scale(var(--bg-zoom));
+    }
+    /* Над открытым списком браузер может снять :hover с html.
+       Отдельный селектор сохраняет зум и в браузерах без :open. */
+    html:has(select:open) body::before {
+        transform: scale(var(--bg-zoom));
+    }
 }
 
 /* v1.7.23: на широком экране затемнение обоев рисуется в том же слое, что и сами обои
@@ -612,17 +620,6 @@ html:not(:hover) body::before {
     /* у страницы ачивок в body::after своя картинка — её не трогаем */
     body:not(.p-achievements.p-profiles)::after {
         content: none;
-    }
-}
-
-/* Открытый select: его окно (::picker(select)) браузер рисует в верхнем слое,
-   вне дерева страницы, и пока курсор над ним, у html нет :hover — обои начинали
-   отъезжать, как будто курсор ушёл со страницы. Пока select открыт, обои
-   остаются приближенными. Отдельным правилом: где :open не понимают, оно просто
-   пропускается, а отъезд при уходе курсора работает как раньше. */
-@media screen and (min-width: 768px) {
-    html:has(select:open) body::before {
-        transform: scale(var(--bg-zoom));
     }
 }
 
@@ -836,8 +833,7 @@ html input[type="checkbox"]:not(#u):focus-visible {
        экрана, подписи без наложения на значки
        ================================================================ */
     /* обои: мягкое размытие и лёгкое затемнение, чтобы текст читался */
-    html body::before,
-    html:not(:hover) body::before {
+    html body::before {
         transform: scale(1.04);
         transition: none;
         filter: blur(var(--bg-blur-mobile)) brightness(var(--bg-brightness-mobile));

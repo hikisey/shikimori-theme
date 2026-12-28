@@ -1,4 +1,4 @@
-/* shiki glass v2.3.0 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.3.1 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p1: ""; }
 
 html {
@@ -13,14 +13,14 @@ html {
 
         --bg-color: var(--page-bg, 75, 95, 123);
 		--bg-color-mobile: var(--page-bg-mobile, 62, 74, 92);
-		--bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/moon/bg.webp");
-		--bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/moon/bg_m.webp");
-		--bg-zoom: 1;
+		--bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/moon/bg.webp");
+		--bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/moon/bg_m.webp");
+		--bg-zoom: 1.08;
 		--bg-blur: 0px;
 		--bg-blur-mobile: 1.5px;
 		--bg-dim: .4;
 		--bg-brightness-mobile: .9;
-		--profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/moon/banner.webp");
+		--profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/moon/banner.webp");
 		--profile-banner-height: 300px;
 		--profile-banner-height-mobile: 170px;
 		--profile-banner-position: center;
@@ -268,6 +268,7 @@ html[data-color-mode=light] {
 	--sheet-typing-room: 60svh;
 
     --ease-out: cubic-bezier(.22, 1, .36, 1);
+	--sg-zoom-ease: cubic-bezier(.3, .1, .25, 1);
 	--ease-fast: 0.2s ease;
 	--ease-base: 0.3s ease;
 
@@ -2425,14 +2426,21 @@ body::before {
 	inset: 0;
 	z-index: -1;
 	background: var(--bg-image) center / cover no-repeat;
-	transform: scale(var(--bg-zoom));
+	transform: scale(1);
 	filter: blur(var(--bg-blur));
-	transition: transform 2.5s var(--ease-out);
 	pointer-events: none;
 }
 
-html:not(:hover) body::before {
-	transform: scale(1);
+@media screen and (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	body::before {
+		transition: transform 2.5s var(--sg-zoom-ease) 120ms;
+	}
+	html:hover body::before {
+		transform: scale(var(--bg-zoom));
+	}
+	html:has(select:open) body::before {
+		transform: scale(var(--bg-zoom));
+	}
 }
 
 @media screen and (min-width: 1200px) {
@@ -2443,12 +2451,6 @@ html:not(:hover) body::before {
 	}
 	body:not(.p-achievements.p-profiles)::after {
 		content: none;
-	}
-}
-
-@media screen and (min-width: 768px) {
-	html:has(select:open) body::before {
-		transform: scale(var(--bg-zoom));
 	}
 }
 
@@ -2652,8 +2654,7 @@ html input[type="checkbox"]:not(#u):focus-visible {
 }
 
 @media screen and (max-width: 767px) {
-	html body::before,
-    html:not(:hover) body::before {
+	html body::before {
 		transform: scale(1.04);
 		transition: none;
 		filter: blur(var(--bg-blur-mobile)) brightness(var(--bg-brightness-mobile));

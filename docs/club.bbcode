@@ -1,8 +1,8 @@
 [center][size=18][b]shiki glass[/b][/size]
 Тёмная стеклянная тема для shikimori.io и shikimori.rip
-Компьютер и телефон · [url=https://github.com/Hikisey/shikimori-theme/releases/tag/v2.3.0]Что нового в v2.3.0[/url][/center]
+Компьютер и телефон · [url=https://github.com/Hikisey/shikimori-theme/releases/tag/v2.3.1]Что нового в v2.3.1[/url][/center]
 
-[size=15][b]Обновить до v2.3.0[/b][/size]
+[size=15][b]Обновить до v2.3.1[/b][/size]
 
 Уже пользуетесь shiki glass? Для всех шести оформлений подходит один блок. Промежуточные версии можно пропустить.
 
@@ -12,10 +12,10 @@
 4. Нажмите [b]Сохранить[/b] и обновите страницу.
 
 ```css
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_01.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_02.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_03.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_04.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_01.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_02.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_03.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_04.css");
 ```
 Версию смотрите в строках @import или внизу страницы на компьютере. Номера в комментариях и ссылках на обои менять не нужно.
 
@@ -40,6 +40,7 @@
 [b]--link[/b] — только ссылки, если нужен отдельный цвет
 [b]--bg-image[/b] / [b]--bg-image-mobile[/b] — обои на компьютере / на телефоне
 [b]--bg-color[/b] / [b]--bg-color-mobile[/b] — цвет под обоями, пока они загружаются
+[b]--bg-zoom[/b] — приближение обоев, когда курсор на странице: [b]1.08[/b] — на 8%, [b]1[/b] — без движения
 [b]--bg-dim[/b] — затемнение обоев: [b]0[/b] — без затемнения, [b]1[/b] — совсем тёмные
 [b]--bg-blur[/b] / [b]--bg-blur-mobile[/b] — размытие обоев на компьютере / на телефоне
 [b]--profile-banner[/b] — картинка-баннер над профилем
@@ -72,15 +73,15 @@
 [size=15][b]Готовые темы[/b][/size]
 
 [b]лунная ночь (по умолчанию)[/b] — месяц в ночных облаках, на телефоне — вороны и газетная бумага; синее стекло и лунно-голубой акцент.
-[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/moon/preview.webp[/img]
+[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/moon/preview.webp[/img]
 [spoiler=CSS-код темы «лунная ночь» — скопируйте целиком]
 ```css
-/* shiki glass v2.3.0, тема «лунная ночь» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.3.1, тема «лунная ночь» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 /* Для обновления замените только четыре строки ниже. Настройки под ними сохранятся. */
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_01.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_02.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_03.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_04.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_01.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_02.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_03.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_04.css");
 
 /* Если какая-то из четырёх частей не загрузилась (Шикимори хранит ошибку 8 часов),
    в левом нижнем углу появится надпись с её номером. Тогда откройте
@@ -111,15 +112,15 @@
     --link: var(--accent);             /* цвет ссылок; можно задать отдельно, например 120, 170, 255 */
 
     /* Фон */
-    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/moon/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
-    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/moon/bg_m.webp");  /* обои на телефоне */
+    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/moon/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
+    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/moon/bg_m.webp");  /* обои на телефоне */
     --bg-color: 75, 95, 123;         /* цвет под обоями, пока они грузятся (средний тон обоев) */
     --bg-color-mobile: 62, 74, 92;  /* то же на телефоне */
-    --bg-zoom: 1;                   /* приближение обоев на ПК, 1 — без зума */
+    --bg-zoom: 1.08;                   /* приближение обоев на ПК, 1 — без зума */
     --bg-blur: 0px;                    /* размытие обоев на ПК, например 4px */
     --bg-blur-mobile: 1.5px;           /* размытие обоев на телефоне */
     --bg-dim: .4;                      /* затемнение обоев: 0 — нет, 1 — совсем тёмные; для светлых обоев — .7 */
-    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/moon/banner.webp");  /* баннер в профиле */
+    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/moon/banner.webp");  /* баннер в профиле */
     --profile-banner-height: 300px;    /* высота баннера; картинка не растягивается, лишнее обрезается */
     --profile-banner-height-mobile: 170px; /* высота баннера на телефоне (аватар и ник ложатся на его нижний край) */
     --profile-banner-glow: .5;         /* яркость свечения под баннером (цвет берётся из картинки), 0 — выключить */
@@ -166,18 +167,18 @@
 .tooltip * { visibility: inherit !important; pointer-events: auto !important; }
 */
 ```
-Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/moon/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.0/themes/moon/site.css]GitHub[/url][/spoiler]
+Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/moon/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.1/themes/moon/site.css]GitHub[/url][/spoiler]
 
 [b]алая[/b] — графитовое стекло и алый акцент.
-[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/crimson/preview.webp[/img]
+[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/crimson/preview.webp[/img]
 [spoiler=CSS-код темы «алая» — скопируйте целиком]
 ```css
-/* shiki glass v2.3.0, тема «алая» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.3.1, тема «алая» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 /* Для обновления замените только четыре строки ниже. Настройки под ними сохранятся. */
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_01.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_02.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_03.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_04.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_01.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_02.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_03.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_04.css");
 
 /* Если какая-то из четырёх частей не загрузилась (Шикимори хранит ошибку 8 часов),
    в левом нижнем углу появится надпись с её номером. Тогда откройте
@@ -208,15 +209,15 @@
     --link: var(--accent);             /* цвет ссылок; можно задать отдельно, например 120, 170, 255 */
 
     /* Фон */
-    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/crimson/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
-    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/crimson/bg_m.webp");  /* обои на телефоне */
+    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/crimson/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
+    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/crimson/bg_m.webp");  /* обои на телефоне */
     --bg-color: 151, 128, 128;         /* цвет под обоями, пока они грузятся (средний тон обоев) */
     --bg-color-mobile: 167, 148, 145;  /* то же на телефоне */
     --bg-zoom: 1.08;                   /* приближение обоев на ПК, 1 — без зума */
     --bg-blur: 0px;                    /* размытие обоев на ПК, например 4px */
     --bg-blur-mobile: 1.5px;           /* размытие обоев на телефоне */
     --bg-dim: .5;                      /* затемнение обоев: 0 — нет, 1 — совсем тёмные; для светлых обоев — .7 */
-    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/crimson/banner.webp");  /* баннер в профиле */
+    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/crimson/banner.webp");  /* баннер в профиле */
     --profile-banner-height: 300px;    /* высота баннера; картинка не растягивается, лишнее обрезается */
     --profile-banner-height-mobile: 170px; /* высота баннера на телефоне (аватар и ник ложатся на его нижний край) */
     --profile-banner-glow: .5;         /* яркость свечения под баннером (цвет берётся из картинки), 0 — выключить */
@@ -263,18 +264,18 @@
 .tooltip * { visibility: inherit !important; pointer-events: auto !important; }
 */
 ```
-Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/crimson/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.0/themes/crimson/site.css]GitHub[/url][/spoiler]
+Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/crimson/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.1/themes/crimson/site.css]GitHub[/url][/spoiler]
 
 [b]неоновый квартал[/b] — ночной квартал в неоне: тёплый тёмный фон и мятный акцент.
-[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/neon/preview.webp[/img]
+[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/neon/preview.webp[/img]
 [spoiler=CSS-код темы «неоновый квартал» — скопируйте целиком]
 ```css
-/* shiki glass v2.3.0, тема «неоновый квартал» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.3.1, тема «неоновый квартал» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 /* Для обновления замените только четыре строки ниже. Настройки под ними сохранятся. */
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_01.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_02.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_03.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_04.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_01.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_02.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_03.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_04.css");
 
 /* Если какая-то из четырёх частей не загрузилась (Шикимори хранит ошибку 8 часов),
    в левом нижнем углу появится надпись с её номером. Тогда откройте
@@ -305,15 +306,15 @@
     --link: var(--accent);             /* цвет ссылок; можно задать отдельно, например 120, 170, 255 */
 
     /* Фон */
-    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/neon/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
-    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/neon/bg_m.webp");  /* обои на телефоне */
+    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/neon/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
+    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/neon/bg_m.webp");  /* обои на телефоне */
     --bg-color: 34, 21, 17;         /* цвет под обоями, пока они грузятся (средний тон обоев) */
     --bg-color-mobile: 30, 20, 17;  /* то же на телефоне */
-    --bg-zoom: 1;                   /* приближение обоев на ПК, 1 — без зума */
+    --bg-zoom: 1.08;                   /* приближение обоев на ПК, 1 — без зума */
     --bg-blur: 2px;                    /* размытие обоев на ПК, например 4px */
     --bg-blur-mobile: 1.5px;           /* размытие обоев на телефоне */
     --bg-dim: .55;                      /* затемнение обоев: 0 — нет, 1 — совсем тёмные; для светлых обоев — .7 */
-    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/neon/banner.webp");  /* баннер в профиле */
+    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/neon/banner.webp");  /* баннер в профиле */
     --profile-banner-height: 300px;    /* высота баннера; картинка не растягивается, лишнее обрезается */
     --profile-banner-height-mobile: 170px; /* высота баннера на телефоне (аватар и ник ложатся на его нижний край) */
     --profile-banner-glow: .5;         /* яркость свечения под баннером (цвет берётся из картинки), 0 — выключить */
@@ -360,18 +361,18 @@
 .tooltip * { visibility: inherit !important; pointer-events: auto !important; }
 */
 ```
-Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/neon/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.0/themes/neon/site.css]GitHub[/url][/spoiler]
+Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/neon/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.1/themes/neon/site.css]GitHub[/url][/spoiler]
 
 [b]туманные тории[/b] — ворота-тории в туманном лесу: зелёное стекло и шалфейный акцент.
-[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/torii/preview.webp[/img]
+[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/torii/preview.webp[/img]
 [spoiler=CSS-код темы «туманные тории» — скопируйте целиком]
 ```css
-/* shiki glass v2.3.0, тема «туманные тории» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.3.1, тема «туманные тории» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 /* Для обновления замените только четыре строки ниже. Настройки под ними сохранятся. */
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_01.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_02.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_03.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_04.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_01.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_02.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_03.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_04.css");
 
 /* Если какая-то из четырёх частей не загрузилась (Шикимори хранит ошибку 8 часов),
    в левом нижнем углу появится надпись с её номером. Тогда откройте
@@ -402,15 +403,15 @@
     --link: var(--accent);             /* цвет ссылок; можно задать отдельно, например 120, 170, 255 */
 
     /* Фон */
-    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/torii/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
-    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/torii/bg_m.webp");  /* обои на телефоне */
+    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/torii/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
+    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/torii/bg_m.webp");  /* обои на телефоне */
     --bg-color: 54, 94, 80;         /* цвет под обоями, пока они грузятся (средний тон обоев) */
     --bg-color-mobile: 48, 86, 72;  /* то же на телефоне */
-    --bg-zoom: 1;                   /* приближение обоев на ПК, 1 — без зума */
+    --bg-zoom: 1.08;                   /* приближение обоев на ПК, 1 — без зума */
     --bg-blur: 0px;                    /* размытие обоев на ПК, например 4px */
     --bg-blur-mobile: 1.5px;           /* размытие обоев на телефоне */
     --bg-dim: .45;                      /* затемнение обоев: 0 — нет, 1 — совсем тёмные; для светлых обоев — .7 */
-    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/torii/banner.webp");  /* баннер в профиле */
+    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/torii/banner.webp");  /* баннер в профиле */
     --profile-banner-height: 300px;    /* высота баннера; картинка не растягивается, лишнее обрезается */
     --profile-banner-height-mobile: 170px; /* высота баннера на телефоне (аватар и ник ложатся на его нижний край) */
     --profile-banner-glow: .5;         /* яркость свечения под баннером (цвет берётся из картинки), 0 — выключить */
@@ -457,18 +458,18 @@
 .tooltip * { visibility: inherit !important; pointer-events: auto !important; }
 */
 ```
-Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/torii/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.0/themes/torii/site.css]GitHub[/url][/spoiler]
+Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/torii/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.1/themes/torii/site.css]GitHub[/url][/spoiler]
 
 [b]туманное озеро[/b] — пагоды у туманного озера: графитовое стекло и серо-бирюзовый акцент.
-[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/lake/preview.webp[/img]
+[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/lake/preview.webp[/img]
 [spoiler=CSS-код темы «туманное озеро» — скопируйте целиком]
 ```css
-/* shiki glass v2.3.0, тема «туманное озеро» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.3.1, тема «туманное озеро» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 /* Для обновления замените только четыре строки ниже. Настройки под ними сохранятся. */
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_01.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_02.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_03.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_04.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_01.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_02.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_03.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_04.css");
 
 /* Если какая-то из четырёх частей не загрузилась (Шикимори хранит ошибку 8 часов),
    в левом нижнем углу появится надпись с её номером. Тогда откройте
@@ -499,15 +500,15 @@
     --link: var(--accent);             /* цвет ссылок; можно задать отдельно, например 120, 170, 255 */
 
     /* Фон */
-    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/lake/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
-    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/lake/bg_m.webp");  /* обои на телефоне */
+    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/lake/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
+    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/lake/bg_m.webp");  /* обои на телефоне */
     --bg-color: 93, 98, 99;         /* цвет под обоями, пока они грузятся (средний тон обоев) */
     --bg-color-mobile: 93, 98, 99;  /* то же на телефоне */
-    --bg-zoom: 1;                   /* приближение обоев на ПК, 1 — без зума */
+    --bg-zoom: 1.08;                   /* приближение обоев на ПК, 1 — без зума */
     --bg-blur: 0px;                    /* размытие обоев на ПК, например 4px */
     --bg-blur-mobile: 1.5px;           /* размытие обоев на телефоне */
     --bg-dim: .5;                      /* затемнение обоев: 0 — нет, 1 — совсем тёмные; для светлых обоев — .7 */
-    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/lake/banner.webp");  /* баннер в профиле */
+    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/lake/banner.webp");  /* баннер в профиле */
     --profile-banner-height: 300px;    /* высота баннера; картинка не растягивается, лишнее обрезается */
     --profile-banner-height-mobile: 170px; /* высота баннера на телефоне (аватар и ник ложатся на его нижний край) */
     --profile-banner-glow: .5;         /* яркость свечения под баннером (цвет берётся из картинки), 0 — выключить */
@@ -554,18 +555,18 @@
 .tooltip * { visibility: inherit !important; pointer-events: auto !important; }
 */
 ```
-Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/lake/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.0/themes/lake/site.css]GitHub[/url][/spoiler]
+Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/lake/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.1/themes/lake/site.css]GitHub[/url][/spoiler]
 
 [b]фиолетовое небо[/b] — фиолетовое ночное небо и баннер «Пурпурные облака»: фиолетовое стекло и сиреневый акцент.
-[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/purple/preview.webp[/img]
+[img]https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/purple/preview.webp[/img]
 [spoiler=CSS-код темы «фиолетовое небо» — скопируйте целиком]
 ```css
-/* shiki glass v2.3.0, тема «фиолетовое небо» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.3.1, тема «фиолетовое небо» — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 /* Для обновления замените только четыре строки ниже. Настройки под ними сохранятся. */
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_01.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_02.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_03.css");
-@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/css/part_04.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_01.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_02.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_03.css");
+@import url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/css/part_04.css");
 
 /* Если какая-то из четырёх частей не загрузилась (Шикимори хранит ошибку 8 часов),
    в левом нижнем углу появится надпись с её номером. Тогда откройте
@@ -596,15 +597,15 @@
     --link: var(--accent);             /* цвет ссылок; можно задать отдельно, например 120, 170, 255 */
 
     /* Фон */
-    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/purple/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
-    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/purple/bg_m.webp");  /* обои на телефоне */
+    --bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/purple/bg.webp");  /* обои на ПК (Шикимори всё равно загружает их через свой прокси картинок — и с //, и с https://) */
+    --bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/purple/bg_m.webp");  /* обои на телефоне */
     --bg-color: 64, 30, 66;         /* цвет под обоями, пока они грузятся (средний тон обоев) */
     --bg-color-mobile: 62, 32, 64;  /* то же на телефоне */
     --bg-zoom: 1.08;                   /* приближение обоев на ПК, 1 — без зума */
     --bg-blur: 2px;                    /* размытие обоев на ПК, например 4px */
     --bg-blur-mobile: 1.5px;           /* размытие обоев на телефоне */
     --bg-dim: .38;                      /* затемнение обоев: 0 — нет, 1 — совсем тёмные; для светлых обоев — .7 */
-    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/purple/banner.webp");  /* баннер в профиле */
+    --profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/purple/banner.webp");  /* баннер в профиле */
     --profile-banner-height: 300px;    /* высота баннера; картинка не растягивается, лишнее обрезается */
     --profile-banner-height-mobile: 170px; /* высота баннера на телефоне (аватар и ник ложатся на его нижний край) */
     --profile-banner-glow: .5;         /* яркость свечения под баннером (цвет берётся из картинки), 0 — выключить */
@@ -651,7 +652,7 @@
 .tooltip * { visibility: inherit !important; pointer-events: auto !important; }
 */
 ```
-Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.0/themes/purple/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.0/themes/purple/site.css]GitHub[/url][/spoiler]
+Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/purple/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.3.1/themes/purple/site.css]GitHub[/url][/spoiler]
 
 [hr]
 [size=15][b]Помощь[/b][/size]
