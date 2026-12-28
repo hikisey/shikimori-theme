@@ -2,7 +2,7 @@
 """Темы-варианты: themes/<slug>/site.css собирается из корневого site.css (тот же текст, импорты и
 комментарии) с заменой значений палитры. Запускать после каждого изменения site.css и при выпуске
 (после замены версии в site.css): python3 tools/build_themes.py
-Из тех же импортов и палитр собираются README и текст для клуба в docs/club.bbcode.
+Из тех же импортов и палитр собираются README и описания клубов на .io и .rip.
 Палитру темы по умолчанию (DEFAULT) скрипт пишет и в сам корневой site.css. Скриншот темы — preview.webp
 (компьютер и телефон одной картинкой, tools/preview_pair.py).
 Обои темы лежат рядом (bg.webp ≤3840, bg_m.webp 1080×1920) и подключаются с raw.githubusercontent.com по тегу
@@ -13,6 +13,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Тема по умолчанию (корневой site.css) — «лунная ночь» (с v1.7.21). Её значения build_themes.py пишет и в
 # корневой site.css, и в themes/moon/site.css. Прежняя алая тема — themes/crimson/.
 DEFAULT = "moon"
+CLUBS = {
+    "docs/club-io.bbcode": "https://shikimori.io/clubs/6471-shiki-glass-tema-dlya-shikimori/topics/651802-bagi-i-predlozheniya",
+    "docs/club.bbcode": "https://shikimori.rip/clubs/50056-shiki-glass-tema-dlya-shikimori/topics/5017626-bagi-i-predlozheniya",
+}
 
 # Полная палитра, от которой считаются все темы (значения прежней алой темы по умолчанию).
 # У каждой темы ниже — только отличия; в site.css темы пишутся все переменные из BASE.
@@ -128,7 +132,9 @@ def main():
         styles[slug] = s.rstrip("\n")
         print(out.relative_to(ROOT), len(s.encode()), "байт")
     guide = readme(ver, imports, styles)
-    club(ver, imports, styles, guide)
+    for filename, topic in CLUBS.items():
+        (ROOT / filename).write_text(club(ver, imports, styles, guide, topic), encoding="utf-8")
+        print(f"{filename}: описание для вставки в клуб")
 
 
 def readme(ver, imports, styles):
@@ -193,8 +199,8 @@ def palette_guide(text):
             + items + "\n[/spoiler]\n\n" + bb(tips))
 
 
-def club(ver, imports, styles, guide):
-    """Готовое описание клуба shiki glass на shikimori.rip. Публикация вручную."""
+def club(ver, imports, styles, guide, topic):
+    """Общий гайд для обоих клубов, у каждого свой топик обратной связи."""
     repo = "https://github.com/Hikisey/shikimori-theme"
     raw = f"https://raw.githubusercontent.com/Hikisey/shikimori-theme/{ver}"
     out = [f"""[center][size=18][b]shiki glass[/b][/size]
@@ -263,13 +269,11 @@ def club(ver, imports, styles, guide):
 
 Если какая-то часть не загрузилась, откройте сброс кеша на своём сайте: [url=https://shikimori.io/tests/reset_styles_cache]shikimori.io[/url] · [url=https://shikimori.rip/tests/reset_styles_cache]shikimori.rip[/url]. Вставьте адрес этой части из строк @import, отправьте форму, сохраните стиль ещё раз и обновите страницу.
 
-[url={repo}]Инструкция на GitHub[/url] · [url={repo}/releases]История обновлений[/url] · [url=https://shikimori.rip/clubs/50056-shiki-glass-tema-dlya-shikimori/topics/5017626-bagi-i-predlozheniya]Баги и предложения[/url]
+[url={repo}]Инструкция на GitHub[/url] · [url={repo}/releases]История обновлений[/url] · [url={topic}]Баги и предложения[/url]
 
 Основа темы: [url=https://github.com/ed-main]E-design от ed-main[/url].
 """)
-    path = ROOT / "docs/club.bbcode"
-    path.write_text("\n".join(out), encoding="utf-8")
-    print("docs/club.bbcode: описание для вставки в клуб")
+    return "\n".join(out)
 
 
 if __name__ == "__main__":

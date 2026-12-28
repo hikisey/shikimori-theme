@@ -61,7 +61,7 @@ class BuildTests(unittest.TestCase):
                         site.replace(imports, ''), site + '\n' + imports]:
             with self.assertRaises(SystemExit):
                 build_themes.update_info(invalid)
-        for name in ['README.md', 'docs/club.bbcode']:
+        for name in ['README.md', *build_themes.CLUBS]:
             text = (build_themes.ROOT / name).read_text()
             blocks = [part.split('\n```')[0] for part in text.split('```css\n')[1:]]
             self.assertEqual(blocks[0], imports)
@@ -72,9 +72,14 @@ class BuildTests(unittest.TestCase):
 
     def test_club_guide(self):
         readme = (build_themes.ROOT / 'README.md').read_text()
-        club = (build_themes.ROOT / 'docs/club.bbcode').read_text()
         guide = build_themes.palette_guide(readme)
-        self.assertIn(guide, club)
+        guides = set()
+        for name, topic in build_themes.CLUBS.items():
+            club = (build_themes.ROOT / name).read_text()
+            self.assertIn(guide, club)
+            self.assertIn(f'[url={topic}]Баги и предложения[/url]', club)
+            guides.add(club.replace(topic, 'TOPIC'))
+        self.assertEqual(len(guides), 1)
         self.assertNotIn('`', guide)
         self.assertNotIn('[!WARNING]', guide)
         for key in ('--accent', '--bg-image-mobile', '--profile-banner-height', '--glass-blur', '--text-2'):

@@ -784,7 +784,11 @@
 В профиле → **Настройки** → **Профиль** включите галочку **«Улучшить качество картинок избранного в профиле»** и сохраните. Без неё сайт отдаёт миниатюры 60×94, а тема показывает карточки крупнее — они растягиваются и мылятся. С галочкой сайт отдаёт `preview` 160×226 (на 2x — `preview_2x` 320×452), и карточки остаются чёткими.
 </details>
 
-[Клуб shiki glass](https://shikimori.rip/clubs/50056-shiki-glass-tema-dlya-shikimori) · [Баги и предложения](https://shikimori.rip/clubs/50056-shiki-glass-tema-dlya-shikimori/topics/5017626-bagi-i-predlozheniya) · [Устройство темы и сборка](docs/ARCHITECTURE.md)
+Клуб shiki glass: [shikimori.io](https://shikimori.io/clubs/6471-shiki-glass-tema-dlya-shikimori) · [shikimori.rip](https://shikimori.rip/clubs/50056-shiki-glass-tema-dlya-shikimori)
+
+Баги и предложения: [shikimori.io](https://shikimori.io/clubs/6471-shiki-glass-tema-dlya-shikimori/topics/651802-bagi-i-predlozheniya) · [shikimori.rip](https://shikimori.rip/clubs/50056-shiki-glass-tema-dlya-shikimori/topics/5017626-bagi-i-predlozheniya)
+
+[Устройство темы и сборка](docs/ARCHITECTURE.md)
 
 ## Благодарности
 
