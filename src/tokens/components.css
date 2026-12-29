@@ -60,7 +60,6 @@
     --card-zoom-time: .4s;
     --card-lift-motion: transform .36s ease;
     --card-zoom: scale(var(--card-zoom-ratio));
-    --card-crop: inset(calc(50% - 50% / var(--card-zoom-ratio)));
 
     /* всплывающие подсказки .tipsy */
     --tip-bg: color-mix(in srgb, var(--glass-deep) 90%, transparent);

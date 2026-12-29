@@ -775,9 +775,13 @@ tr.user_rate.selectable.editable:after {
     font-variant-numeric: tabular-nums;
 }
 #user_rates_index[data-faye_url*=".rip"] .mylist a[href*="/list/anime"].selected {
-    background: var(--opt-hover);
-    border-color: var(--field-open-border);
+    /* Общий стиль ссылок сбрасывает фон с !important. */
+    background: var(--opt-hover) !important;
+    border-color: var(--field-open-border) !important;
     color: rgb(var(--text-strong)) !important;
+}
+#user_rates_index[data-faye_url*=".rip"] .mylist a[href*="/list/anime"].selected span {
+    color: rgb(var(--accent));
 }
 #user_rates_index[data-faye_url*=".rip"] .mylist:has(a[href*="/list/anime"]) ~ .subheadline,
 #user_rates_index[data-faye_url*=".rip"] .mylist:has(a[href*="/list/anime"]) + .subheadline-buttons {
@@ -884,6 +888,82 @@ tr.user_rate.selectable.editable:after {
         transition-duration: .1s, .25s, .25s, .25s, .25s;
     }
 }
+/* Turbolinks может вывести список из кеша, затем заменить тем же списком.
+   На живущем между переходами html ненадолго сохраняем отметку о превью.
+   У свежей копии начальная прозрачность остаётся 1 до конца анимации. */
+@media (prefers-reduced-motion: no-preference) {
+    #user_rates_index[data-faye_url*=".rip"] .l-content > :is(.list-groups, .b-nothing_here) {
+        animation: sg-list-in .24s ease-out;
+    }
+    html[data-turbolinks-preview] #user_rates_index[data-faye_url*=".rip"] .l-content > :is(.list-groups, .b-nothing_here) {
+        --sg-list-start: .62;
+    }
+    @supports (transition: display 0s allow-discrete) {
+        html:has(> #user_rates_index[data-faye_url*=".rip"]) {
+            --sg-list-start: .62;
+            transition: --sg-list-start 0s .26s allow-discrete;
+        }
+        html[data-turbolinks-preview]:has(> #user_rates_index[data-faye_url*=".rip"]) {
+            --sg-list-start: 1;
+            transition: none;
+        }
+    }
+}
+@media screen and (min-width: 768px) {
+    /* Длинный счётчик серий не должен сдвигать заголовки при смене статуса. */
+    #user_rates_index[data-faye_url*=".rip"] .list-lines th[data-order="episodes"] {
+        width: 92px;
+        min-width: 92px;
+    }
+}
+@media screen {
+    #user_rates_index[data-faye_url*=".rip"] .l-content > .b-collection_search .field {
+        position: relative;
+        margin: 0 !important;
+    }
+    #user_rates_index[data-faye_url*=".rip"] .l-content > .b-collection_search .field::before {
+        content: "\f002";
+        font: 16px/1 "FontAwesome", sans-serif;
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgb(var(--accent));
+        pointer-events: none;
+        z-index: 1;
+    }
+    #user_rates_index[data-faye_url*=".rip"] .l-content > .b-collection_search .field input {
+        width: 100% !important;
+        box-sizing: border-box;
+        height: 44px !important;
+        margin: 0 !important;
+        padding: 0 44px !important;
+        border-radius: var(--plate-radius) !important;
+        border: 1px solid var(--field-filled-border) !important;
+        background: color-mix(in srgb, rgb(var(--accent)) 11%, rgba(var(--glass), .92)) !important;
+        color: rgb(var(--text-strong)) !important;
+        font-size: 14px;
+        caret-color: rgb(var(--accent));
+        box-shadow: var(--plate-shadow-soft) !important;
+        transition: border-color var(--ease-fast), box-shadow var(--ease-fast), background-color var(--ease-fast);
+    }
+    #user_rates_index[data-faye_url*=".rip"] .l-content > .b-collection_search .field input::placeholder {
+        color: rgba(var(--text), .84) !important;
+        opacity: 1;
+    }
+    #user_rates_index[data-faye_url*=".rip"] .l-content > .b-collection_search .field input:focus {
+        border-color: rgb(var(--accent)) !important;
+        background: var(--field-bg) !important;
+        box-shadow: 0 0 0 3px var(--opt-hover) !important;
+        outline: none;
+    }
+    #user_rates_index[data-faye_url*=".rip"] .b-collection_search .field .clear::before {
+        width: 44px;
+        height: 44px;
+        line-height: 44px;
+        color: rgb(var(--text));
+    }
+}
 @media screen and (max-width: 1199px) {
     #user_rates_index[data-faye_url*=".rip"] .mylist a[href*="/list/anime"] {
         flex-basis: calc(25% - 6px);
@@ -904,13 +984,9 @@ tr.user_rate.selectable.editable:after {
     #user_rates_index[data-faye_url*=".rip"] .mylist:has(a[href*="/list/anime"]) ~ .b-collection_search {
         margin: 10px 0 !important;
         padding: 0 !important;
-        height: 40px;
+        height: auto;
     }
-    #user_rates_index[data-faye_url*=".rip"] .mylist:has(a[href*="/list/anime"]) ~ .b-collection_search input {
-        border: 1px solid var(--field-border) !important;
-        background: var(--field-bg) !important;
-        border-radius: var(--field-radius) !important;
-        height: 40px;
+    #user_rates_index[data-faye_url*=".rip"] .l-content > .b-collection_search .field input {
         font-size: 16px;
     }
     #user_rates_index[data-faye_url*=".rip"] .list-lines:has([data-order="episodes"]) .index {

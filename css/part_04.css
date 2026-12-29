@@ -1,5 +1,127 @@
-/* shiki glass v2.4.0 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.4.1 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p4: ""; }
+
+.p-year_reviews .b-year_review .b-yr_gap-diff,
+.p-year_reviews .b-year_review .b-yr_eras-percent {
+	color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_gaps-key.is-shiki::before,
+.p-year_reviews .b-year_review .b-yr_gap-dot.is-shiki,
+.p-year_reviews .b-year_review .b-yr_eras-swatch.is-new {
+	background: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_gaps-key.is-mal::before,
+.p-year_reviews .b-year_review .b-yr_gap-dot.is-mal,
+.p-year_reviews .b-year_review .b-yr_eras-swatch.is-classic {
+	background: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_eras-swatch.is-recent {
+	background: var(--accent-warm);
+}
+
+.p-year_reviews .b-year_review .b-yr_gap-scale::before {
+	background: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_gap-link {
+	background: rgba(var(--accent), .35);
+}
+
+.p-year_reviews .b-year_review .b-yr_gap-dot {
+	border-color: rgb(var(--glass));
+}
+
+.p-year_reviews .b-year_review .b-yr_gap-values .is-shiki,
+.p-year_reviews .b-year_review .b-yr_eras-arc.is-new {
+	color: rgb(var(--accent));
+	stroke: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_gap-values .is-mal,
+.p-year_reviews .b-year_review .b-yr_eras-arc.is-classic {
+	color: rgba(var(--text-2), 1);
+	stroke: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_eras-arc.is-recent {
+	stroke: var(--accent-warm);
+}
+
+.p-year_reviews .b-year_review .b-yr_months-plot {
+	border-bottom-color: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_months-bar {
+	background: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_months-value,
+.p-year_reviews .b-year_review .b-yr_bar-value {
+	color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_months-label {
+	color: rgba(var(--text-3), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_bar-track,
+.p-year_reviews .b-year_review .b-yr_user-track,
+.p-year_reviews .b-year_review .b-yr_compare-track {
+	background: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_bar-fill,
+.p-year_reviews .b-year_review .b-yr_user-fill {
+	background: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_compare-fill {
+	background: linear-gradient(90deg, var(--accent-dim) 0%, rgb(var(--accent)) 100%);
+}
+
+.p-year_reviews .b-year_review .b-yr_months-column:focus-visible .b-yr_months-bar {
+	box-shadow: 0 0 0 2px rgba(var(--accent), .45);
+}
+
+.p-year_reviews .b-year_review .b-yr_months-column.is-hovered .b-yr_months-bar {
+	background: var(--accent-dim);
+}
+
+.p-year_reviews .b-year_review .b-yr_poster-image,
+.p-year_reviews .b-year_review .b-yr_timeline-poster a,
+.p-year_reviews .b-year_review .b-yr_timeline-more,
+.p-year_reviews .b-year_review .b-yr_taste-poster,
+.p-year_reviews .b-year_review .b-yr_share-preview img {
+	background: rgba(var(--glass), .62);
+}
+
+.p-year_reviews .b-year_review .b-yr_timeline-more {
+	color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_poster-metric,
+.p-year_reviews .b-year_review .b-yr_timeline-hours,
+.p-year_reviews .b-year_review .b-yr_taste-label,
+.p-year_reviews .b-year_review .b-yr_taste-meta {
+	color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_timeline-score {
+	background: color-mix(in srgb, var(--glass-deep) 88%, transparent);
+	color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_timeline-month::before {
+	border-color: rgb(var(--glass));
+	background: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_timeline-month::after {
+	border-left-color: rgba(var(--accent), .5);
+}
 
 .p-year_reviews .b-year_review .b-yr_eras-track {
 	stroke: var(--yr-line);
@@ -1713,7 +1835,7 @@ div.Ssylki-anime:hover .Text-2 {
 
 :root {
 	--theme-name: "shiki glass";
-	--theme-version: "2.4.0";
+	--theme-version: "2.4.1";
 }
 
 .l-footer:before {

@@ -118,6 +118,8 @@ body.p-achievements.p-profiles img {
     }
     #profiles_show .b-achievement.is-badge .c-image .inner img,
     #profiles_show .cc-franchises .b-badge img {
+        --sg-zoom-layer: auto;
+        will-change: var(--sg-zoom-layer);
         transition: transform .36s var(--sg-zoom-ease), opacity var(--sg-badge-fade, .25s ease);
     }
     #profiles_show .cc-franchises .b-badge img {
@@ -125,13 +127,13 @@ body.p-achievements.p-profiles img {
     }
     #profiles_show .b-achievement.is-badge:hover .c-image .inner img,
     #profiles_show .cc-franchises .b-badge:hover img {
-        will-change: transform;
+        --sg-zoom-layer: transform;
     }
-    @supports (transition: will-change 0s allow-discrete) {
+    @supports (transition: --sg-zoom-layer 0s allow-discrete) {
         #profiles_show .b-achievement.is-badge:not(:hover) .c-image .inner img,
         #profiles_show .cc-franchises .b-badge:not(:hover) img {
             transition: transform .36s var(--sg-zoom-ease), opacity var(--sg-badge-fade, .25s ease),
-                        will-change 0s .36s allow-discrete;
+                        --sg-zoom-layer 0s .36s allow-discrete;
         }
     }
 }

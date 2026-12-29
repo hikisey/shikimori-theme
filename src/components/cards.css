@@ -278,14 +278,19 @@
             scale: .5;
         }
     }
-    .b-catalog_entry:hover .cover .image-cutter img:not(#u) {
-        will-change: transform;
+    .b-catalog_entry .cover .image-cutter img:not(#u) {
+        --sg-zoom-layer: auto;
+        will-change: var(--sg-zoom-layer);
     }
-    /* Сохраняем слой до конца обратного хода только у активного постера. */
-    @supports (transition: will-change 0s allow-discrete) {
+    .b-catalog_entry:hover .cover .image-cutter img:not(#u) {
+        --sg-zoom-layer: transform;
+    }
+    /* Само will-change не анимируется. Откладываем сброс переменной до
+       конца обратного хода, иначе браузер уменьшает разрешение слоя сразу. */
+    @supports (transition: --sg-zoom-layer 0s allow-discrete) {
         .b-catalog_entry:not(:hover) .cover .image-cutter img:not(#u) {
             transition: transform var(--card-zoom-time) var(--sg-zoom-ease),
-                        will-change 0s var(--card-zoom-time) allow-discrete !important;
+                        --sg-zoom-layer 0s var(--card-zoom-time) allow-discrete !important;
         }
     }
 }

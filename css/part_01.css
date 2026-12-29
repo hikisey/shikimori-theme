@@ -1,4 +1,4 @@
-/* shiki glass v2.4.0 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.4.1 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p1: ""; }
 
 html {
@@ -13,14 +13,14 @@ html {
 
         --bg-color: var(--page-bg, 75, 95, 123);
 		--bg-color-mobile: var(--page-bg-mobile, 62, 74, 92);
-		--bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.0/themes/moon/bg.webp");
-		--bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.0/themes/moon/bg_m.webp");
+		--bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.1/themes/moon/bg.webp");
+		--bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.1/themes/moon/bg_m.webp");
 		--bg-zoom: 1.08;
 		--bg-blur: 0px;
 		--bg-blur-mobile: 1.5px;
 		--bg-dim: .4;
 		--bg-brightness-mobile: .9;
-		--profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.0/themes/moon/banner.webp");
+		--profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.1/themes/moon/banner.webp");
 		--profile-banner-height: 300px;
 		--profile-banner-height-mobile: 170px;
 		--profile-banner-position: center;
@@ -250,7 +250,6 @@ html[data-color-mode=light] {
 	--card-zoom-time: .4s;
 	--card-lift-motion: transform .36s ease;
 	--card-zoom: scale(var(--card-zoom-ratio));
-	--card-crop: inset(calc(50% - 50% / var(--card-zoom-ratio)));
 
     --tip-bg: color-mix(in srgb, var(--glass-deep) 90%, transparent);
 	--tip-radius: 12px;
@@ -1308,6 +1307,10 @@ html body :is(a, button, [role="button"], .b-link_button, .b-js-link):focus:not(
 	from { opacity: 0; transform: rotate(-28deg) scale(.86); }
 }
 
+@keyframes sg-list-in {
+	from { opacity: var(--sg-list-start, .62); }
+}
+
 .yellow-fade-animated {
 	background: rgba(var(--glass), 0.1) !important;
 	outline: 10px solid rgba(var(--glass), 0.1) !important;
@@ -2106,7 +2109,7 @@ body#profiles_show .l-footer {
 }
 
 body#profiles_show .b-to-top .slide {
-	height: 20px;
+	height: 40px;
 	left: 0;
 	position: fixed;
 	bottom: 0;
@@ -2129,7 +2132,7 @@ body#profiles_show .b-to-top .slide:before {
 
 body#profiles_show .b-to-top .arrow {
 	top: auto;
-	bottom: 0;
+	bottom: 2px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2427,7 +2430,8 @@ html { background: rgb(var(--bg-color)); }
 
 body { background: none !important; }
 
-body::before {
+body::before,
+html:where(:has(> #user_rates_index[data-faye_url*=".rip"]))::before {
 	content: "";
 	position: fixed;
 	inset: 0;
@@ -2438,22 +2442,29 @@ body::before {
 	pointer-events: none;
 }
 
+html:has(> #user_rates_index[data-faye_url*=".rip"]) > body::before {
+	content: none;
+}
 @media screen and (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-	body::before {
+	body::before,
+    html:where(:has(> #user_rates_index[data-faye_url*=".rip"]))::before {
 		transition: transform var(--sg-bg-motion, 2.85s ease-in-out) 120ms;
 	}
-	html:hover body::before {
+	html:hover body::before,
+    html:hover:where(:has(> #user_rates_index[data-faye_url*=".rip"]))::before {
 		--sg-bg-motion: 2.2s var(--sg-zoom-ease);
 		transform: scale(var(--bg-zoom));
 	}
-	html:has(select:open) body::before {
+	html:has(select:open) body::before,
+    html:has(> #user_rates_index[data-faye_url*=".rip"]):has(select:open)::before {
 		--sg-bg-motion: 2.2s var(--sg-zoom-ease);
 		transform: scale(var(--bg-zoom));
 	}
 }
 
 @media screen and (min-width: 1200px) {
-	body::before {
+	body::before,
+    html:where(:has(> #user_rates_index[data-faye_url*=".rip"]))::before {
 		background:
             linear-gradient(color-mix(in srgb, var(--glass-deep) calc(var(--bg-dim) * 100%), transparent) 0 0),
             var(--bg-image) center / cover no-repeat;
@@ -3102,10 +3113,6 @@ body * .b-view_marker:not(#u) {
 	align-items: center;
 }
 
-.b-to-top.active .slide.slide {
-	width: 70px;
-}
-
 .b-to-top .slide,
 .b-to-top {
 	z-index: 1;
@@ -3114,11 +3121,32 @@ body * .b-view_marker:not(#u) {
 .b-to-top.active .arrow {
 	z-index: 1;
 	top: 70px;
+	left: 2px;
+	width: 36px !important;
+	height: 36px;
+	box-sizing: border-box;
+	border-radius: 50%;
+	background: var(--arrow-bg);
+	box-shadow: var(--arrow-shadow);
+	border: 1px solid var(--field-filled-border);
+	color: rgb(var(--text-strong));
+	opacity: 1;
+	transition: background-color var(--ease-fast), color var(--ease-fast), border-color var(--ease-fast);
 }
 
-.b-to-top .arrow:before {
-	color: rgba(var(--glass), 0.8);
-	text-shadow: 0px 0px 1px var(--glass-shadow);
+html body .b-to-top.active .arrow::before {
+	font-size: 21px;
+	line-height: 1;
+	color: inherit;
+	text-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.b-to-top.active .slide:hover + .arrow {
+		background: var(--arrow-bg-hover);
+		border-color: rgb(var(--accent));
+		color: rgb(var(--glass));
+	}
 }
 
 @media screen and (max-width: 1290px) {
@@ -5040,13 +5068,17 @@ aside.buttons :is(.item-share, .item-ban, .item-abuse, .item-spoiler, .item-cens
 			scale: .5;
 		}
 	}
-	.b-catalog_entry:hover .cover .image-cutter img:not(#u) {
-		will-change: transform;
+	.b-catalog_entry .cover .image-cutter img:not(#u) {
+		--sg-zoom-layer: auto;
+		will-change: var(--sg-zoom-layer);
 	}
-	@supports (transition: will-change 0s allow-discrete) {
+	.b-catalog_entry:hover .cover .image-cutter img:not(#u) {
+		--sg-zoom-layer: transform;
+	}
+	@supports (transition: --sg-zoom-layer 0s allow-discrete) {
 		.b-catalog_entry:not(:hover) .cover .image-cutter img:not(#u) {
 			transition: transform var(--card-zoom-time) var(--sg-zoom-ease),
-                        will-change 0s var(--card-zoom-time) allow-discrete !important;
+                        --sg-zoom-layer 0s var(--card-zoom-time) allow-discrete !important;
 		}
 	}
 }

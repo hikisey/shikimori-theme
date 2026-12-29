@@ -244,7 +244,7 @@ body#profiles_show .l-footer {
 }
 
 body#profiles_show .b-to-top .slide {
-    height: 20px;
+    height: 40px;
     left: 0;
     position: fixed;
     bottom: 0;
@@ -267,7 +267,7 @@ body#profiles_show .b-to-top .slide:before {
 
 body#profiles_show .b-to-top .arrow {
     top: auto;
-    bottom: 0;
+    bottom: 2px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -575,7 +575,8 @@ html { background: rgb(var(--bg-color)); }
 
 body { background: none !important; }
 
-body::before {
+body::before,
+html:where(:has(> #user_rates_index[data-faye_url*=".rip"]))::before {
     content: "";
     position: fixed;
     inset: 0;
@@ -591,19 +592,27 @@ body::before {
        плавный зум (transition) браузер на время анимации выносит в слой сам */
 }
 
+/* Turbolinks заменяет body вместе с обоями даже при смене статуса.
+   На списках оставляем слой на html: текущий зум не прерывается. */
+html:has(> #user_rates_index[data-faye_url*=".rip"]) > body::before {
+    content: none;
+}
 @media screen and (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     /* При прерывании браузер сокращает обратный переход пропорционально
        пройденному пути. Возврат начинаем мягче и без резкого разгона. */
-    body::before {
+    body::before,
+    html:where(:has(> #user_rates_index[data-faye_url*=".rip"]))::before {
         transition: transform var(--sg-bg-motion, 2.85s ease-in-out) 120ms;
     }
-    html:hover body::before {
+    html:hover body::before,
+    html:hover:where(:has(> #user_rates_index[data-faye_url*=".rip"]))::before {
         --sg-bg-motion: 2.2s var(--sg-zoom-ease);
         transform: scale(var(--bg-zoom));
     }
     /* Над открытым списком браузер может снять :hover с html.
        Отдельный селектор сохраняет зум и в браузерах без :open. */
-    html:has(select:open) body::before {
+    html:has(select:open) body::before,
+    html:has(> #user_rates_index[data-faye_url*=".rip"]):has(select:open)::before {
         --sg-bg-motion: 2.2s var(--sg-zoom-ease);
         transform: scale(var(--bg-zoom));
     }
@@ -615,7 +624,8 @@ body::before {
    на слабой видеокарте ~9% времени кадра (Chrome, 1920×1080). Ниже 1200px остаётся как было:
    там своя схема обоев (телефон — html::before) и страница ачивок без обоев. */
 @media screen and (min-width: 1200px) {
-    body::before {
+    body::before,
+    html:where(:has(> #user_rates_index[data-faye_url*=".rip"]))::before {
         background:
             linear-gradient(color-mix(in srgb, var(--glass-deep) calc(var(--bg-dim) * 100%), transparent) 0 0),
             var(--bg-image) center / cover no-repeat;

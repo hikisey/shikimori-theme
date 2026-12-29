@@ -391,17 +391,44 @@ html body .fc-user-sections .devise:not(#u) {
     }
 }
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-    .b-news_wall-topic:hover .poster img {
-        transform: var(--card-zoom);
+    /* Сайт сдвигает высокий постер вверх на свою величину. Приближаем
+       уже обрезанную область, чтобы центр видимого кадра не смещался. */
+    .b-news_wall-topic .poster {
+        overflow: hidden;
+        border-radius: var(--card-image-radius);
     }
-    @supports (object-view-box: inset(0%)) {
-        .b-news_wall-topic .poster img {
-            object-view-box: inset(0%);
-            transition: object-view-box .3s ease, opacity .25s ease, filter .25s ease !important;
+    .b-news_wall-topic .poster .b-shiki_swiper > .b-image img {
+        transform: none !important;
+    }
+    .b-news_wall-topic .poster .b-shiki_swiper:has(> .b-image:only-child),
+    .b-news_wall-topic .poster .video-link img {
+        /* На широких баннерах при снятии слоя текст и мелкие детали
+           размывались в последнем кадре. Сохраняем масштаб растра и в покое. */
+        will-change: transform;
+        transform-origin: center;
+        transition: transform var(--card-zoom-time) var(--sg-zoom-ease),
+                    opacity .25s ease, filter .25s ease !important;
+    }
+    .b-news_wall-topic:hover .poster .b-shiki_swiper:has(> .b-image:only-child),
+    .b-news_wall-topic:hover .poster .video-link img {
+        transform: var(--card-zoom) !important;
+    }
+    @supports (scale: .5) {
+        /* Двойной размер внутри неподвижной рамки, как в каталоге.
+           У видео увеличивается только кадр, без меток и кнопки запуска. */
+        .b-news_wall-topic .poster .b-shiki_swiper:not(.is-loading):has(> .b-image:only-child),
+        .b-news_wall-topic .poster .b-video .video-link img {
+            position: absolute;
+            inset: -50%;
+            width: 200% !important;
+            height: 200% !important;
+            max-height: none !important;
+            max-width: none !important;
+            scale: .5;
         }
-        .b-news_wall-topic:hover .poster img {
-            transform: none;
-            object-view-box: var(--card-crop);
+        .b-news_wall-topic .poster .b-shiki_swiper:not(.is-loading) > .b-image:only-child,
+        .b-news_wall-topic .poster .b-shiki_swiper:not(.is-loading) > .b-image:only-child img {
+            width: 100% !important;
         }
     }
 }

@@ -302,3 +302,7 @@
 @keyframes shiki-pie-ring {
     from { opacity: 0; transform: rotate(-28deg) scale(.86); }
 }
+
+@keyframes sg-list-in {
+    from { opacity: var(--sg-list-start, .62); }
+}
