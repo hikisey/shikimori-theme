@@ -592,16 +592,19 @@ body::before {
 }
 
 @media screen and (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    /* Короткие пересечения границы окна не запускают зум. */
+    /* При прерывании браузер сокращает обратный переход пропорционально
+       пройденному пути. Возврат начинаем мягче и без резкого разгона. */
     body::before {
-        transition: transform 2.5s var(--sg-zoom-ease) 120ms;
+        transition: transform var(--sg-bg-motion, 2.85s ease-in-out) 120ms;
     }
     html:hover body::before {
+        --sg-bg-motion: 2.2s var(--sg-zoom-ease);
         transform: scale(var(--bg-zoom));
     }
     /* Над открытым списком браузер может снять :hover с html.
        Отдельный селектор сохраняет зум и в браузерах без :open. */
     html:has(select:open) body::before {
+        --sg-bg-motion: 2.2s var(--sg-zoom-ease);
         transform: scale(var(--bg-zoom));
     }
 }

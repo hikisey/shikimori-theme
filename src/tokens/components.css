@@ -53,9 +53,14 @@
     /* карточки аниме и манги .b-catalog_entry */
     --card-radius: 14px;
     --card-image-radius: 12px;
-    --card-lift: translateY(-6px);   /* без scale: увеличение мылило карточку, пока шла анимация */
+    --card-lift-y: -6px;
+    --card-lift: translateY(var(--card-lift-y));
     --card-hover-shadow: 0 16px 32px rgba(var(--shade), 0.5), 0 0 0 1px rgba(var(--accent), .35);
-    --card-zoom: scale(1.06);
+    --card-zoom-ratio: 1.06;
+    --card-zoom-time: .4s;
+    --card-lift-motion: transform .36s ease;
+    --card-zoom: scale(var(--card-zoom-ratio));
+    --card-crop: inset(calc(50% - 50% / var(--card-zoom-ratio)));
 
     /* всплывающие подсказки .tipsy */
     --tip-bg: color-mix(in srgb, var(--glass-deep) 90%, transparent);
@@ -83,8 +88,11 @@
 
     /* плавность наведения и переходов */
     --ease-out: cubic-bezier(.22, 1, .36, 1);
-    /* Только зум обоев и картинок достижений. */
-    --sg-zoom-ease: cubic-bezier(.3, .1, .25, 1);
+    /* Только зум обоев, постеров и картинок достижений. */
+    --sg-zoom-ease: cubic-bezier(.36, 0, .36, .94);
+    /* Нажатие переключателей в списке аниме и итогах года. */
+    --sg-press-ease: cubic-bezier(.3, .7, .4, 1);
+    --sg-press: translateY(1px) scale(.94);
     --ease-fast: 0.2s ease;
     --ease-base: 0.3s ease;
 

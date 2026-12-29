@@ -900,7 +900,7 @@ div.compatibility > span.link-replacement > .text.full:before {
 	text-align: center;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
 	/* v1.2.22: карточка поднимается на 6px, и у нижнего края курсор оказывался уже не над ней:
 	   наведение пропадало, карточка опускалась, и так по кругу (мигание курсора).
 	   Невидимая полоска под поднятой карточкой держит наведение; на контент она не ложится.

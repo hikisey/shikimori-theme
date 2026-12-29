@@ -1,4 +1,4 @@
-/* shiki glass v2.3.1 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.4.0 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p1: ""; }
 
 html {
@@ -13,14 +13,14 @@ html {
 
         --bg-color: var(--page-bg, 75, 95, 123);
 		--bg-color-mobile: var(--page-bg-mobile, 62, 74, 92);
-		--bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/moon/bg.webp");
-		--bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/moon/bg_m.webp");
+		--bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.0/themes/moon/bg.webp");
+		--bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.0/themes/moon/bg_m.webp");
 		--bg-zoom: 1.08;
 		--bg-blur: 0px;
 		--bg-blur-mobile: 1.5px;
 		--bg-dim: .4;
 		--bg-brightness-mobile: .9;
-		--profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.3.1/themes/moon/banner.webp");
+		--profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.0/themes/moon/banner.webp");
 		--profile-banner-height: 300px;
 		--profile-banner-height-mobile: 170px;
 		--profile-banner-position: center;
@@ -243,9 +243,14 @@ html[data-color-mode=light] {
 
     --card-radius: 14px;
 	--card-image-radius: 12px;
-	--card-lift: translateY(-6px);
+	--card-lift-y: -6px;
+	--card-lift: translateY(var(--card-lift-y));
 	--card-hover-shadow: 0 16px 32px rgba(var(--shade), 0.5), 0 0 0 1px rgba(var(--accent), .35);
-	--card-zoom: scale(1.06);
+	--card-zoom-ratio: 1.06;
+	--card-zoom-time: .4s;
+	--card-lift-motion: transform .36s ease;
+	--card-zoom: scale(var(--card-zoom-ratio));
+	--card-crop: inset(calc(50% - 50% / var(--card-zoom-ratio)));
 
     --tip-bg: color-mix(in srgb, var(--glass-deep) 90%, transparent);
 	--tip-radius: 12px;
@@ -268,7 +273,9 @@ html[data-color-mode=light] {
 	--sheet-typing-room: 60svh;
 
     --ease-out: cubic-bezier(.22, 1, .36, 1);
-	--sg-zoom-ease: cubic-bezier(.3, .1, .25, 1);
+	--sg-zoom-ease: cubic-bezier(.36, 0, .36, .94);
+	--sg-press-ease: cubic-bezier(.3, .7, .4, 1);
+	--sg-press: translateY(1px) scale(.94);
 	--ease-fast: 0.2s ease;
 	--ease-base: 0.3s ease;
 
@@ -2433,12 +2440,14 @@ body::before {
 
 @media screen and (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
 	body::before {
-		transition: transform 2.5s var(--sg-zoom-ease) 120ms;
+		transition: transform var(--sg-bg-motion, 2.85s ease-in-out) 120ms;
 	}
 	html:hover body::before {
+		--sg-bg-motion: 2.2s var(--sg-zoom-ease);
 		transform: scale(var(--bg-zoom));
 	}
 	html:has(select:open) body::before {
+		--sg-bg-motion: 2.2s var(--sg-zoom-ease);
 		transform: scale(var(--bg-zoom));
 	}
 }
@@ -4847,7 +4856,7 @@ aside.buttons :is(.item-share, .item-ban, .item-abuse, .item-spoiler, .item-cens
 	box-shadow: var(--plate-shadow);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
 	.b-image img:hover {
 		-webkit-filter: brightness(1);
 		opacity: 1;
@@ -4973,7 +4982,7 @@ aside.buttons :is(.item-share, .item-ban, .item-abuse, .item-spoiler, .item-cens
 .b-catalog_entry {
 	border-radius: var(--card-radius);
 	transform: translateY(0);
-	transition: transform .35s var(--ease-out),
+	transition: var(--card-lift-motion),
         box-shadow .35s var(--ease-out),
         background-color .35s ease !important;
 }
@@ -4990,7 +4999,10 @@ aside.buttons :is(.item-share, .item-ban, .item-abuse, .item-spoiler, .item-cens
 	pointer-events: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+	:is(.cc-entries, .cc-favourites:not(.sortable), .cc-similar, .fc-ongoings .inner, .cc-ongoings .inner) > .b-catalog_entry {
+		position: relative;
+	}
 	.b-catalog_entry.b-catalog_entry:hover {
 		transform: var(--card-lift);
 		z-index: 2;
@@ -5007,13 +5019,35 @@ aside.buttons :is(.item-share, .item-ban, .item-abuse, .item-spoiler, .item-cens
 
 .b-catalog_entry .cover img:not(._),
 .b-catalog_entry .cover .image.image {
-	transition: transform .5s var(--ease-out) !important;
+	transition: transform var(--card-zoom-time) var(--sg-zoom-ease) !important;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
 	.b-catalog_entry:hover .cover img,
     .b-catalog_entry:hover .cover .image {
 		transform: var(--card-zoom);
+	}
+
+    @supports (scale: .5) {
+		.b-catalog_entry .cover .image-cutter img:not(#u) {
+			max-width: none;
+			max-height: none;
+			width: 200% !important;
+			height: 200% !important;
+			top: -50%;
+			left: -50%;
+			border-radius: calc(2 * var(--card-image-radius));
+			scale: .5;
+		}
+	}
+	.b-catalog_entry:hover .cover .image-cutter img:not(#u) {
+		will-change: transform;
+	}
+	@supports (transition: will-change 0s allow-discrete) {
+		.b-catalog_entry:not(:hover) .cover .image-cutter img:not(#u) {
+			transition: transform var(--card-zoom-time) var(--sg-zoom-ease),
+                        will-change 0s var(--card-zoom-time) allow-discrete !important;
+		}
 	}
 }
 
@@ -5030,6 +5064,16 @@ aside.buttons :is(.item-share, .item-ban, .item-abuse, .item-spoiler, .item-cens
 
 .b-catalog_entry .cover {
 	transition: transform .25s ease, box-shadow .25s ease;
+}
+
+@media screen and (max-width: 767px), (hover: none), (pointer: coarse) {
+	.b-catalog_entry::before {
+		content: none;
+	}
+	.b-catalog_entry .cover img:not(._),
+    .b-catalog_entry .cover .image.image {
+		transition: none !important;
+	}
 }
 
 @media screen and (max-width: 480px) and (orientation: portrait) {
@@ -5884,171 +5928,4 @@ html body .b-comments_select-panel button.is-danger:not(#u) {
 }
 html body .b-comments_select-panel button:disabled:not(#u) {
 	opacity: .45 !important;
-}
-
-@media screen and (max-width: 1023px) {
-	.item-cancel,
-    .item-reply,
-    .item-edit,
-    .item-ignore,
-    .item-delete-cancel,
-    .item-moderation,
-    .item-moderation-cancel,
-    .item-delete,
-    .item-request-reject,
-    .item-cancel:after,
-    .item-reply:after,
-    .item-edit:after,
-    .item-ignore:after,
-    .item-delete-cancel:after,
-    .item-moderation:after,
-    .item-moderation-cancel:after,
-    .item-delete:after,
-    .item-request-reject:after,
-    .item-cancel:before,
-    .item-reply:before,
-    .item-edit:before,
-    .item-ignore:before,
-    .item-delete-cancel:before,
-    .item-moderation:before,
-    .item-moderation-cancel:before,
-    .item-delete:before,
-    .item-request-reject:before,
-    .item-delete-confirm:after,
-    .item-delete-confirm:before,
-    .item-abuse:before,
-    .item-abuse:after,
-    .item-spoiler:before,
-    .item-spoiler:after,
-    .item-offtopic:before,
-    .item-offtopic:after {
-		font-family: var(--font-family);
-		color: rgba(var(--text), var(--hundred));
-	}
-	.b-shiki_editor aside.markers {
-		float: right;
-		height: 20px;
-		margin-right: 10px;
-		margin-top: 4px;
-	}
-	.b-shiki_editor aside.buttons {
-		white-space: nowrap;
-		width: 80%;
-		float: left !important;
-	}
-	.editor-controls {
-		white-space: nowrap;
-		overflow-x: auto;
-	}
-	.buttons .editor-quote {
-		display: inline-block !important;
-	}
-	.b-shiki_editor .links.links p,
-    .b-shiki_editor .images.links p,
-    .b-shiki_editor .quotes.links p,
-    .b-shiki_editor .email.links p,
-    .b-shiki_editor .upload.links p {
-		width: 100%;
-		height: 46px;
-		white-space: nowrap;
-		overflow-x: auto;
-	}
-	.b-shiki_editor .links,
-    .b-shiki_editor .images,
-    .b-shiki_editor .quotes,
-    .b-shiki_editor .email,
-    .b-shiki_editor .upload {
-		width: 100%;
-		height: 46px;
-		white-space: nowrap;
-		overflow-x: auto;
-	}
-	.b-shiki_editor .links input,
-    .b-shiki_editor .images input,
-    .b-shiki_editor .quotes input,
-    .b-shiki_editor .email input,
-    .b-shiki_editor .upload input {
-		margin-top: 8px;
-	}
-	.b-shiki_editor .hidden-block {
-		width: 100%;
-		max-width: 460px;
-	}
-	.b-comment > .inner header .name-date {
-		margin-left: 55px !important;
-	}
-	.buttons .editor-italic:before,
-    .buttons .editor-spoiler:before,
-    .buttons .editor-smiley:before,
-    .buttons .editor-quote:before,
-    .buttons .editor-image:before,
-    .buttons .editor-link:before,
-    .buttons .editor-strike:before,
-    .buttons .editor-underline:before,
-    .buttons .editor-bold:before {
-		font-size: 22px !important;
-	}
-	.CodeMirror-dialog-top {
-		margin-top: 80px;
-	}
-}
-
-@media screen and (max-width: 767px) {
-	.fullwidth>.b-spoiler>label:not(._) {
-		white-space: nowrap;
-		padding: 0.47em 6em 0.47em 1em;
-	}
-	.buttons .editor-italic,
-    .buttons .editor-spoiler,
-    .buttons .editor-smiley,
-    .buttons .editor-quote,
-    .buttons .editor-image,
-    .buttons .editor-link,
-    .buttons .editor-strike,
-    .buttons .editor-underline,
-    .buttons .editor-bold,
-    .buttons .editor-file {
-		margin-left: 0 ;
-		padding: 7px 13px;
-	}
-	.buttons .editor-bold {
-		padding: 7px 13px;
-	}
-	.b-shiki_editor aside.buttons {
-		white-space: normal;
-	}
-	.editor-controls {
-		white-space: normal;
-		overflow-x: auto;
-		height: 50px;
-	}
-	.b-shiki_editor aside.buttons .editor-spoiler {
-		margin-left: 0  !important;
-	}
-	.editor-container .b-summary_marker {
-		width: 10px !important;
-	}
-	.editor-container .b-summary_marker:before {
-		margin-left: -34px;
-	}
-}
-
-@media screen and (max-width: 480px) and (orientation: portrait) {
-	.b-shiki_editor aside.buttons {
-		width: 70%;
-		float: left !important;
-	}
-	.b-shiki_editor aside.buttons .editor-spoiler {
-		margin-left: 35px;
-	}
-	.b-shiki_editor .links,
-    .b-shiki_editor .images,
-    .b-shiki_editor .quotes,
-    .b-shiki_editor .email,
-    .b-shiki_editor .upload {
-		height: 43px;
-	}
-	.b-comments {
-		padding-bottom: 10px;
-	}
 }

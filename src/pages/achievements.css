@@ -72,8 +72,7 @@ body.p-achievements.p-profiles img {
     border-radius: var(--sg-clip-r);
     overflow: hidden;
     isolation: isolate;
-    /* Chromium: transform у потомка (зум картинки) может вылезти из overflow+radius;
-       clip-path режет и картинку, и подложку по тому же скруглению */
+    /* Обрезаем картинку и подложку по одному скруглению. */
     clip-path: inset(0 round var(--sg-clip-r));
 }
 
@@ -85,21 +84,55 @@ body.p-achievements.p-profiles img {
     }
 }
 
-@media (hover: hover) and (pointer: fine) {
-    /* Без задержки: при быстром уходе курсора переход сразу меняет направление.
-       У франшиз зум и прозрачность на самой картинке, у авторов зум на .inner. */
-    #profiles_show .b-achievement .c-image .inner {
-        transition: transform .4s var(--sg-zoom-ease);
-    }
-    #profiles_show .cc-franchises .b-badge img {
-        transition: transform .4s var(--sg-zoom-ease), opacity .4s ease-out;
+#profiles_show {
+    --sg-badge-zoom: 1;
+    --sg-badge-hover: 1.1;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    #profiles_show .b-achievement.is-badge:hover,
+    #profiles_show .cc-franchises .b-badge:hover {
+        --sg-badge-zoom: var(--sg-badge-hover);
     }
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    #profiles_show .b-achievement.is-badge:hover .c-image .inner,
+/* Двигаем только картинку, без округления границ обрезки до целых пикселей.
+   Подпись, рамка и затемнение меняют направление независимо от зума. */
+@media screen {
+    #profiles_show .b-achievement.is-badge .c-image .inner img,
+    #profiles_show .cc-franchises .b-badge img {
+        transform: scale(var(--sg-badge-zoom));
+    }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    @supports (scale: .5) {
+        #profiles_show .b-achievement.is-badge .c-image .inner img,
+        #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge img:not(#u) {
+            position: absolute;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            max-width: none;
+            max-height: none;
+            scale: .5;
+        }
+    }
+    #profiles_show .b-achievement.is-badge .c-image .inner img,
+    #profiles_show .cc-franchises .b-badge img {
+        transition: transform .36s var(--sg-zoom-ease), opacity var(--sg-badge-fade, .25s ease);
+    }
+    #profiles_show .cc-franchises .b-badge img {
+        --sg-badge-fade: .4s ease-out;
+    }
+    #profiles_show .b-achievement.is-badge:hover .c-image .inner img,
     #profiles_show .cc-franchises .b-badge:hover img {
-        transform: scale(1.1);
+        will-change: transform;
+    }
+    @supports (transition: will-change 0s allow-discrete) {
+        #profiles_show .b-achievement.is-badge:not(:hover) .c-image .inner img,
+        #profiles_show .cc-franchises .b-badge:not(:hover) img {
+            transition: transform .36s var(--sg-zoom-ease), opacity var(--sg-badge-fade, .25s ease),
+                        will-change 0s .36s allow-discrete;
+        }
     }
 }
 
@@ -144,13 +177,11 @@ body.p-achievements.p-profiles img {
     content: attr(original-title);
 }
 
-#profiles_show .b-achievement.is-badge:hover:before {
-    height: 100%;
-    border-radius: 0;
-    opacity: 1;
-}
-
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+    #profiles_show .b-achievement.is-badge:hover:after {
+        visibility: hidden;
+    }
+    #profiles_show .b-achievement.is-badge:hover:before,
     #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge:hover:before {
         height: 100%;
         border-radius: 0;
@@ -952,16 +983,9 @@ body.p-achievements.p-profiles .l-top_menu-v2 .submenu > a.active {
         display: inline-block;
         width: 100%; 
     }
-    #profiles_show .b-achievement .c-image .inner,
-    #profiles_show .cc-franchises .b-badge img {
-        transform: scale(1.065);
-    }
-
-    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-        #profiles_show .b-achievement.is-badge:hover .c-image .inner,
-        #profiles_show .cc-franchises .b-badge:hover img {
-            transform: scale(1.15);
-        }
+    #profiles_show {
+        --sg-badge-zoom: 1.065;
+        --sg-badge-hover: 1.15;
     }
     #profiles_show .b-achievement.is-badge .c-image,
     #profiles_show.p-profiles-show .achievements .cc-franchises .b-badge {
@@ -996,11 +1020,6 @@ body.p-achievements.p-profiles .l-top_menu-v2 .submenu > a.active {
                0 0 0 2px rgba(var(--shade), 0.8);
         }
     }
-}
-
-/*---------*/
-#profiles_show .b-achievement.is-badge:hover:after {
-    visibility: hidden;
 }
 
 @media screen and (min-width: 1200px) {

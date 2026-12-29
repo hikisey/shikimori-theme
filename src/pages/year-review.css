@@ -158,7 +158,7 @@
 .p-year_reviews .b-year_review .b-yr_switch-option {
     color: rgba(var(--text-2), 1);
     /* плавное возвращение: пологий ease-out вместо крутого — без «отстрела» в конце нажатия */
-    transition: transform .24s cubic-bezier(.3, .7, .4, 1), color .25s;
+    transition: transform .24s var(--sg-press-ease), color .25s;
 }
 
 .p-year_reviews .b-year_review .b-yr_switch-option.is-active {
@@ -167,10 +167,10 @@
 
 /* тактильное нажатие: текст мягко «проваливается», без квадратной тени */
 .p-year_reviews .b-year_review .b-yr_switch-option:active {
-    transform: translateY(1px) scale(.94) !important;
+    transform: var(--sg-press) !important;
     filter: none !important;
     box-shadow: none !important;
-    transition: transform .1s cubic-bezier(.3, .7, .4, 1), color .25s;
+    transition: transform .1s var(--sg-press-ease), color .25s;
 }
 
 /* --- оценки, мнения, значки --- */

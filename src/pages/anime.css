@@ -1247,3 +1247,92 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 		color: rgb(var(--text-strong)) !important;
 	}
 }
+
+/* .rip: название действия под всей группой, не поверх пёстрого постера.
+   data-text остаётся у кнопки, даже когда сайт забирает title для tipsy. */
+@media (hover: hover) and (pointer: fine) and (min-width: 481px) {
+	.p-db_entries-show[data-faye_url*=".rip"] .c-image .b-subposter-actions {
+		position: relative;
+	}
+	.p-db_entries-show[data-faye_url*=".rip"] .c-image .b-subposter-action[data-text] {
+		position: static;
+		transform: none !important;
+		border-radius: var(--field-radius);
+	}
+	.p-db_entries-show[data-faye_url*=".rip"] .c-image .b-subposter-action[data-text]:is(:hover, :focus-visible) {
+		background: var(--opt-hover);
+	}
+	.p-db_entries-show[data-faye_url*=".rip"] .c-image .b-subposter-action[data-text]:hover::after,
+	.p-db_entries-show[data-faye_url*=".rip"] .c-image .b-subposter-action[data-text]:focus-visible::after {
+		content: attr(data-text);
+		position: absolute;
+		inset: calc(100% + 3px) 0 auto;
+		box-sizing: border-box;
+		padding: 4px;
+		background: var(--drop-bg);
+		border-radius: var(--field-radius);
+		color: rgb(var(--text-strong));
+		font: 12px/1.35 var(--font-family);
+		text-align: center;
+		pointer-events: none;
+		z-index: 3;
+	}
+}
+@media (hover: hover) and (pointer: fine) {
+	.p-db_entries-show[data-faye_url*=".rip"]:has(.c-image .b-subposter-action[data-text]:hover) > .tipsy {
+		display: none !important;
+	}
+}
+
+/* У уже добавленного тайтла сайт разделяет .trigger-arrow (выбор статуса)
+   и .edit-trigger (форма). Значок стрелки рисуем справа за границей первой
+   области, клики сквозь него попадают в редактор. Добавление не меняем. */
+.p-db_entries-show[data-faye_url*=".rip"] .c-image .b-add_to_list .trigger:has(> .edit-trigger) {
+	--sg-edit-width: 38px;
+	position: relative;
+}
+.p-db_entries-show[data-faye_url*=".rip"] .c-image .trigger:has(> .edit-trigger) > .trigger-arrow {
+	position: absolute;
+	inset: 0 var(--sg-edit-width) 0 0;
+	width: auto;
+	height: auto;
+	float: none;
+	z-index: 1;
+	border-radius: 5px 0 0 5px;
+}
+.p-db_entries-show[data-faye_url*=".rip"] .c-image .trigger:has(> .edit-trigger) > .trigger-arrow::before {
+	position: absolute;
+	inset: 0 auto 0 100%;
+	display: grid;
+	place-items: center;
+	width: var(--sg-edit-width);
+	height: 100%;
+	box-sizing: border-box;
+	border-left: 1px solid rgba(var(--text), .25);
+	pointer-events: none;
+}
+.p-db_entries-show[data-faye_url*=".rip"] .c-image .trigger > .edit-trigger {
+	padding-right: var(--sg-edit-width);
+	cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+	.p-db_entries-show[data-faye_url*=".rip"] .c-image .trigger:has(> .edit-trigger) > .trigger-arrow:hover {
+		background: rgba(var(--text), .09);
+	}
+	.p-db_entries-show[data-faye_url*=".rip"] .c-image .trigger > .edit-trigger:hover {
+		background: linear-gradient(to left, rgba(var(--text), .14) var(--sg-edit-width), transparent var(--sg-edit-width));
+	}
+	.p-db_entries-show[data-faye_url*=".rip"][data-locale="ru"] .c-image .trigger > .edit-trigger:hover::after {
+		content: "Изменить запись";
+		position: absolute;
+		bottom: calc(100% + 6px);
+		right: 0;
+		font-size: 12px;
+		line-height: 1.4;
+		padding: 5px 9px;
+		background: var(--drop-bg);
+		border-radius: var(--field-radius);
+		color: rgb(var(--text-strong));
+		pointer-events: none;
+	}
+}

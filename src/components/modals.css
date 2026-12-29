@@ -57,3 +57,54 @@
     transform: scale(1);
     opacity: 1;
 }
+
+/* Magnific: у крестика раньше была прозрачная область шириной с картинку. */
+.mfp-wrap .mfp-image-holder button.mfp-close,
+.mfp-wrap .mfp-image-holder button.mfp-arrow {
+    display: grid;
+    place-items: center;
+    width: 40px !important;
+    height: 40px !important;
+    box-sizing: border-box;
+    padding: 0 !important;
+    margin: 0;
+    opacity: 1;
+    background: rgba(var(--glass), .88) !important;
+    color: rgb(var(--text-strong)) !important;
+    border: 1px solid var(--arrow-border) !important;
+    border-radius: 50% !important;
+    box-shadow: var(--arrow-shadow) !important;
+    transform: none !important;
+    cursor: pointer;
+    z-index: 3;
+}
+.mfp-wrap .mfp-image-holder button.mfp-close {
+    top: 10px;
+    right: 10px;
+    font: 28px/1 Arial, sans-serif;
+}
+.mfp-wrap .mfp-image-holder button.mfp-arrow {
+    top: calc(50% - 20px);
+    z-index: 1046; /* .mfp-content занимает слой 1045 */
+}
+.mfp-wrap .mfp-image-holder .mfp-arrow-left { left: 10px; }
+.mfp-wrap .mfp-image-holder .mfp-arrow-right { right: 10px; }
+.mfp-wrap .mfp-image-holder button.mfp-arrow::before { content: none; }
+.mfp-wrap .mfp-image-holder button.mfp-arrow::after {
+    content: "";
+    position: static;
+    margin: 0;
+    width: 10px;
+    height: 10px;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: translateX(-2px) rotate(45deg);
+}
+.mfp-wrap .mfp-image-holder button.mfp-arrow-left::after {
+    transform: translateX(2px) rotate(-135deg);
+}
+@media (hover: hover) and (pointer: fine) {
+    .mfp-wrap .mfp-image-holder button:is(.mfp-arrow, .mfp-close):hover {
+        background: var(--arrow-bg-hover) !important;
+    }
+}

@@ -196,26 +196,6 @@ html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 9):not(#u) {
 	margin: 0;
 	padding: 0;
 }
-/* телефон: 2 в ряд */
-@media screen and (max-width: 479px) {
-	html body.p-profiles-show .cc-favourites .c-column:not(#u),
-	html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 7):not(#u),
-	html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 9):not(#u) {
-		flex: 0 0 calc((100% - 10px) / 2);
-		width: calc((100% - 10px) / 2);
-		max-width: calc((100% - 10px) / 2);
-	}
-}
-/* широкий телефон: 3 в ряд */
-@media screen and (min-width: 480px) and (max-width: 767px) {
-	html body.p-profiles-show .cc-favourites .c-column:not(#u),
-	html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 7):not(#u),
-	html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 9):not(#u) {
-		flex: 0 0 calc((100% - 20px) / 3);
-		width: calc((100% - 20px) / 3);
-		max-width: calc((100% - 20px) / 3);
-	}
-}
 /* планшет: 4 в ряд */
 @media screen and (min-width: 768px) and (max-width: 1023px) {
 	html body.p-profiles-show .cc-favourites .c-column:not(#u),
@@ -241,10 +221,10 @@ html body.p-profiles-show .cc-favourites .c-column:nth-child(n + 9):not(#u) {
 		max-width: calc((100% - 42px) / 8);
 	}
 }
-/* v2.2.7: на планшете и телефоне не растягиваем карточки шире 160px — это родная
+/* v2.2.7: на планшете не растягиваем карточки шире 160px — это родная
    ширина preview 160×226 (на 2x сайт отдаёт preview_2x 320×452). Иначе на 1x
    картинка увеличивалась бы и мылилась. */
-@media screen and (max-width: 1023px) {
+@media screen and (min-width: 768px) and (max-width: 1023px) {
 	html body.p-profiles-show .cc-favourites .c-column:not(#u) {
 		max-width: 160px;
 	}
@@ -473,4 +453,27 @@ html body.p-profiles-show .cc-favourites .c-column .image-cutter img:not(#u) {
    строки (100cqw) считается по content-box, поэтому анимация сама учитывает отступ. */
 .p-profiles .profile-head .c-history .entry .title {
 	padding-right: 10px;
+}
+
+/* Телефон: «Избранное» листается одним рядом. Край следующей обложки
+   подсказывает, что ряд продолжается. Короткий ряд остаётся по центру. */
+@media screen and (max-width: 767px) {
+	html body.p-profiles-show .cc-favourites:not(#u) {
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+		justify-content: safe center;
+		gap: 4px;
+		overflow-x: auto;
+		overflow-y: hidden;
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+		padding-block: 6px;
+	}
+	html body.p-profiles-show .cc-favourites::after {
+		content: none;
+	}
+	html body.p-profiles-show .cc-favourites .c-column:not(#u) {
+		flex: 0 0 clamp(110px, 36%, 148px);
+		scroll-snap-align: start;
+	}
 }
