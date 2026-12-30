@@ -304,5 +304,16 @@
 }
 
 @keyframes sg-list-in {
-    from { opacity: var(--sg-list-start, .62); }
+    from {
+        opacity: var(--sg-list-start, 0);
+        translate: 0 calc((1 - var(--sg-list-start, 0)) * 10px);
+    }
+}
+
+@keyframes sg-list-ready {
+    from, to {
+        visibility: var(--sg-list-visibility, hidden);
+        max-height: var(--sg-list-limit, none);
+        overflow: clip;
+    }
 }

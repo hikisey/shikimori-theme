@@ -1,5 +1,56 @@
-/* shiki glass v2.4.1 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.4.2 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p4: ""; }
+
+.p-year_reviews .b-year_review .b-yr_rated-meta {
+	color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_rated-meta a {
+	color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_opinion.is-positive,
+.p-year_reviews .b-year_review .b-yr_stat.is-up {
+	background: rgba(var(--very-high-rating), .18);
+	color: rgb(var(--very-high-rating));
+}
+
+.p-year_reviews .b-year_review .b-yr_opinion.is-neutral {
+	background: var(--yr-line);
+	color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_opinion.is-negative,
+.p-year_reviews .b-year_review .b-yr_stat.is-down {
+	background: rgba(var(--small-rating), .16);
+	color: rgb(var(--small-rating));
+}
+
+.p-year_reviews .b-year_review .b-yr_stat.is-comments {
+	background: rgba(var(--accent), .14);
+	color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_watched-main,
+.p-year_reviews .b-year_review .b-yr_overview-total,
+.p-year_reviews .b-year_review .b-yr_user-total {
+	background: var(--yr-grad);
+}
+
+.p-year_reviews .b-year_review .b-yr_watched-value,
+.p-year_reviews .b-year_review .b-yr_user-fact-value {
+	color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_watched-caption {
+	color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_gaps-legend,
+.p-year_reviews .b-year_review .b-yr_eras-hint,
+.p-year_reviews .b-year_review .b-yr_eras-site {
+	color: rgba(var(--text-2), 1);
+}
 
 .p-year_reviews .b-year_review .b-yr_gap-diff,
 .p-year_reviews .b-year_review .b-yr_eras-percent {
@@ -1835,7 +1886,7 @@ div.Ssylki-anime:hover .Text-2 {
 
 :root {
 	--theme-name: "shiki glass";
-	--theme-version: "2.4.1";
+	--theme-version: "2.4.2";
 }
 
 .l-footer:before {

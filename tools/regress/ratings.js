@@ -50,6 +50,30 @@ async function check(browser, domain, width) {
           lines[lines.length - 1].getBoundingClientRect().bottom;
       });
       assert.ok(gap >= 0, `Кнопки перекрывают оценки на ${-gap}px`);
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      const pie = page.locator('.b-scores_stats-view.is-pie');
+      await pie.click();
+      await page.locator('.b-scores_stats-pie .donut svg').waitFor();
+      await pie.evaluate(el => Promise.all(el.closest('.b-scores_stats')
+        .getAnimations({ subtree: true }).filter(a => a.effect.getTiming().iterations !== Infinity)
+        .map(a => a.finished.catch(() => {}))));
+      const box = await pie.boundingBox();
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.waitForTimeout(120);
+      assert.ok((await pie.boundingBox()).width < box.width);
+      await page.mouse.up();
+      const widths = await pie.evaluate(async el => {
+        const samples = [], start = performance.now();
+        do {
+          await new Promise(requestAnimationFrame);
+          samples.push(el.getBoundingClientRect().width);
+        } while (performance.now() - start < 360);
+        return samples;
+      });
+      assert.ok(widths.every((w, i) => w <= box.width + .01 && (!i || w >= widths[i - 1] - .01)));
+      assert.deepEqual(await pie.boundingBox(), box);
+      assert.equal(await pie.getAttribute('aria-pressed'), 'true');
     }
     console.log(`.${domain} ${width}: ok`);
   } finally {

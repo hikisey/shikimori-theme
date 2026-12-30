@@ -850,6 +850,10 @@ a.b-db_entry-variant-list_item .b-link.b-link:hover {
 }
 
 @media (hover: hover) and (pointer: fine) {
+	/* Штатное затемнение превью просвечивает цветом подложки темы. */
+	.p-db_entries-show .c-videos .b-video:hover .video-link img {
+		opacity: 1;
+	}
 	/* v1.2.22: кадр не сдвигается вверх, а чуть растёт от нижнего края — нижняя кромка стоит
 	   на месте, и курсор у неё больше не выпадает из кадра (раньше наведение мигало) */
 	.p-db_entries-show .cc.m0 > .c-screenshots > :is(.cc, .b-scroll) > .c-screenshot:hover,

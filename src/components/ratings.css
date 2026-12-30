@@ -19,7 +19,7 @@
    - кнопки вида: активная подложка — скользящая капсула ::before (позиция по :has()
 	 у nth-child); блок .b-scores_stats — сетка, у которой высота строки графика
 	 учитывает все строки оценок (на разных страницах их разное число).
-	 Минимум для круга 130px, для возраста и пола 100px. Под столбиками нет пустого
+	 Для круга 130px, для возраста и пола 100px. Под столбиками нет пустого
 	 запаса, а кнопки вида опускаются/поднимаются вслед за диаграммой;
    - содержимое (столбики, кольцо, легенда, карточки сравнения) появляется с лёгким
 	 сдвигом/ростом; :not(.is-loading) перезапускает анимации после каждой загрузки;
@@ -65,13 +65,38 @@
 	outline: 2px solid rgba(var(--accent),.75);
 	outline-offset: 2px;
 }
+/* Сайт меняет display графиков. Сохраняем те же дорожки сетки во всех
+   режимах, включая строку переключателя возраста. Строка оценки: 16px + 1px. */
 .b-scores_stats {
-	--h: 0px;
+	--h: auto;
+	--sg-unknown: 0px;
 	display: grid;
-	grid: auto auto auto minmax(var(--h),max-content) auto/minmax(0,1fr);
+	grid: auto auto auto var(--sg-chart,var(--h)) var(--sg-unknown) auto/minmax(0,1fr);
 }
-.b-scores_stats:has(.is-pie.is-active) { --h: 130px; }
-.b-scores_stats:has(:is(.is-age,.is-sex).is-active) { --h: 100px; }
+.b-scores_stats:has(#rates_scores_stats > .line:last-child:nth-child(1)) { --h: 17px; }
+.b-scores_stats:has(#rates_scores_stats > .line:last-child:nth-child(2)) { --h: 34px; }
+.b-scores_stats:has(#rates_scores_stats > .line:last-child:nth-child(3)) { --h: 51px; }
+.b-scores_stats:has(#rates_scores_stats > .line:last-child:nth-child(4)) { --h: 68px; }
+.b-scores_stats:has(#rates_scores_stats > .line:last-child:nth-child(5)) { --h: 85px; }
+.b-scores_stats:has(#rates_scores_stats > .line:last-child:nth-child(6)) { --h: 102px; }
+.b-scores_stats:has(#rates_scores_stats > .line:last-child:nth-child(7)) { --h: 119px; }
+.b-scores_stats:has(#rates_scores_stats > .line:last-child:nth-child(8)) { --h: 136px; }
+.b-scores_stats:has(#rates_scores_stats > .line:last-child:nth-child(9)) { --h: 153px; }
+.b-scores_stats:has(#rates_scores_stats > .line:last-child:nth-child(10)) { --h: 170px; }
+.b-scores_stats > :is(#rates_scores_stats,.b-scores_stats-pie) { grid-area: 4 / 1; }
+.b-scores_stats > .b-scores_stats-unknown { grid-area: 5 / 1; }
+.b-scores_stats > .b-scores_stats-views { grid-area: 6 / 1; }
+/* Метка .is-visible приходит после ответа сервера. Место под переключатель
+   выделяем вместе с графиком, чтобы панель не ехала в два приёма. */
+.b-scores_stats:has(.is-age.is-active) { --sg-unknown: 32px; }
+/* В узком сайдбаре подпись переключателя занимает две строки. */
+@media screen and (min-width: 768px) and (max-width: 900px),
+       screen and (min-width: 1024px) and (max-width: 1160px),
+       screen and (max-width: 320px) {
+	.b-scores_stats:has(.is-age.is-active) { --sg-unknown: 44px; }
+}
+.b-scores_stats:has(.is-pie.is-active) { --sg-chart: 130px; }
+.b-scores_stats:has(:is(.is-age,.is-sex).is-active) { --sg-chart: 100px; }
 .b-scores_stats :is(.b-scores_stats-tool,.b-scores_stats-view){
 	color:rgb(var(--text-2));
 	transition:background-color var(--ease-fast),color var(--ease-fast),box-shadow var(--ease-fast),scale var(--press-d,.32s) var(--press-e,cubic-bezier(.34,1.56,.64,1));
@@ -263,7 +288,11 @@
 	filter: none!important;
 	box-shadow: var(--sp,none)!important;
 }
-.b-scores_stats :is(.b-scores_stats-tool,.b-scores_stats-view.is-active):active { --sp: inset 0 0 0 1px rgba(var(--accent),.55); }
+.b-scores_stats .b-scores_stats-tool:active { --sp: inset 0 0 0 1px rgba(var(--accent),.55); }
+/* На повторном нажатии сохраняем подсветку капсулы. */
+.b-scores_stats .b-scores_stats-view.is-active:active {
+	background: rgba(var(--accent),.18)!important;
+}
 .b-scores_filter .chip:active { --sp: inset 0 0 0 1px var(--plate-line); }
 .b-scores_filter .segmented button+button:active { --sp: inset 1px 0 var(--plate-line); }
 @media (prefers-reduced-motion: no-preference) {
@@ -272,7 +301,11 @@
 		transition: none!important;
 	}
 	.b-scores_stats {
-		transition: grid-template-rows .3s var(--ease-out);
+		transition: grid-template-rows .34s cubic-bezier(.35,0,.25,1);
+	}
+	.b-scores_stats > :is(#rates_scores_stats,.b-scores_stats-pie,.b-scores_stats-unknown) {
+		min-height: 0;
+		overflow: clip;
 	}
 	.b-scores_stats .b-scores_stats-popover {
 		transition: height .32s var(--ease-out),margin .32s;
@@ -281,7 +314,11 @@
 		animation: sg-rise .28s var(--ease-out) backwards;
 	}
 	.b-scores_stats .b-scores_stats-views::before {
-		transition: translate .36s cubic-bezier(.34,1.56,.64,1);
+		transition: translate .36s var(--ease-out);
+	}
+	.b-scores_stats .b-scores_stats-view {
+		--press-d: .24s;
+		--press-e: var(--sg-press-ease);
 	}
 	.b-scores_stats :is(.b-scores_stats-tool,.b-scores_stats-view):active {
 		--press-d: .08s;

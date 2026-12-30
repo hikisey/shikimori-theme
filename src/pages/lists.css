@@ -888,25 +888,52 @@ tr.user_rate.selectable.editable:after {
         transition-duration: .1s, .25s, .25s, .25s, .25s;
     }
 }
-/* Turbolinks может вывести список из кеша, затем заменить тем же списком.
-   На живущем между переходами html ненадолго сохраняем отметку о превью.
-   У свежей копии начальная прозрачность остаётся 1 до конца анимации. */
-@media (prefers-reduced-motion: no-preference) {
+/* Сервер присылает развёрнутую таблицу. Даём сайту восстановить состояние
+   групп до первого показа. Кеш уже готов, его показываем сразу. */
+@media screen {
     #user_rates_index[data-faye_url*=".rip"] .l-content > :is(.list-groups, .b-nothing_here) {
-        animation: sg-list-in .24s ease-out;
+        animation: sg-list-ready .08s;
     }
-    html[data-turbolinks-preview] #user_rates_index[data-faye_url*=".rip"] .l-content > :is(.list-groups, .b-nothing_here) {
-        --sg-list-start: .62;
+    html[data-turbolinks-preview] #user_rates_index[data-faye_url*=".rip"] .l-content {
+        --sg-list-start: 0;
+        --sg-list-visibility: visible;
+        --sg-list-limit: none;
     }
-    @supports (transition: display 0s allow-discrete) {
+    #user_rates_index[data-faye_url*=".rip"] .list-groups:has(> header:only-of-type .collapse.triggered) {
+        --sg-list-visibility: visible;
+        --sg-list-limit: none;
+    }
+    /* html переживает замену body. Свежая копия не повторяет вход, а при
+       свёрнутом превью не показывает строки до восстановления .triggered. */
+    @supports (transition: --sg-list-start 0s allow-discrete) {
         html:has(> #user_rates_index[data-faye_url*=".rip"]) {
-            --sg-list-start: .62;
-            transition: --sg-list-start 0s .26s allow-discrete;
+            --sg-list-start: 0;
+            --sg-list-visibility: hidden;
+            --sg-list-limit: none;
+            transition: --sg-list-start 0s .5s allow-discrete,
+                        --sg-list-visibility 0s .1s allow-discrete,
+                        --sg-list-limit 0s .1s allow-discrete;
         }
         html[data-turbolinks-preview]:has(> #user_rates_index[data-faye_url*=".rip"]) {
             --sg-list-start: 1;
+            --sg-list-visibility: visible;
             transition: none;
         }
+        html[data-turbolinks-preview]:has(> #user_rates_index[data-faye_url*=".rip"] .list-groups > header:only-of-type .collapse.triggered) {
+            --sg-list-visibility: hidden;
+            --sg-list-limit: var(--sg-fold-height, 154px);
+        }
+    }
+}
+@media screen and (max-width: 767px) {
+    html:has(> #user_rates_index[data-faye_url*=".rip"]) { --sg-fold-height: 164px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    #user_rates_index[data-faye_url*=".rip"] .l-content > :is(.list-groups, .b-nothing_here) {
+        animation: sg-list-ready .08s, sg-list-in .38s var(--ease-out) .08s backwards;
+    }
+    html[data-turbolinks-preview] #user_rates_index[data-faye_url*=".rip"] .l-content > :is(.list-groups, .b-nothing_here) {
+        animation-delay: 0s, 0s;
     }
 }
 @media screen and (min-width: 768px) {
