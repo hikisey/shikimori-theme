@@ -1,4 +1,4 @@
-/* shiki glass v2.4.6 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.4.7 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p2: ""; }
 
 @media screen and (max-width: 1023px) {
@@ -4641,7 +4641,7 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 	.p-db_entries-show .c-image .b-subposter-action[data-text]::after {
 		content: attr(data-text);
 		position: absolute;
-		inset: calc(100% + 3px) 0 auto;
+		inset: calc(100% + 6px) 0 auto;
 		box-sizing: border-box;
 		padding: 4px;
 		background: var(--drop-bg);

@@ -270,7 +270,17 @@
     transition: transform var(--card-zoom-time) var(--sg-zoom-ease) !important;
 }
 
+/* Стрелка под иконкой, указывает на подпись из pages/anime. */
+@media (hover: hover) and (pointer: fine) and (min-width: 481px) {
+    .p-db_entries-show .c-image .b-subposter-action:is(:hover, :focus-visible)[data-text]::before {
+        pointer-events: none;
+        padding-bottom: 7px;
+        background: conic-gradient(from 135deg at 50% 0, var(--drop-bg) 90deg, transparent 0) center bottom / 12px 6px no-repeat;
+    }
+}
+
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .list-posters .user_rate:hover .cover img,
     .b-catalog_entry:hover .cover img,
     .b-catalog_entry:hover .cover .image {
         transform: var(--card-zoom);
@@ -295,6 +305,7 @@
         --sg-zoom-layer: auto;
         will-change: var(--sg-zoom-layer);
     }
+    .list-posters .user_rate:hover .image-cutter img:not(#u),
     .b-catalog_entry:hover .cover .image-cutter img:not(#u) {
         --sg-zoom-layer: transform;
     }

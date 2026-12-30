@@ -71,6 +71,8 @@
         min-width: 0 !important;
         width: anchor-size(width) !important;
         max-width: none !important;
+        /* От начала меню до середины видео: 4px зазора + 200px. */
+        max-height: min(204px, 100%) !important;
         margin: 6px 0 0 0 !important;
         padding: 6px !important;
         border-radius: 12px !important;
