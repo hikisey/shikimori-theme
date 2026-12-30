@@ -1,4 +1,4 @@
-/* shiki glass v2.4.4 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.4.5 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p3: ""; }
 
 @media screen and (min-width: 736px) and (max-width: 880px) {
@@ -2016,13 +2016,13 @@ tr.user_rate.selectable.editable:after {
 	border-radius: var(--field-radius);
 	color: rgb(var(--accent));
 }
-#user_rates_index[data-faye_url*=".rip"] .l-content:has(> .mylist a[href*="/list/anime"]) {
+#user_rates_index .l-content:has(> .mylist a[href*="/list/anime"]) {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	align-content: start;
 	min-width: 0;
 }
-#user_rates_index[data-faye_url*=".rip"] .mylist:has(a[href*="/list/anime"]) {
+#user_rates_index .mylist:has(a[href*="/list/anime"]) {
 	grid-row: 2;
 	display: flex;
 	flex-wrap: wrap;
@@ -2034,7 +2034,7 @@ tr.user_rate.selectable.editable:after {
 	margin: 10px 0 0 !important;
 	padding: 0;
 }
-#user_rates_index[data-faye_url*=".rip"] .mylist a[href*="/list/anime"] {
+#user_rates_index .mylist a[href*="/list/anime"] {
 	display: flex;
 	flex: 1 1 105px;
 	flex-direction: column-reverse;
@@ -2048,34 +2048,34 @@ tr.user_rate.selectable.editable:after {
 	font-size: 11px;
 	line-height: 1.4;
 	color: rgb(var(--text-2)) !important;
-	background: var(--plate-bg);
+	background: var(--plate-bg) !important;
 	border: 1px solid var(--plate-line);
 	border-radius: var(--plate-radius);
 	text-decoration: none !important;
 	transition: background-color var(--ease-fast), border-color var(--ease-fast);
 }
-#user_rates_index[data-faye_url*=".rip"] .mylist a[href*="/list/anime"] span {
+#user_rates_index .mylist a[href*="/list/anime"] span {
 	font-size: 16px;
 	font-weight: 700;
 	color: rgb(var(--text-strong));
 	font-variant-numeric: tabular-nums;
 }
-#user_rates_index[data-faye_url*=".rip"] .mylist a[href*="/list/anime"].selected {
+#user_rates_index .mylist a[href*="/list/anime"].selected {
 	background: var(--opt-hover) !important;
 	border-color: var(--field-open-border) !important;
 	color: rgb(var(--text-strong)) !important;
 }
-#user_rates_index[data-faye_url*=".rip"] .mylist a[href*="/list/anime"].selected span {
+#user_rates_index .mylist a[href*="/list/anime"].selected span {
 	color: rgb(var(--accent));
 }
-#user_rates_index[data-faye_url*=".rip"] .mylist:has(a[href*="/list/anime"]) ~ .subheadline,
-#user_rates_index[data-faye_url*=".rip"] .mylist:has(a[href*="/list/anime"]) + .subheadline-buttons {
+#user_rates_index .mylist:has(a[href*="/list/anime"]) ~ .subheadline,
+#user_rates_index .mylist:has(a[href*="/list/anime"]) + .subheadline-buttons {
 	grid-area: 1 / 1;
 	margin: 0 !important;
 	height: 38px !important;
 	align-items: center;
 }
-#user_rates_index[data-faye_url*=".rip"] .mylist:has(a[href*="/list/anime"]) + .subheadline-buttons {
+#user_rates_index .mylist:has(a[href*="/list/anime"]) + .subheadline-buttons {
 	display: flex;
 	position: relative;
 	inset: auto;
@@ -2083,15 +2083,119 @@ tr.user_rate.selectable.editable:after {
 	padding: 0 6px !important;
 	z-index: 2;
 }
-#user_rates_index[data-faye_url*=".rip"] .mylist:has(a[href*="/list/anime"]) ~ .list-groups header {
+#user_rates_index .list-groups header {
 	position: relative;
 }
-#user_rates_index[data-faye_url*=".rip"] .mylist:has(a[href*="/list/anime"]) ~ .list-groups .collapse {
+#user_rates_index .list-groups header .collapse {
 	top: 0;
 	right: 6px;
 	padding: 0;
 	margin: 0 !important;
 	z-index: 2;
+}
+@media screen {
+	#user_rates_index .list-groups .collapse.triggered + .subheadline {
+		background: rgba(var(--accent), .12);
+		box-shadow: inset 3px 0 rgb(var(--accent));
+	}
+	#user_rates_index .list-groups header > .collapsed.tiny {
+		display: none !important;
+	}
+	#user_rates_index .list-groups > .b-postloader.collapsed {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 38px;
+		box-sizing: border-box;
+		padding: 4px 10px;
+		font-size: 0;
+		background: rgba(var(--accent), .07);
+		border: 1px solid rgba(var(--accent), .2);
+		border-radius: var(--field-radius);
+		color: rgb(var(--accent));
+	}
+	#user_rates_index .list-groups > .b-postloader.collapsed .next,
+    #user_rates_index .list-groups > .b-postloader.collapsed .prev {
+		position: static;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 92px;
+		height: 28px;
+		padding: 0 14px;
+		box-sizing: border-box;
+		border-radius: var(--field-radius);
+		background: rgba(var(--accent), .11);
+		box-shadow: inset 0 0 0 1px rgba(var(--accent), .22);
+		color: rgb(var(--accent));
+		font-size: 12px;
+		line-height: 1;
+		text-decoration: none;
+	}
+	#user_rates_index .list-groups > .summary.list {
+		padding: 7px 12px;
+		background: var(--plate-bg);
+		border-radius: var(--field-radius);
+		color: rgb(var(--text-2));
+		font-family: inherit;
+		line-height: 1.8;
+		font-variant-numeric: tabular-nums;
+	}
+	#user_rates_index .summary.list .stat-value {
+		color: rgb(var(--accent));
+		font-family: inherit;
+	}
+	#user_rates_index .list-groups .collapse .action {
+		display: flex;
+		align-items: center;
+		gap: 9px;
+		height: 28px;
+		padding: 0 11px;
+		border-radius: var(--field-radius);
+		background: rgba(var(--accent), .11);
+		box-shadow: inset 0 0 0 1px rgba(var(--accent), .22);
+		white-space: nowrap;
+	}
+	#user_rates_index .list-groups .collapse .action::after {
+		content: "";
+		display: block;
+		width: 6px;
+		height: 6px;
+		padding: 0;
+		border: solid currentColor;
+		border-width: 0 1.5px 1.5px 0;
+		transform: translateY(1px) rotate(225deg);
+	}
+	#user_rates_index .list-groups .collapse.triggered .action::after {
+		transform: translateY(-1px) rotate(45deg);
+	}
+}
+@media (hover: hover) and (pointer: fine) {
+	#user_rates_index .list-groups .collapse .action:hover {
+		background: rgba(var(--accent), .23);
+		color: rgb(var(--text-strong));
+		text-decoration: none;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	#user_rates_index .list-groups .collapse .action {
+		transition: background-color var(--ease-fast), color var(--ease-fast), transform .24s var(--sg-press-ease);
+	}
+	#user_rates_index .list-groups .collapse .action:active {
+		transform: var(--sg-press);
+		transition-duration: .1s;
+	}
+	#user_rates_index .list-groups .collapse .action::after {
+		transition: transform .3s ease-in-out;
+	}
+}
+@media screen and (max-width: 767px) {
+	#user_rates_index .list-groups .collapse .action {
+		height: 24px;
+		font-size: 11px;
+		gap: 6px;
+		padding: 0 7px;
+	}
 }
 #user_rates_index[data-faye_url*=".rip"] .list-lines:has([data-order="episodes"]) {
 	width: 100%;
@@ -2148,15 +2252,15 @@ tr.user_rate.selectable.editable:after {
 	color: rgb(var(--accent));
 }
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
-	#user_rates_index[data-faye_url*=".rip"] .mylist a[href*="/list/anime"]:hover,
-    #user_rates_index[data-faye_url*=".rip"] .list-lines:has([data-order="episodes"]) .user_rate:hover,
+	#user_rates_index[data-faye_url*=".rip"] .list-lines:has([data-order="episodes"]) .user_rate:hover,
     #user_rates_index[data-faye_url*=".rip"] .list-lines .order-control:hover {
 		background-color: var(--opt-hover);
 		border-color: var(--field-filled-border);
 	}
 }
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
-	#user_rates_index[data-faye_url*=".rip"] .mylist a[href*="/list/anime"]:hover:not(.selected) {
+	#user_rates_index .mylist a[href*="/list/anime"]:hover:not(.selected) {
+		background: var(--opt-hover) !important;
 		border-color: rgba(var(--accent), .5);
 		box-shadow: inset 0 0 0 1px rgba(var(--accent), .5), var(--plate-shadow-soft);
 	}
@@ -2270,23 +2374,30 @@ tr.user_rate.selectable.editable:after {
 	}
 }
 @media screen and (max-width: 1199px) {
-	#user_rates_index[data-faye_url*=".rip"] .mylist a[href*="/list/anime"] {
+	#user_rates_index .mylist a[href*="/list/anime"] {
 		flex-basis: calc(25% - 6px);
 		flex-direction: row;
 		min-height: 36px;
 	}
-	#user_rates_index[data-faye_url*=".rip"] .mylist a[href*="/list/anime"] span {
+	#user_rates_index .mylist a[href*="/list/anime"] span {
 		font-size: 12px;
 		color: rgb(var(--accent));
 	}
 }
 @media screen and (max-width: 767px) {
-	#user_rates_index[data-faye_url*=".rip"] .mylist a[href*="/list/anime"] {
+	#user_rates_index .mylist a[href*="/list/anime"] {
 		flex-basis: calc(50% - 4px);
 		justify-content: space-between;
+		min-height: 42px;
 		padding: 7px 9px;
+		border-color: rgba(var(--accent), .28);
 	}
-	#user_rates_index[data-faye_url*=".rip"] .mylist:has(a[href*="/list/anime"]) ~ .b-collection_search {
+	#user_rates_index .mylist a[href*="/list/anime"] span {
+		background: rgba(var(--accent), .14);
+		padding: 3px 6px;
+		border-radius: 6px;
+	}
+	#user_rates_index .mylist:has(a[href*="/list/anime"]) ~ .b-collection_search {
 		margin: 10px 0 !important;
 		padding: 0 !important;
 		height: auto;
@@ -2314,7 +2425,11 @@ tr.user_rate.selectable.editable:after {
 	}
 }
 @media screen and (max-width: 359px) {
-	#user_rates_index[data-faye_url*=".rip"] .mylist a[href*="/list/anime"] {
+	#user_rates_index .list-groups header .collapse + .subheadline {
+		font-size: 12px;
+		padding-left: 9px;
+	}
+	#user_rates_index .mylist a[href*="/list/anime"] {
 		padding-inline: 5px;
 		font-size: 10px;
 	}
@@ -5139,104 +5254,4 @@ html body .fc-user-sections .devise:not(#u) {
 .p-year_reviews .b-year_review .b-yr_hero-lead {
 	color: rgba(var(--text-2), 1);
 	text-shadow: none;
-}
-
-.p-year_reviews .b-year_review .b-yr_hero-number {
-	background-image: linear-gradient(180deg, rgb(var(--accent)) 0%, var(--accent-dim) 100%);
-}
-
-.p-year_reviews .b-year_review .b-yr_hero-nav {
-	border-color: var(--yr-line);
-	background: var(--yr-panel);
-	color: rgb(var(--accent));
-}
-
-.p-year_reviews .b-year_review .b-yr_hero-nav.is-disabled {
-	color: rgba(var(--text-3), .85);
-}
-
-.p-year_reviews .b-year_review a.b-yr_night-credits {
-	color: rgba(var(--glass), .72);
-}
-
-.p-year_reviews .b-year_review .b-yr_hero-control {
-	border-color: var(--yr-line);
-	background: var(--yr-panel);
-	color: rgba(var(--text), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_hero-error {
-	background: var(--glass-deep);
-	color: rgb(var(--small-rating));
-}
-
-.p-year_reviews .b-year_review .b-yr_section-head,
-.p-year_reviews .b-year_review .b-yr_computing {
-	border-top-color: rgba(var(--accent), .65);
-}
-
-.p-year_reviews .b-year_review .b-yr_section-index {
-	color: rgb(var(--accent));
-}
-
-.p-year_reviews .b-year_review .b-yr_section-title,
-.p-year_reviews .b-year_review .b-yr_block-title,
-.p-year_reviews .b-year_review .b-yr_share-title,
-.p-year_reviews .b-year_review .b-yr_computing-title {
-	color: rgba(var(--text-strong), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_section-hint,
-.p-year_reviews .b-year_review .b-yr_block-hint {
-	color: rgba(var(--text-2), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_nothing,
-.p-year_reviews .b-year_review .b-yr_computing-hint {
-	color: rgba(var(--text-3), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_tile {
-	background: var(--yr-panel);
-	box-shadow: inset 0 0 0 1px var(--yr-line), var(--plate-shadow-soft);
-}
-
-.p-year_reviews .b-year_review .b-yr_tile.is-active {
-	box-shadow: inset 0 0 0 1px rgba(var(--accent), .75), 0 6px 20px -10px rgba(var(--accent), .65);
-}
-
-.p-year_reviews .b-year_review .b-yr_tile:focus-visible {
-	box-shadow: 0 0 0 3px rgba(var(--accent), .35);
-}
-
-.p-year_reviews .b-year_review .b-yr_tile-label {
-	color: rgba(var(--text-2), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_tile.is-active .b-yr_tile-label {
-	color: rgb(var(--accent));
-}
-
-.p-year_reviews .b-year_review .b-yr_tile-count {
-	color: rgba(var(--text-strong), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_tile-spark {
-	display: none;
-}
-
-.p-year_reviews .b-year_review .b-yr_panel,
-.p-year_reviews .b-year_review .b-yr_gaps-columns,
-.p-year_reviews .b-year_review .b-yr_watched-fact,
-.p-year_reviews .b-year_review .b-yr_user-fact,
-.p-year_reviews .b-year_review .b-yr_user-compared,
-.p-year_reviews .b-year_review .b-yr_compare-row,
-.p-year_reviews .b-year_review .b-yr_taste-card,
-.p-year_reviews .b-year_review .b-yr_best-card {
-	background: var(--yr-panel);
-}
-
-.p-year_reviews .b-year_review .b-yr_panel,
-.p-year_reviews .b-year_review .b-yr_gaps-columns {
-	box-shadow: inset 0 0 0 1px var(--yr-line), var(--plate-shadow-soft);
 }

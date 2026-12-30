@@ -370,7 +370,7 @@ td {
     content: '\f123';
 }
 
-a[href*="?order="]:after {
+a[href*="?order="]:not(:where(.b-postloader a)):after {
     content: '\f0dc'!important;
     font-size: 15px;
 }

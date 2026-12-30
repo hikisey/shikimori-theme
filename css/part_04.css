@@ -1,5 +1,105 @@
-/* shiki glass v2.4.4 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.4.5 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p4: ""; }
+
+.p-year_reviews .b-year_review .b-yr_hero-number {
+	background-image: linear-gradient(180deg, rgb(var(--accent)) 0%, var(--accent-dim) 100%);
+}
+
+.p-year_reviews .b-year_review .b-yr_hero-nav {
+	border-color: var(--yr-line);
+	background: var(--yr-panel);
+	color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_hero-nav.is-disabled {
+	color: rgba(var(--text-3), .85);
+}
+
+.p-year_reviews .b-year_review a.b-yr_night-credits {
+	color: rgba(var(--glass), .72);
+}
+
+.p-year_reviews .b-year_review .b-yr_hero-control {
+	border-color: var(--yr-line);
+	background: var(--yr-panel);
+	color: rgba(var(--text), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_hero-error {
+	background: var(--glass-deep);
+	color: rgb(var(--small-rating));
+}
+
+.p-year_reviews .b-year_review .b-yr_section-head,
+.p-year_reviews .b-year_review .b-yr_computing {
+	border-top-color: rgba(var(--accent), .65);
+}
+
+.p-year_reviews .b-year_review .b-yr_section-index {
+	color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_section-title,
+.p-year_reviews .b-year_review .b-yr_block-title,
+.p-year_reviews .b-year_review .b-yr_share-title,
+.p-year_reviews .b-year_review .b-yr_computing-title {
+	color: rgba(var(--text-strong), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_section-hint,
+.p-year_reviews .b-year_review .b-yr_block-hint {
+	color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_nothing,
+.p-year_reviews .b-year_review .b-yr_computing-hint {
+	color: rgba(var(--text-3), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile {
+	background: var(--yr-panel);
+	box-shadow: inset 0 0 0 1px var(--yr-line), var(--plate-shadow-soft);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile.is-active {
+	box-shadow: inset 0 0 0 1px rgba(var(--accent), .75), 0 6px 20px -10px rgba(var(--accent), .65);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile:focus-visible {
+	box-shadow: 0 0 0 3px rgba(var(--accent), .35);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile-label {
+	color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile.is-active .b-yr_tile-label {
+	color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_tile-count {
+	color: rgba(var(--text-strong), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_tile-spark {
+	display: none;
+}
+
+.p-year_reviews .b-year_review .b-yr_panel,
+.p-year_reviews .b-year_review .b-yr_gaps-columns,
+.p-year_reviews .b-year_review .b-yr_watched-fact,
+.p-year_reviews .b-year_review .b-yr_user-fact,
+.p-year_reviews .b-year_review .b-yr_user-compared,
+.p-year_reviews .b-year_review .b-yr_compare-row,
+.p-year_reviews .b-year_review .b-yr_taste-card,
+.p-year_reviews .b-year_review .b-yr_best-card {
+	background: var(--yr-panel);
+}
+
+.p-year_reviews .b-year_review .b-yr_panel,
+.p-year_reviews .b-year_review .b-yr_gaps-columns {
+	box-shadow: inset 0 0 0 1px var(--yr-line), var(--plate-shadow-soft);
+}
 
 .p-year_reviews .b-year_review .b-yr_section.is-finale {
 	background: radial-gradient(120% 140% at 50% 100%, rgba(var(--accent), .16) 0%, transparent 60%), var(--yr-panel);
@@ -1943,7 +2043,7 @@ div.Ssylki-anime:hover .Text-2 {
 
 :root {
 	--theme-name: "shiki glass";
-	--theme-version: "2.4.4";
+	--theme-version: "2.4.5";
 }
 
 .l-footer:before {
