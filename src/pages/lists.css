@@ -711,13 +711,13 @@ tr.user_rate.selectable.editable:after {
 
 /* .rip: заголовок и переключатели делят строку. Фильтры и поиск ниже,
    число строк фильтров не влияет на положение переключателей. */
-#user_rates_index[data-faye_url*=".rip"] header.head h1:has(a.misc[href*="/list/manga"]) {
+#user_rates_index header.head h1:has(a.misc[href*="/list/"]) {
     display: flex;
     flex-flow: row wrap;
     align-items: center;
     gap: 8px;
 }
-#user_rates_index[data-faye_url*=".rip"] header.head h1 a.misc[href*="/list/manga"] {
+#user_rates_index header.head h1 a.misc[href*="/list/"] {
     display: inline-flex !important;
     flex: none !important;
     align-items: center;
@@ -730,13 +730,35 @@ tr.user_rate.selectable.editable:after {
     border-radius: var(--field-radius);
     color: rgb(var(--accent));
 }
-#user_rates_index .l-content:has(> .mylist a[href*="/list/anime"]) {
+/* Переход между списками и подгрузка следующей страницы. */
+#user_rates_index h1 .misc {
+    box-shadow: inset 0 0 0 1px transparent, var(--plate-shadow) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+    #user_rates_index :is(h1 .misc, .b-postloader a):hover {
+        background-color: rgba(var(--accent), .24) !important;
+        color: rgb(var(--text-strong)) !important;
+        box-shadow: inset 0 0 0 1px rgba(var(--accent), .52), 0 4px 16px rgba(var(--accent), .18) !important;
+        text-decoration: none;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    #user_rates_index :is(h1 .misc, .b-postloader a) {
+        transition: background-color .32s ease-in-out, box-shadow .32s ease-in-out,
+                    color .32s ease-in-out, transform .22s ease-out;
+    }
+    #user_rates_index :is(h1 .misc, .b-postloader a):active {
+        transform: scale(.98);
+        transition-duration: .32s, .32s, .32s, .12s;
+    }
+}
+#user_rates_index .l-content:has(> .mylist) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
     min-width: 0;
 }
-#user_rates_index .mylist:has(a[href*="/list/anime"]) {
+#user_rates_index .mylist {
     grid-row: 2;
     display: flex;
     flex-wrap: wrap;
@@ -748,7 +770,7 @@ tr.user_rate.selectable.editable:after {
     margin: 10px 0 0 !important;
     padding: 0;
 }
-#user_rates_index .mylist a[href*="/list/anime"] {
+#user_rates_index .mylist a[data-id] {
     display: flex;
     flex: 1 1 105px;
     flex-direction: column-reverse;
@@ -768,29 +790,29 @@ tr.user_rate.selectable.editable:after {
     text-decoration: none !important;
     transition: background-color var(--ease-fast), border-color var(--ease-fast);
 }
-#user_rates_index .mylist a[href*="/list/anime"] span {
+#user_rates_index .mylist a[data-id] span {
     font-size: 16px;
     font-weight: 700;
     color: rgb(var(--text-strong));
     font-variant-numeric: tabular-nums;
 }
-#user_rates_index .mylist a[href*="/list/anime"].selected {
+#user_rates_index .mylist a[data-id].selected {
     /* Общий стиль ссылок сбрасывает фон с !important. */
     background: var(--opt-hover) !important;
     border-color: var(--field-open-border) !important;
     color: rgb(var(--text-strong)) !important;
 }
-#user_rates_index .mylist a[href*="/list/anime"].selected span {
+#user_rates_index .mylist a[data-id].selected span {
     color: rgb(var(--accent));
 }
-#user_rates_index .mylist:has(a[href*="/list/anime"]) ~ .subheadline,
-#user_rates_index .mylist:has(a[href*="/list/anime"]) + .subheadline-buttons {
+#user_rates_index .mylist ~ .subheadline,
+#user_rates_index .mylist + .subheadline-buttons {
     grid-area: 1 / 1;
     margin: 0 !important;
     height: 38px !important;
     align-items: center;
 }
-#user_rates_index .mylist:has(a[href*="/list/anime"]) + .subheadline-buttons {
+#user_rates_index .mylist + .subheadline-buttons {
     display: flex;
     position: relative;
     inset: auto;
@@ -835,8 +857,7 @@ tr.user_rate.selectable.editable:after {
     }
     /* У сайта ссылка прижата абсолютно к правому краю, а хвостовые «...»
        стоят текстом по центру. Центрируем саму кнопку и убираем этот текст. */
-    #user_rates_index .list-groups > .b-postloader.collapsed .next,
-    #user_rates_index .list-groups > .b-postloader.collapsed .prev {
+    #user_rates_index .list-groups > .b-postloader.collapsed :is(.next, .prev) {
         position: static;
         display: inline-flex;
         align-items: center;
@@ -982,18 +1003,18 @@ tr.user_rate.selectable.editable:after {
 /* Статусы — как плитки итогов года. Наведение меняет только рамку и свет,
    при нажатии кнопки слегка утапливаются и мягко возвращаются. */
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
-    #user_rates_index .mylist a[href*="/list/anime"]:hover:not(.selected) {
+    #user_rates_index .mylist a[data-id]:hover:not(.selected) {
         background: var(--opt-hover) !important;
         border-color: rgba(var(--accent), .5);
         box-shadow: inset 0 0 0 1px rgba(var(--accent), .5), var(--plate-shadow-soft);
     }
 }
 @media (prefers-reduced-motion: no-preference) {
-    #user_rates_index[data-faye_url*=".rip"] .l-content :is(.mylist a[href*="/list/anime"], .b-list_switchers .switcher, .list-lines .new-value .item-add) {
+    #user_rates_index[data-faye_url*=".rip"] .l-content :is(.mylist a[data-id], .b-list_switchers .switcher, .list-lines .new-value .item-add) {
         transition: transform .24s var(--sg-press-ease), color .25s,
                     background-color .25s, border-color .25s, box-shadow .25s;
     }
-    #user_rates_index[data-faye_url*=".rip"] .l-content :is(.mylist a[href*="/list/anime"], .b-list_switchers .switcher, .list-lines .new-value .item-add):active {
+    #user_rates_index[data-faye_url*=".rip"] .l-content :is(.mylist a[data-id], .b-list_switchers .switcher, .list-lines .new-value .item-add):active {
         transform: var(--sg-press) !important;
         transition-duration: .1s, .25s, .25s, .25s, .25s;
     }
@@ -1102,30 +1123,30 @@ tr.user_rate.selectable.editable:after {
     }
 }
 @media screen and (max-width: 1199px) {
-    #user_rates_index .mylist a[href*="/list/anime"] {
+    #user_rates_index .mylist a[data-id] {
         flex-basis: calc(25% - 6px);
         flex-direction: row;
         min-height: 36px;
     }
-    #user_rates_index .mylist a[href*="/list/anime"] span {
+    #user_rates_index .mylist a[data-id] span {
         font-size: 12px;
         color: rgb(var(--accent));
     }
 }
 @media screen and (max-width: 767px) {
-    #user_rates_index .mylist a[href*="/list/anime"] {
+    #user_rates_index .mylist a[data-id] {
         flex-basis: calc(50% - 4px);
         justify-content: space-between;
         min-height: 42px;
         padding: 7px 9px;
         border-color: rgba(var(--accent), .28);
     }
-    #user_rates_index .mylist a[href*="/list/anime"] span {
+    #user_rates_index .mylist a[data-id] span {
         background: rgba(var(--accent), .14);
         padding: 3px 6px;
         border-radius: 6px;
     }
-    #user_rates_index .mylist:has(a[href*="/list/anime"]) ~ .b-collection_search {
+    #user_rates_index .mylist ~ .b-collection_search {
         margin: 10px 0 !important;
         padding: 0 !important;
         height: auto;
@@ -1157,7 +1178,7 @@ tr.user_rate.selectable.editable:after {
         font-size: 12px;
         padding-left: 9px;
     }
-    #user_rates_index .mylist a[href*="/list/anime"] {
+    #user_rates_index .mylist a[data-id] {
         padding-inline: 5px;
         font-size: 10px;
     }
