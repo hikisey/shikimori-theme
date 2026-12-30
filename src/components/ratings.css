@@ -83,12 +83,18 @@
 .b-scores_stats:has(#rates_scores_stats > .line:last-child:nth-child(8)) { --h: 136px; }
 .b-scores_stats:has(#rates_scores_stats > .line:last-child:nth-child(9)) { --h: 153px; }
 .b-scores_stats:has(#rates_scores_stats > .line:last-child:nth-child(10)) { --h: 170px; }
-.b-scores_stats > :is(#rates_scores_stats,.b-scores_stats-pie) { grid-area: 4 / 1; }
+.b-scores_stats > #rates_scores_stats,
+.b-scores_stats > .b-scores_stats-pie { grid-area: 4 / 1; }
 .b-scores_stats > .b-scores_stats-unknown { grid-area: 5 / 1; }
 .b-scores_stats > .b-scores_stats-views { grid-area: 6 / 1; }
 /* Метка .is-visible приходит после ответа сервера. Место под переключатель
    выделяем вместе с графиком, чтобы панель не ехала в два приёма. */
 .b-scores_stats:has(.is-age.is-active) { --sg-unknown: 32px; }
+/* Пока загружается возраст, сайт оставляет прежнее кольцо с легендой.
+   Даём ему обе строки до замены данных: 100px графика + место под метку. */
+.b-scores_stats:has(.is-age.is-active) > .b-scores_stats-pie.is-loading {
+	grid-row-end: 6;
+}
 /* В узком сайдбаре подпись переключателя занимает две строки. */
 @media screen and (min-width: 768px) and (max-width: 900px),
        screen and (min-width: 1024px) and (max-width: 1160px),

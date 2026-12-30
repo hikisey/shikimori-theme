@@ -1,5 +1,77 @@
-/* shiki glass v2.4.3 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.4.4 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p3: ""; }
+
+@media screen and (min-width: 736px) and (max-width: 880px) {
+	span.switcher.b-tooltipped.popularity,
+    span.switcher.b-tooltipped.alphabet {
+		width: 80px;
+	}
+	.b-list_switchers .switcher.popularity:before,
+    .b-list_switchers .switcher.alphabet:before {
+		content: "===";
+		font: bold 20px var(--font-family) !important;
+		width: 51px;
+	}
+}
+
+@media screen and (max-width: 1023px) {
+	.p-animes_collection-index.x1200 .cc-entries {
+		padding: 0  12px 0  4px;
+	}
+	ul.b-block_list {
+		height: auto !important;
+		text-align: left !important;
+		line-height: 30px;
+		font-size: 15px !important;
+	}
+	.b-collection-filters .b-block_list li.selected:before,
+    .b-collection-filters .block-list li:before,
+    .b-collection-filters .b-block_list li:before {
+		margin: 0  28px 2px 1px;
+		line-height: 30px;
+		font-size: 25px;
+	}
+	.b-block_list {
+		display: inline-block;
+		width: 100%;
+		text-align: center;
+		margin-top: 10px;
+	}
+}
+
+@media screen and (max-width: 767px) {
+	.b-block_list {
+		display: block;
+		width: 100%;
+		text-align: center;
+		margin-top: 6px;
+		position: relative;
+		overflow: hidden;
+		height: 44px !important;
+	}
+	section.l-page.l-page aside.l-menu {
+		background-color: color-mix(in srgb, var(--glass-deep) 80%, transparent);
+	}
+	section.l-page aside.l-menu {
+		display: none;
+	}
+	.p-animes_collection-index.x1200 .cc-entries {
+		padding: 0 ;
+	}
+}
+
+@media screen and (min-width: 600px) and (max-width: 735px) {
+	span.switcher.switcher.b-tooltipped.popularity,
+    span.switcher.switcher.b-tooltipped.alphabet {
+		width: 30px;
+	}
+	.b-list_switchers .switcher.popularity:before,
+    .b-list_switchers .switcher.alphabet:before {
+		content: "";
+		font: bold 20px var(--font-family) !important;
+		width: 50px;
+	}
+}
 
 @media screen and (min-width: 768px) and (max-width: 1023px) {
 	.b-block_list {
@@ -5167,55 +5239,4 @@ html body .fc-user-sections .devise:not(#u) {
 .p-year_reviews .b-year_review .b-yr_panel,
 .p-year_reviews .b-year_review .b-yr_gaps-columns {
 	box-shadow: inset 0 0 0 1px var(--yr-line), var(--plate-shadow-soft);
-}
-
-.p-year_reviews .b-year_review .b-yr_section.is-finale {
-	background: radial-gradient(120% 140% at 50% 100%, rgba(var(--accent), .16) 0%, transparent 60%), var(--yr-panel);
-	box-shadow: inset 0 0 0 1px var(--yr-line), var(--plate-shadow-soft);
-}
-
-.p-year_reviews .b-year_review .b-yr_panel-head h4.b-yr_panel-title,
-.p-year_reviews .b-year_review .b-yr_panel-note {
-	color: rgba(var(--text-2), 1);
-}
-
-.p-year_reviews .b-year_review h4.b-yr_panel-title,
-.p-year_reviews .b-year_review .b-yr_months-title {
-	color: rgba(var(--text-2), 1);
-}
-
-.p-year_reviews .b-year_review .b-yr_switch {
-	background: rgba(var(--glass), .55);
-	box-shadow: inset 0 0 0 1px var(--yr-line);
-}
-
-.p-year_reviews .b-year_review .b-yr_switch-thumb {
-	background: color-mix(in srgb, var(--glass-popup) 72%, rgb(var(--text)));
-	box-shadow: 0 1px 4px rgba(var(--shade), .35);
-}
-
-.p-year_reviews .b-year_review .b-yr_switch-option {
-	color: rgba(var(--text-2), 1);
-	transition: transform .24s var(--sg-press-ease), color .25s;
-}
-
-.p-year_reviews .b-year_review .b-yr_switch-option.is-active {
-	color: rgb(var(--accent));
-}
-
-.p-year_reviews .b-year_review .b-yr_switch-option:active {
-	transform: var(--sg-press) !important;
-	filter: none !important;
-	box-shadow: none !important;
-	transition: transform .1s var(--sg-press-ease), color .25s;
-}
-
-.p-year_reviews .b-year_review .b-yr_rated-item + .b-yr_rated-item {
-	border-top-color: var(--yr-line);
-}
-
-.p-year_reviews .b-year_review .b-yr_rated-rank,
-.p-year_reviews .b-year_review .b-yr_user-rank,
-.p-year_reviews .b-year_review .b-yr_bar-rank {
-	color: rgba(var(--text-3), .85);
 }

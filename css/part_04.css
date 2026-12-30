@@ -1,5 +1,56 @@
-/* shiki glass v2.4.3 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.4.4 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p4: ""; }
+
+.p-year_reviews .b-year_review .b-yr_section.is-finale {
+	background: radial-gradient(120% 140% at 50% 100%, rgba(var(--accent), .16) 0%, transparent 60%), var(--yr-panel);
+	box-shadow: inset 0 0 0 1px var(--yr-line), var(--plate-shadow-soft);
+}
+
+.p-year_reviews .b-year_review .b-yr_panel-head h4.b-yr_panel-title,
+.p-year_reviews .b-year_review .b-yr_panel-note {
+	color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review h4.b-yr_panel-title,
+.p-year_reviews .b-year_review .b-yr_months-title {
+	color: rgba(var(--text-2), 1);
+}
+
+.p-year_reviews .b-year_review .b-yr_switch {
+	background: rgba(var(--glass), .55);
+	box-shadow: inset 0 0 0 1px var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_switch-thumb {
+	background: color-mix(in srgb, var(--glass-popup) 72%, rgb(var(--text)));
+	box-shadow: 0 1px 4px rgba(var(--shade), .35);
+}
+
+.p-year_reviews .b-year_review .b-yr_switch-option {
+	color: rgba(var(--text-2), 1);
+	transition: transform .24s var(--sg-press-ease), color .25s;
+}
+
+.p-year_reviews .b-year_review .b-yr_switch-option.is-active {
+	color: rgb(var(--accent));
+}
+
+.p-year_reviews .b-year_review .b-yr_switch-option:active {
+	transform: var(--sg-press) !important;
+	filter: none !important;
+	box-shadow: none !important;
+	transition: transform .1s var(--sg-press-ease), color .25s;
+}
+
+.p-year_reviews .b-year_review .b-yr_rated-item + .b-yr_rated-item {
+	border-top-color: var(--yr-line);
+}
+
+.p-year_reviews .b-year_review .b-yr_rated-rank,
+.p-year_reviews .b-year_review .b-yr_user-rank,
+.p-year_reviews .b-year_review .b-yr_bar-rank {
+	color: rgba(var(--text-3), .85);
+}
 
 .p-year_reviews .b-year_review li:first-child .b-yr_rated-rank,
 .p-year_reviews .b-year_review li:first-child .b-yr_user-rank,
@@ -1892,7 +1943,7 @@ div.Ssylki-anime:hover .Text-2 {
 
 :root {
 	--theme-name: "shiki glass";
-	--theme-version: "2.4.3";
+	--theme-version: "2.4.4";
 }
 
 .l-footer:before {

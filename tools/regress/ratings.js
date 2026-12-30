@@ -39,7 +39,30 @@ async function check(browser, domain, width) {
       const toggle = page.locator('.b-scores_stats-unknown');
       await toggle.waitFor({ state: 'attached' });
       assert.equal(await toggle.isVisible(), false);
-      await page.locator('.b-scores_stats-view.is-age').click({ timeout: 8000 });
+      const pie = page.locator('.b-scores_stats-view.is-pie');
+      await pie.click();
+      await page.locator('.b-scores_stats-pie:not(.is-loading) .donut svg').waitFor();
+      // Задерживаем ответ, чтобы проверить старую легенду после смены сетки.
+      const pattern = '**/scores_stats*';
+      let release;
+      const gate = new Promise(resolve => { release = resolve; });
+      let held;
+      const hold = route => (held = gate.then(() => route.continue()));
+      await page.route(pattern, hold, { times: 1 });
+      try {
+        const request = page.waitForRequest(pattern, { timeout: 8000 });
+        await page.locator('.b-scores_stats-view.is-age').click({ timeout: 8000 });
+        await request;
+        const loading = page.locator('.b-scores_stats-pie.is-loading');
+        await loading.waitFor({ timeout: 5000 });
+        const gap = await loading.evaluate(el =>
+          el.clientHeight - el.querySelector('.b-scores_pie').offsetHeight);
+        assert.ok(gap >= 0, `При загрузке возраста обрезано ${-gap}px диаграммы`);
+      } finally {
+        release();
+        await held;
+        await page.unroute(pattern, hold);
+      }
       await toggle.waitFor({ state: 'visible', timeout: 8000 });
       await buttons.first().click();
       await toggle.waitFor({ state: 'hidden', timeout: 8000 });
@@ -51,7 +74,6 @@ async function check(browser, domain, width) {
       });
       assert.ok(gap >= 0, `Кнопки перекрывают оценки на ${-gap}px`);
       await page.emulateMedia({ reducedMotion: 'no-preference' });
-      const pie = page.locator('.b-scores_stats-view.is-pie');
       await pie.click();
       await page.locator('.b-scores_stats-pie .donut svg').waitFor();
       await pie.evaluate(el => Promise.all(el.closest('.b-scores_stats')

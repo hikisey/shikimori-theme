@@ -1,4 +1,4 @@
-/* shiki glass v2.4.3 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.4.4 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p2: ""; }
 
 @media screen and (max-width: 1023px) {
@@ -4235,10 +4235,32 @@ a.b-db_entry-variant-list_item .b-link.b-link:hover {
 	.p-db_entries-show .c-videos .b-video:hover .video-link img {
 		opacity: 1;
 	}
+	.p-db_entries-show .cc.m0 > .c-screenshots > :is(.cc, .b-scroll) > .c-screenshot:hover {
+		transform: scale(1.03);
+	}
 	.p-db_entries-show .cc.m0 > .c-screenshots > :is(.cc, .b-scroll) > .c-screenshot:hover,
 	.p-db_entries-show .cc.m0 > .c-videos > :is(.cc, .b-scroll) > .b-video:hover {
-		transform: scale(1.03);
 		box-shadow: 0 8px 20px rgba(var(--shade), 0.45), 0 0 0 1px rgba(var(--accent), .55);
+	}
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	.p-db_entries-show .c-videos .b-video .video-link img {
+		transition: transform var(--card-zoom-time) var(--sg-zoom-ease);
+	}
+	.p-db_entries-show .c-videos .b-video:hover .video-link img {
+		transform: scale(1.03);
+	}
+	@supports (scale: .5) {
+		.p-db_entries-show .cc.m0 > .c-videos > :is(.cc, .b-scroll) > .b-video .video-link img {
+			position: absolute;
+			--sg-video-size: calc(100% * 480 / 248);
+			inset: calc((100% - var(--sg-video-size)) / 2);
+			width: var(--sg-video-size) !important;
+			height: var(--sg-video-size) !important;
+			scale: calc(248 / 480);
+			will-change: transform;
+		}
 	}
 }
 
@@ -4605,19 +4627,18 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 }
 
 @media (hover: hover) and (pointer: fine) and (min-width: 481px) {
-	.p-db_entries-show[data-faye_url*=".rip"] .c-image .b-subposter-actions {
+	.p-db_entries-show .c-image .b-subposter-actions {
 		position: relative;
 	}
-	.p-db_entries-show[data-faye_url*=".rip"] .c-image .b-subposter-action[data-text] {
+	.p-db_entries-show .c-image .b-subposter-action[data-text] {
 		position: static;
 		transform: none !important;
 		border-radius: var(--field-radius);
 	}
-	.p-db_entries-show[data-faye_url*=".rip"] .c-image .b-subposter-action[data-text]:is(:hover, :focus-visible) {
+	.p-db_entries-show .c-image .b-subposter-action[data-text]:is(:hover, :focus-visible) {
 		background: var(--opt-hover);
 	}
-	.p-db_entries-show[data-faye_url*=".rip"] .c-image .b-subposter-action[data-text]:hover::after,
-	.p-db_entries-show[data-faye_url*=".rip"] .c-image .b-subposter-action[data-text]:focus-visible::after {
+	.p-db_entries-show .c-image .b-subposter-action[data-text]::after {
 		content: attr(data-text);
 		position: absolute;
 		inset: calc(100% + 3px) 0 auto;
@@ -4630,11 +4651,30 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 		text-align: center;
 		pointer-events: none;
 		z-index: 3;
+		opacity: 0;
+		visibility: hidden;
+	}
+	.p-db_entries-show .c-image .b-subposter-action[data-text]:hover::after,
+	.p-db_entries-show .c-image .b-subposter-actions:not(:has(.b-subposter-action:hover)) .b-subposter-action[data-text]:focus-visible::after {
+		opacity: 1;
+		visibility: visible;
+	}
+	.p-db_entries-show:has(.c-image .b-subposter-action[data-text]:hover) > .tipsy {
+		display: none !important;
 	}
 }
-@media (hover: hover) and (pointer: fine) {
-	.p-db_entries-show[data-faye_url*=".rip"]:has(.c-image .b-subposter-action[data-text]:hover) > .tipsy {
-		display: none !important;
+@media (hover: hover) and (pointer: fine) and (min-width: 481px) and (prefers-reduced-motion: no-preference) {
+	.p-db_entries-show .c-image .b-subposter-action[data-text]::after {
+		translate: 0 -4px;
+		transition: opacity .16s ease, translate .16s ease, visibility 0s .16s;
+	}
+	.p-db_entries-show .c-image .b-subposter-actions:has(.b-subposter-action:hover) .b-subposter-action[data-text]:not(:hover)::after {
+		transition: none;
+	}
+	.p-db_entries-show .c-image .b-subposter-action[data-text]:hover::after,
+	.p-db_entries-show .c-image .b-subposter-action[data-text]:focus-visible::after {
+		translate: 0;
+		transition: opacity .22s ease, translate .26s var(--ease-out);
 	}
 }
 
@@ -4740,10 +4780,14 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 .b-scores_stats:has(#rates_scores_stats > .line:last-child:nth-child(8)) { --h: 136px; }
 .b-scores_stats:has(#rates_scores_stats > .line:last-child:nth-child(9)) { --h: 153px; }
 .b-scores_stats:has(#rates_scores_stats > .line:last-child:nth-child(10)) { --h: 170px; }
-.b-scores_stats > :is(#rates_scores_stats,.b-scores_stats-pie) { grid-area: 4 / 1; }
+.b-scores_stats > #rates_scores_stats,
+.b-scores_stats > .b-scores_stats-pie { grid-area: 4 / 1; }
 .b-scores_stats > .b-scores_stats-unknown { grid-area: 5 / 1; }
 .b-scores_stats > .b-scores_stats-views { grid-area: 6 / 1; }
 .b-scores_stats:has(.is-age.is-active) { --sg-unknown: 32px; }
+.b-scores_stats:has(.is-age.is-active) > .b-scores_stats-pie.is-loading {
+	grid-row-end: 6;
+}
 @media screen and (min-width: 768px) and (max-width: 900px),
        screen and (min-width: 1024px) and (max-width: 1160px),
        screen and (max-width: 320px) {
@@ -5513,76 +5557,4 @@ select:not(#u):not(.c-filter-select) { width: auto !important; max-width: 100%; 
 
 @supports (appearance: base-select) {
 	select:not(#u).c-filter-select { display: flex !important; width: 100% !important; }
-}
-
-@media screen and (min-width: 736px) and (max-width: 880px) {
-	span.switcher.b-tooltipped.popularity,
-    span.switcher.b-tooltipped.alphabet {
-		width: 80px;
-	}
-	.b-list_switchers .switcher.popularity:before,
-    .b-list_switchers .switcher.alphabet:before {
-		content: "===";
-		font: bold 20px var(--font-family) !important;
-		width: 51px;
-	}
-}
-
-@media screen and (max-width: 1023px) {
-	.p-animes_collection-index.x1200 .cc-entries {
-		padding: 0  12px 0  4px;
-	}
-	ul.b-block_list {
-		height: auto !important;
-		text-align: left !important;
-		line-height: 30px;
-		font-size: 15px !important;
-	}
-	.b-collection-filters .b-block_list li.selected:before,
-    .b-collection-filters .block-list li:before,
-    .b-collection-filters .b-block_list li:before {
-		margin: 0  28px 2px 1px;
-		line-height: 30px;
-		font-size: 25px;
-	}
-	.b-block_list {
-		display: inline-block;
-		width: 100%;
-		text-align: center;
-		margin-top: 10px;
-	}
-}
-
-@media screen and (max-width: 767px) {
-	.b-block_list {
-		display: block;
-		width: 100%;
-		text-align: center;
-		margin-top: 6px;
-		position: relative;
-		overflow: hidden;
-		height: 44px !important;
-	}
-	section.l-page.l-page aside.l-menu {
-		background-color: color-mix(in srgb, var(--glass-deep) 80%, transparent);
-	}
-	section.l-page aside.l-menu {
-		display: none;
-	}
-	.p-animes_collection-index.x1200 .cc-entries {
-		padding: 0 ;
-	}
-}
-
-@media screen and (min-width: 600px) and (max-width: 735px) {
-	span.switcher.switcher.b-tooltipped.popularity,
-    span.switcher.switcher.b-tooltipped.alphabet {
-		width: 30px;
-	}
-	.b-list_switchers .switcher.popularity:before,
-    .b-list_switchers .switcher.alphabet:before {
-		content: "";
-		font: bold 20px var(--font-family) !important;
-		width: 50px;
-	}
 }

@@ -244,6 +244,19 @@
     }
 }
 
+/* В плотной сетке избранного тень заходит на соседние постеры.
+   Оставляем карточку над ними до завершения затухания. */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .cc-favourites:not(.sortable) > .b-catalog_entry::before {
+        transition: opacity .42s ease-in-out;
+    }
+    .cc-favourites:not(.sortable) > .b-catalog_entry:not(:hover) {
+        z-index: 0;
+        transition: var(--card-lift-motion), box-shadow .35s var(--ease-out),
+            background-color .35s ease, z-index 0s .42s !important;
+    }
+}
+
 /* Лёгкий зум картинки внутри обложки (не выходит за края).
    clip-path режет по скруглению и во время анимации: одного overflow хватало не всегда,
    и в конце движения углы картинки на миг вылезали */
