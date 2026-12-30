@@ -1,5 +1,11 @@
-/* shiki glass v2.4.2 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.4.3 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p4: ""; }
+
+.p-year_reviews .b-year_review li:first-child .b-yr_rated-rank,
+.p-year_reviews .b-year_review li:first-child .b-yr_user-rank,
+.p-year_reviews .b-year_review li:first-child .b-yr_bar-rank {
+	color: rgb(var(--accent));
+}
 
 .p-year_reviews .b-year_review .b-yr_rated-meta {
 	color: rgba(var(--text-2), 1);
@@ -1886,7 +1892,7 @@ div.Ssylki-anime:hover .Text-2 {
 
 :root {
 	--theme-name: "shiki glass";
-	--theme-version: "2.4.2";
+	--theme-version: "2.4.3";
 }
 
 .l-footer:before {

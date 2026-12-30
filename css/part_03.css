@@ -1,5 +1,12 @@
-/* shiki glass v2.4.2 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.4.3 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p3: ""; }
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+	.b-block_list {
+		width: calc(100% - 64px);
+		margin-top: 0;
+	}
+}
 
 @media screen and (max-width: 599px) {
 	span.switcher.switcher.b-tooltipped.popularity,
@@ -5211,10 +5218,4 @@ html body .fc-user-sections .devise:not(#u) {
 .p-year_reviews .b-year_review .b-yr_user-rank,
 .p-year_reviews .b-year_review .b-yr_bar-rank {
 	color: rgba(var(--text-3), .85);
-}
-
-.p-year_reviews .b-year_review li:first-child .b-yr_rated-rank,
-.p-year_reviews .b-year_review li:first-child .b-yr_user-rank,
-.p-year_reviews .b-year_review li:first-child .b-yr_bar-rank {
-	color: rgb(var(--accent));
 }

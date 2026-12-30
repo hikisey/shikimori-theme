@@ -359,11 +359,15 @@
 	.b-scores_compare .compare-card:nth-child(2) { animation-delay: .06s; }
 	.b-scores_compare .compare-card:nth-child(3) { animation-delay: .12s; }
 }
-/* Сектор без возраста часто занимает почти всё кольцо. Убираем высветление. */
-.b-scores_stats:has(.is-age.is-active) .slice[fill="#c3cbd4"] {
-	fill: rgba(var(--accent), .52);
+/* Средний серый остаётся заметным и на белом, и на чёрном фоне.
+   Штатное высветление превращало сектор «не указан» в белый. */
+.b-scores_stats:has(:is(.is-age,.is-sex).is-active) {
+	--sg-unknown-color: color-mix(in srgb, #808080 80%, rgb(var(--accent)));
+}
+.b-scores_stats:has(:is(.is-age,.is-sex).is-active) .slice[fill="#c3cbd4"] {
+	fill: var(--sg-unknown-color);
 	filter: none;
 }
-.b-scores_stats:has(.is-age.is-active) li[title^="не указан:"] .swatch {
-	background: rgba(var(--accent), .52) !important;
+.b-scores_stats:has(:is(.is-age,.is-sex).is-active) li[title^="не указан:"] .swatch {
+	background: var(--sg-unknown-color) !important;
 }
