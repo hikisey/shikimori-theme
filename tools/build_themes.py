@@ -203,6 +203,8 @@ def club(ver, imports, styles, guide, topic):
     """Общий гайд для обоих клубов, у каждого свой топик обратной связи."""
     repo = "https://github.com/Hikisey/shikimori-theme"
     raw = f"https://raw.githubusercontent.com/Hikisey/shikimori-theme/{ver}"
+    # Снимки пересняты после выпуска v2.4.7. Следующий тег уже будет содержать их.
+    images = raw.replace('/v2.4.7', '/15d549aba0f5d3101af7a8d13b9c7011861be19e') if ver == 'v2.4.7' else raw
     out = [f"""[center][size=18][b]shiki glass[/b][/size]
 Тёмная стеклянная тема для shikimori.io и shikimori.rip
 Компьютер и телефон · [url={repo}/releases/tag/{ver}]Что нового в {ver}[/url][/center]
@@ -255,7 +257,7 @@ def club(ver, imports, styles, guide, topic):
     for slug, (name, _) in THEMES.items():
         title = name + (" (по умолчанию)" if slug == DEFAULT else "")
         out.append(f"""[b]{title}[/b] — {DESC[slug][0]}
-[img]{raw}/themes/{slug}/preview.webp[/img]
+[img]{images}/themes/{slug}/preview.webp[/img]
 [spoiler=CSS-код темы «{name}» — скопируйте целиком]
 ```css
 {styles[slug]}
