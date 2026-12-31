@@ -1,0 +1,73 @@
+/* ==UserStyle==
+@name         shiki glass — 404
+@namespace    github.com/Hikisey/shikimori-theme
+@version      1.0.0
+@description  Лунная ночь для страниц ошибок Шикимори без пользовательских стилей.
+==/UserStyle== */
+@-moz-document domain("shikimori.io"), domain("shikimori.rip") {
+    body:has(> .dialog > .error-404),
+    body.ui-error:has(> .dialog > .code):not(.ui-admin, .ui-restriction) {
+        --night: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.7/themes/moon/bg.webp");
+        --accent: 150, 184, 236;
+        --plate-line: rgba(208, 227, 255, .22);
+        --plate-bg: rgba(13, 20, 35, .76);
+        box-sizing: border-box;
+        display: grid;
+        place-items: center;
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+        padding: 18px;
+        background: linear-gradient(#0b12243d, #080e1dc9), var(--night) center / cover #0b1220;
+        font: 16px/1.55 system-ui, sans-serif;
+        text-align: center;
+        color: #e8eefa;
+
+        & > .dialog {
+            box-sizing: border-box;
+            width: min(100%, 510px);
+            margin: 0;
+            padding: clamp(24px, 5vw, 46px);
+            border: 1px solid var(--plate-line);
+            border-radius: 22px;
+            background: var(--plate-bg);
+            box-shadow: 0 18px 70px #03081666, inset 0 1px #ffffff12;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+        & .dialog :is(.code, .error-404) {
+            margin: 0;
+            color: rgb(var(--accent));
+            font: 750 clamp(72px, 14vw, 104px)/1 system-ui, sans-serif;
+            letter-spacing: -.05em;
+            text-shadow: 0 0 34px rgba(var(--accent), .24);
+        }
+        & h1 {
+            margin: 18px 0 12px;
+            color: inherit;
+            font: 600 clamp(21px, 4vw, 28px)/1.25 system-ui, sans-serif;
+        }
+        & p { margin: 10px 0 0; color: #bdcbe1; }
+        & .dialog .image { display: none; }
+        & .dialog a {
+            color: rgb(var(--accent));
+            text-underline-offset: 3px;
+        }
+        & .actions a:first-child {
+            color: #edf4ff;
+            background: rgba(var(--accent), .18);
+            border: 1px solid rgba(var(--accent), .48);
+            border-radius: 10px;
+            text-decoration: none;
+        }
+        & a:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 4px; }
+        @media (hover: hover) and (pointer: fine) {
+            & .dialog a:hover { color: white; }
+            & .actions a:hover { background: rgba(var(--accent), .32); }
+        }
+        @media screen and (max-width: 767px) {
+            --night: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.7/themes/moon/bg_m.webp");
+        }
+    }
+}
