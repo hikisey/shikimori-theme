@@ -81,6 +81,15 @@
 }
 ```
 
+## Всплывающие карточки при наведении
+
+Чтобы при наведении на постер появлялось окно с описанием аниме, добавьте эти две строки **в самый конец** поля «Стили сайта» и сохраните. Чтобы выключить карточки, удалите обе строки.
+
+```css
+.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
+```
+
 ## Готовые темы
 
 Полный код нужен при первой установке или смене оформления. В него входят свои обои для компьютера и телефона, баннер профиля и палитра. Если хотите сохранить текущее оформление, воспользуйтесь [обновлением](#обновление).
@@ -173,22 +182,6 @@
     --manga-complete: var(--accent);   /* манга: прочитано */
   }
 }
-
-/* ===================== Дополнительно ===================== */
-/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
-
-/* Полупрозрачная рамка вокруг страницы: */
-/*
-@media (min-width: 1200px) {
-  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
-}
-*/
-
-/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
-/*
-.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
-*/
 ```
 
 </details>
@@ -279,22 +272,6 @@
     --manga-complete: var(--accent);   /* манга: прочитано */
   }
 }
-
-/* ===================== Дополнительно ===================== */
-/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
-
-/* Полупрозрачная рамка вокруг страницы: */
-/*
-@media (min-width: 1200px) {
-  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
-}
-*/
-
-/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
-/*
-.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
-*/
 ```
 
 </details>
@@ -385,22 +362,6 @@
     --manga-complete: var(--accent);   /* манга: прочитано */
   }
 }
-
-/* ===================== Дополнительно ===================== */
-/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
-
-/* Полупрозрачная рамка вокруг страницы: */
-/*
-@media (min-width: 1200px) {
-  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
-}
-*/
-
-/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
-/*
-.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
-*/
 ```
 
 </details>
@@ -491,22 +452,6 @@
     --manga-complete: var(--accent);   /* манга: прочитано */
   }
 }
-
-/* ===================== Дополнительно ===================== */
-/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
-
-/* Полупрозрачная рамка вокруг страницы: */
-/*
-@media (min-width: 1200px) {
-  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
-}
-*/
-
-/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
-/*
-.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
-*/
 ```
 
 </details>
@@ -597,22 +542,6 @@
     --manga-complete: var(--accent);   /* манга: прочитано */
   }
 }
-
-/* ===================== Дополнительно ===================== */
-/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
-
-/* Полупрозрачная рамка вокруг страницы: */
-/*
-@media (min-width: 1200px) {
-  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
-}
-*/
-
-/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
-/*
-.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
-*/
 ```
 
 </details>
@@ -703,22 +632,6 @@
     --manga-complete: var(--accent);   /* манга: прочитано */
   }
 }
-
-/* ===================== Дополнительно ===================== */
-/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
-
-/* Полупрозрачная рамка вокруг страницы: */
-/*
-@media (min-width: 1200px) {
-  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
-}
-*/
-
-/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
-/*
-.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
-*/
 ```
 
 </details>

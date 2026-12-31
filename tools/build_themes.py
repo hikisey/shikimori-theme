@@ -233,6 +233,15 @@ def club(ver, imports, styles, guide, topic):
 Если у вас есть свои стили, сначала сохраните их копию. Чтобы добавить shiki glass со стандартным оформлением к своему CSS, вставьте четыре строки из блока обновления в самый верх поля. На shikimori.io дополнительные импорты после них могут не загрузиться.
 
 [hr]
+[size=15][b]Всплывающие карточки при наведении[/b][/size]
+
+Чтобы при наведении на постер появлялось окно с описанием аниме, добавьте эти две строки [b]в самый конец[/b] поля «Стили сайта» и сохраните. Чтобы выключить карточки, удалите обе строки.
+```css
+.tooltip {{ visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }}
+.tooltip * {{ visibility: inherit !important; pointer-events: auto !important; }}
+```
+
+[hr]
 [size=15][b]Цвета, обои и баннер[/b][/size]
 
 {guide}

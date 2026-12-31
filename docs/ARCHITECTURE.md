@@ -59,7 +59,7 @@ flowchart LR
 | `tools/quick_check.py`, `tools/shot.js` | быстрая проверка: сборка во временную папку, эмуляция фильтра, жёсткие правила, скриншот сохранённой страницы |
 | `tools/shiki_compile.py` | эмуляция фильтра шикимори (SanitizeEvilCss + camo): что останется от css после загрузки |
 | `tools/shiki_url_check.py` | проверка, что после camo ни одна ссылка не «съела» соседний код |
-| `site.css` | готовый стиль для вставки: ровно 4 импорта — части темы с тегом (тёмный CodeMirror с v1.7.16 внутри темы, `vendor/codemirror-dark.css`), палитра с комментариями, дополнительные блоки |
+| `site.css` | готовый стиль для вставки: ровно 4 импорта — части темы с тегом (тёмный CodeMirror с v1.7.16 внутри темы, `vendor/codemirror-dark.css`), палитра с комментариями |
 | `themes/<тема>/` | готовые темы (с v1.7.19; с v1.7.21 — «лунная ночь» по умолчанию, «алая» (прежняя основная), «неоновый квартал», «туманные тории», «туманное озеро», «фиолетовое небо»): `site.css` (собирает `tools/build_themes.py`: полная палитра `BASE` + отличия темы; палитру темы `DEFAULT` он же пишет в корневой `site.css` и обновляет раздел «Готовые темы» в README между `<!-- themes:start -->` и `<!-- themes:end -->`), обои `bg.webp` и `bg_m.webp`, баннер `banner.webp`, скриншот `preview.webp` — компьютер (профиль hikisey на .io) и телефон (страница Фрирен на .rip) одной картинкой одной высоты (`tools/preview_pair.py`) |
 | `README.md` | только для пользователей: короткая установка, цвета, скриншоты, простые вопросы; технические пределы импорта, сборка и `site.css` — в этом документе |
 | `bg.webp`, `bg_m.webp` | обои прежней алой темы по умолчанию (копия — `themes/crimson/`); остаются в корне: у старых стилей ссылка `//cdn.jsdelivr.net/gh/Hikisey/shikimori-theme/bg.webp` без версии |
@@ -85,7 +85,7 @@ flowchart LR
 | `layout/page.css` | каркас страницы: html/body, обои, .l-page, колонки и сетки .cc/.c-column |
 | `components/badges.css` | статусы и метки: *_status_tag, *_marker, .b-tag |
 | `components/carousels.css` | ленты, стрелки, пагинация, кнопка «наверх»; стрелки лент (::scroll-button) |
-| `components/tooltips.css` | подсказки .tipsy, .b-tooltipped, всплывающие карточки |
+| `components/tooltips.css` | подсказки .tipsy, .b-tooltipped, всплывающие карточки. Код включения карточек приведён один раз перед готовыми темами в README и описаниях клубов (`tools/build_themes.py`). |
 | `components/headings.css` | заголовки .headline / .subheadline / .midheadline |
 | `components/users.css` | пользователи и аватары: .b-user, .b-user16, .b-menu-line |
 | `components/buttons.css` | кнопки .b-link_button, .b-button, button, кнопки действий |

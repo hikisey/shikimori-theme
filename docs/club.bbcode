@@ -29,6 +29,15 @@
 Если у вас есть свои стили, сначала сохраните их копию. Чтобы добавить shiki glass со стандартным оформлением к своему CSS, вставьте четыре строки из блока обновления в самый верх поля. На shikimori.io дополнительные импорты после них могут не загрузиться.
 
 [hr]
+[size=15][b]Всплывающие карточки при наведении[/b][/size]
+
+Чтобы при наведении на постер появлялось окно с описанием аниме, добавьте эти две строки [b]в самый конец[/b] поля «Стили сайта» и сохраните. Чтобы выключить карточки, удалите обе строки.
+```css
+.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
+```
+
+[hr]
 [size=15][b]Цвета, обои и баннер[/b][/size]
 
 По умолчанию установлена «лунная ночь». В любой готовой теме найдите блок [b]«Палитра»[/b]. Чтобы перекрасить кнопки, ссылки, ник и подсветку, обычно достаточно поменять [b]--accent[/b]. Цвет задаётся тремя числами через запятую, например [b]150, 184, 236[/b].
@@ -150,22 +159,6 @@
     --manga-complete: var(--accent);   /* манга: прочитано */
   }
 }
-
-/* ===================== Дополнительно ===================== */
-/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
-
-/* Полупрозрачная рамка вокруг страницы: */
-/*
-@media (min-width: 1200px) {
-  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
-}
-*/
-
-/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
-/*
-.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
-*/
 ```
 Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.7/themes/moon/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.4.7/themes/moon/site.css]GitHub[/url][/spoiler]
 
@@ -247,22 +240,6 @@
     --manga-complete: var(--accent);   /* манга: прочитано */
   }
 }
-
-/* ===================== Дополнительно ===================== */
-/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
-
-/* Полупрозрачная рамка вокруг страницы: */
-/*
-@media (min-width: 1200px) {
-  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
-}
-*/
-
-/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
-/*
-.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
-*/
 ```
 Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.7/themes/crimson/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.4.7/themes/crimson/site.css]GitHub[/url][/spoiler]
 
@@ -344,22 +321,6 @@
     --manga-complete: var(--accent);   /* манга: прочитано */
   }
 }
-
-/* ===================== Дополнительно ===================== */
-/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
-
-/* Полупрозрачная рамка вокруг страницы: */
-/*
-@media (min-width: 1200px) {
-  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
-}
-*/
-
-/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
-/*
-.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
-*/
 ```
 Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.7/themes/neon/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.4.7/themes/neon/site.css]GitHub[/url][/spoiler]
 
@@ -441,22 +402,6 @@
     --manga-complete: var(--accent);   /* манга: прочитано */
   }
 }
-
-/* ===================== Дополнительно ===================== */
-/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
-
-/* Полупрозрачная рамка вокруг страницы: */
-/*
-@media (min-width: 1200px) {
-  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
-}
-*/
-
-/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
-/*
-.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
-*/
 ```
 Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.7/themes/torii/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.4.7/themes/torii/site.css]GitHub[/url][/spoiler]
 
@@ -538,22 +483,6 @@
     --manga-complete: var(--accent);   /* манга: прочитано */
   }
 }
-
-/* ===================== Дополнительно ===================== */
-/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
-
-/* Полупрозрачная рамка вокруг страницы: */
-/*
-@media (min-width: 1200px) {
-  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
-}
-*/
-
-/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
-/*
-.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
-*/
 ```
 Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.7/themes/lake/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.4.7/themes/lake/site.css]GitHub[/url][/spoiler]
 
@@ -635,22 +564,6 @@
     --manga-complete: var(--accent);   /* манга: прочитано */
   }
 }
-
-/* ===================== Дополнительно ===================== */
-/* Чтобы включить нужный блок, уберите знаки комментария в его начале и конце. */
-
-/* Полупрозрачная рамка вокруг страницы: */
-/*
-@media (min-width: 1200px) {
-  .l-page { outline: 20px solid rgba(255, 255, 255, 0.3); margin-bottom: 20px; }
-}
-*/
-
-/* Вернуть всплывающие карточки с описанием при наведении на аниме (окно с крестиком):*/
-/*
-.tooltip { visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
-.tooltip * { visibility: inherit !important; pointer-events: auto !important; }
-*/
 ```
 Тот же файл: [url=https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.7/themes/purple/site.css]raw[/url] · [url=https://github.com/Hikisey/shikimori-theme/blob/v2.4.7/themes/purple/site.css]GitHub[/url][/spoiler]
 
