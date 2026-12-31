@@ -64,7 +64,6 @@ flowchart LR
 | `README.md` | только для пользователей: короткая установка, цвета, скриншоты, простые вопросы; технические пределы импорта, сборка и `site.css` — в этом документе |
 | `bg.webp`, `bg_m.webp` | обои прежней алой темы по умолчанию (копия — `themes/crimson/`); остаются в корне: у старых стилей ссылка `//cdn.jsdelivr.net/gh/Hikisey/shikimori-theme/bg.webp` без версии |
 | `bg_blue.webp`, `bg_blue_m.webp`, `bg_purple*.webp`, `banner_purple.webp` | старые обои: пример «Синяя ночь» (из README убран в v1.7.21) и фиолетовая копия (теперь `themes/purple/`); остаются для стилей, где они подключены по ссылке без версии |
-| `extras/shiki-glass-404.user.css` | Отдельный стиль для Stylus на страницах ошибок. В сборку не входит: на 404 оба сайта не подключают пользовательский CSS. |
 | `docs/preview.webp`, `docs/home.jpg`, `docs/catalog.jpg`, `docs/profile.jpg` | скриншоты для README в теме по умолчанию («лунная ночь»): `preview.webp` — страница аниме на компьютере и телефоне одной картинкой (`tools/preview_pair.py`) |
 | `docs/ARCHITECTURE.md` | этот документ |
 | `AGENTS.md` | короткая навигация и жёсткие правила для правок (для ai-ассистентов и людей) |
