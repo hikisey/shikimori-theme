@@ -539,43 +539,18 @@
         width: 100%;
     }
     .c-history .subheadline a {
-        font-size: 0;
-        width: auto;
-        height: auto;
-        position: absolute;
-        left: 0;
-        top: auto;
-        display: flex;
-        background: none;
-        margin: 0;
-        bottom: 0;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: grid;
+        place-items: center;
         padding: 0;
-        opacity: 0;
-        visibility: visible;
-        transition: var(--ease-fast), margin 0s, padding 0s, opacity 0s, font-size 0s, width 0s, height 0s, top 0s, bottom 0s, line-height 0s, min-height 0s;
+        font-size: 12px;
+        background: var(--plate-bg);
+        border-radius: var(--plate-radius);
+        color: rgb(var(--text-strong));
     }
-    .c-history .subheadline a:after,
-    .c-history .subheadline::before {
-        background: var(--plate-bg) !important;
-        content: "\f187";
-        font: normal normal normal 14px/1 FontAwesome;
-        font-size: 20px;
-        text-rendering: auto;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        width: 44px;
-        height: 44px;
-        text-align: center;
-        line-height: 60px;
-        position: absolute;
-        border-radius: 50%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        bottom: 0 ;
-        box-shadow: 0 2px 4px 1px rgba(var(--shade), 0.4) !important;
-        margin: 0;
-    }
+    .c-history .subheadline a:after { content: none; }
 }
 
 /* ── дом pages/achievements.css · перебивает правило выше в этом файле ── */

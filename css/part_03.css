@@ -1,97 +1,5 @@
-/* shiki glass v2.4.7 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.4.8 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p3: ""; }
-
-@media screen and (min-width: 736px) and (max-width: 880px) {
-	span.switcher.b-tooltipped.popularity,
-    span.switcher.b-tooltipped.alphabet {
-		width: 80px;
-	}
-	.b-list_switchers .switcher.popularity:before,
-    .b-list_switchers .switcher.alphabet:before {
-		content: "===";
-		font: bold 20px var(--font-family) !important;
-		width: 51px;
-	}
-}
-
-@media screen and (max-width: 1023px) {
-	.p-animes_collection-index.x1200 .cc-entries {
-		padding: 0  12px 0  4px;
-	}
-	ul.b-block_list {
-		height: auto !important;
-		text-align: left !important;
-		line-height: 30px;
-		font-size: 15px !important;
-	}
-	.b-collection-filters .b-block_list li.selected:before,
-    .b-collection-filters .block-list li:before,
-    .b-collection-filters .b-block_list li:before {
-		margin: 0  28px 2px 1px;
-		line-height: 30px;
-		font-size: 25px;
-	}
-	.b-block_list {
-		display: inline-block;
-		width: 100%;
-		text-align: center;
-		margin-top: 10px;
-	}
-}
-
-@media screen and (max-width: 767px) {
-	.b-block_list {
-		display: block;
-		width: 100%;
-		text-align: center;
-		margin-top: 6px;
-		position: relative;
-		overflow: hidden;
-		height: 44px !important;
-	}
-	section.l-page.l-page aside.l-menu {
-		background-color: color-mix(in srgb, var(--glass-deep) 80%, transparent);
-	}
-	section.l-page aside.l-menu {
-		display: none;
-	}
-	.p-animes_collection-index.x1200 .cc-entries {
-		padding: 0 ;
-	}
-}
-
-@media screen and (min-width: 600px) and (max-width: 735px) {
-	span.switcher.switcher.b-tooltipped.popularity,
-    span.switcher.switcher.b-tooltipped.alphabet {
-		width: 30px;
-	}
-	.b-list_switchers .switcher.popularity:before,
-    .b-list_switchers .switcher.alphabet:before {
-		content: "";
-		font: bold 20px var(--font-family) !important;
-		width: 50px;
-	}
-}
-
-@media screen and (min-width: 768px) and (max-width: 1023px) {
-	.b-block_list {
-		width: calc(100% - 64px);
-		margin-top: 0;
-	}
-}
-
-@media screen and (max-width: 599px) {
-	span.switcher.switcher.b-tooltipped.popularity,
-    span.switcher.switcher.b-tooltipped.alphabet {
-		width: 30px;
-	}
-	.b-list_switchers .switcher.popularity:before,
-    .b-list_switchers .switcher.alphabet:before {
-		content: "";
-		font: bold 20px var(--font-family) !important;
-		width: 50px;
-	}
-}
 
 @media screen and (max-width: 767px) {
 	section.l-page.menu-expanded aside.l-menu {
@@ -4192,7 +4100,7 @@ body.p-dialogs .b-options-floated {
     .b-collection-topic > .inner .see-more:hover .circle {
 		border: none;
 		box-shadow: none;
-		transition: 1s ease-out;
+		transition: var(--ease-fast);
 	}
 }
 
@@ -4262,14 +4170,7 @@ body.p-dialogs .b-options-floated {
 	color: rgba(var(--accent), 1);
 }
 
-.p-topics-new .topic-video .form,
-.p-topics-edit .topic-video .form,
-.p-topics-create .topic-video .form,
-.p-topics-update .topic-video .form,
-.p-articles-new .topic-video .form,
-.p-articles-edit .topic-video .form,
-.p-articles-create .topic-video .form,
-.p-articles-update .topic-video .form {
+:is(.p-topics-new,.p-topics-edit,.p-topics-create,.p-topics-update,.p-articles-new,.p-articles-edit,.p-articles-create,.p-articles-update) .topic-video .form {
 	border: none;
 	background: var(--plate-bg) !important;
 	box-shadow: var(--plate-shadow-soft) !important;
@@ -4335,6 +4236,80 @@ body.p-dialogs .b-options-floated {
 	color: #f1a0a3;
 }
 
+@media screen {
+	.b-form .critique-stars .star-line .title {
+		color: rgb(var(--text-strong));
+	}
+	.b-form .critique-stars .stars.background {
+		color: rgba(var(--text), .44);
+	}
+	.b-form .critique-stars,
+    .b-form:is(.new_review,.new_critique,.edit_review,.edit_critique) .ProseMirror {
+		background: var(--plate-bg-strong);
+		border-radius: var(--plate-radius);
+		box-shadow: inset 0 0 0 1px var(--plate-line);
+	}
+	.b-form .critique-stars { padding: 12px; margin-bottom: 12px; }
+	.b-form:is(.new_review,.new_critique,.edit_review,.edit_critique) :is(.btn-submit,.cancel) {
+		padding: 10px 15px;
+		background: rgba(var(--accent), .18);
+		box-shadow: inset 0 0 0 1px var(--field-filled-border) !important;
+		color: rgb(var(--text-strong)) !important;
+		transition: var(--sg-press-out), translate var(--ease-fast), background-color .15s, color .15s !important;
+	}
+	.b-form:is(.new_review,.new_critique,.edit_review,.edit_critique) input.btn-submit {
+		background-color: rgba(var(--accent), .32);
+	}
+	.b-form .b-review_opinion_marker input:checked + span {
+		box-shadow: inset 0 0 0 1px rgb(var(--accent));
+		color: rgb(var(--text-strong));
+	}
+	.b-form .b-review_opinion_marker.is-neutral input:checked + span {
+		background: rgba(var(--accent), .28);
+	}
+	.b-form .b-shiki_editor-v2 footer:has(.b-review_opinion_marker) { flex-wrap: wrap; row-gap: 8px; }
+	.b-form .b-review_opinion_marker > span {
+		padding: 6px 9px;
+		height: auto;
+		line-height: 18px;
+		border-radius: var(--field-radius);
+	}
+	.b-form .markers:has(.b-review_opinion_marker) {
+		flex-wrap: wrap;
+		gap: 5px;
+	}
+	.b-form:is(.new_review,.new_critique,.edit_review,.edit_critique) :is(.btn-submit,.cancel):active {
+		scale: none;
+		transform: none !important;
+		filter: none;
+		box-shadow: none !important;
+		transition: var(--sg-press-in), translate var(--ease-fast), background-color .15s, color .15s !important;
+	}
+}
+@media (hover: hover) and (pointer: fine) {
+	.b-form:is(.new_review,.new_critique,.edit_review,.edit_critique) :is(.btn-submit,.cancel):not(:disabled):hover {
+		background-color: var(--btn-bg-hover);
+		color: var(--btn-text) !important;
+	}
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	.b-form:is(.new_review,.new_critique,.edit_review,.edit_critique) :is(.btn-submit,.cancel) {
+		border-bottom: 3px solid transparent !important;
+		margin-bottom: -3px;
+		background-clip: padding-box;
+	}
+	.b-form:is(.new_review,.new_critique,.edit_review,.edit_critique) :is(.btn-submit,.cancel):not(:disabled):hover {
+		translate: 0 -2px;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.b-form:is(.new_review,.new_critique,.edit_review,.edit_critique) :is(.btn-submit,.cancel):active {
+		transform: var(--sg-press) !important;
+	}
+}
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+	.p-critiques .menu-slide-outer:has(.critique-stars) { overflow-x: clip; }
+}
 .b-review_opinion_marker > span {
 	border-radius: var(--chip-radius);
 }
@@ -4483,15 +4458,11 @@ body.p-dialogs .b-options-floated {
 	font-weight: normal;
 }
 
-.b-reviews_navigation .navigation-node-positive .label,
-.b-reviews_navigation .navigation-node-neutral .label,
-.b-reviews_navigation .navigation-node-negative .label {
+.b-reviews_navigation :is(.navigation-node-positive,.navigation-node-neutral,.navigation-node-negative) .label {
 	padding-top: 0.12rem;
 }
 
-.b-reviews_navigation .navigation-node-positive .count,
-.b-reviews_navigation .navigation-node-neutral .count,
-.b-reviews_navigation .navigation-node-negative .count {
+.b-reviews_navigation :is(.navigation-node-positive,.navigation-node-neutral,.navigation-node-negative) .count {
 	padding-top: 0.2rem;
 	font-size: 13px;
 }
@@ -4504,20 +4475,14 @@ body.p-dialogs .b-options-floated {
 	padding-top: 0 ;
 }
 
-.b-reviews_navigation .navigation-node-positive:not(.is-active):not(.is-empty):active,
-.b-reviews_navigation .navigation-node-neutral:not(.is-active):not(.is-empty):active,
-.b-reviews_navigation .navigation-node-negative:not(.is-active):not(.is-empty):active,
-.b-reviews_navigation .navigation-node-all:not(.is-active):not(.is-empty):active {
+.b-reviews_navigation :is(.navigation-node-positive,.navigation-node-neutral,.navigation-node-negative,.navigation-node-all):not(.is-active):not(.is-empty):active {
 	color: rgba(var(--accent), var(--hundred)) !important;
 	background: none;
 	border: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
-	.b-reviews_navigation .navigation-node-positive:not(.is-active):not(.is-empty):hover,
-    .b-reviews_navigation .navigation-node-neutral:not(.is-active):not(.is-empty):hover,
-    .b-reviews_navigation .navigation-node-negative:not(.is-active):not(.is-empty):hover,
-    .b-reviews_navigation .navigation-node-all:not(.is-active):not(.is-empty):hover {
+	.b-reviews_navigation :is(.navigation-node-positive,.navigation-node-neutral,.navigation-node-negative,.navigation-node-all):not(.is-active):not(.is-empty):hover {
 		color: rgba(var(--accent), var(--hundred)) !important;
 		background: none;
 		border: none;
@@ -4529,9 +4494,7 @@ body.p-dialogs .b-options-floated {
 	text-decoration: none;
 }
 
-.b-reviews_navigation .navigation-node-positive .label:before,
-.b-reviews_navigation .navigation-node-neutral .label:before,
-.b-reviews_navigation .navigation-node-negative .label:before {
+.b-reviews_navigation :is(.navigation-node-positive,.navigation-node-neutral,.navigation-node-negative) .label:before {
 	display: none;
 }
 
@@ -5257,10 +5220,4 @@ html body .fc-user-sections .devise:not(#u) {
 			width: 100% !important;
 		}
 	}
-}
-
-.p-year_reviews .b-year_review {
-	--yr-line: var(--plate-line);
-	--yr-panel: var(--plate-bg-strong);
-	--yr-grad: linear-gradient(135deg, color-mix(in srgb, var(--accent-dim) 80%, var(--glass-deep)) 0%, color-mix(in srgb, rgb(var(--accent)) 55%, var(--glass-deep)) 100%);
 }

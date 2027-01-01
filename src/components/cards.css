@@ -79,7 +79,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
-    .b-image img:hover {
+    .b-image:not(.c-screenshot) img:hover {
         -webkit-filter: brightness(1);
         opacity: 1;
         transform: scale(1.03);
@@ -96,12 +96,7 @@
     display: none;
 }
 
-.b-catalog_entry.planned .image-decor::before,
-.b-catalog_entry.watching .image-decor::before,
-.b-catalog_entry.completed .image-decor::before,
-.b-catalog_entry.rewatching .image-decor::before,
-.b-catalog_entry.on_hold .image-decor::before,
-.b-catalog_entry.dropped .image-decor::before {
+.b-catalog_entry:is(.planned,.watching,.completed,.rewatching,.on_hold,.dropped) .image-decor::before {
     display: none;
 }
 
@@ -130,12 +125,7 @@
     padding-bottom: 39%;
 }
 
-.b-catalog_entry.planned .image-decor::after,
-.b-catalog_entry.watching .image-decor::after,
-.b-catalog_entry.completed .image-decor::after,
-.b-catalog_entry.rewatching .image-decor::after,
-.b-catalog_entry.on_hold .image-decor::after,
-.b-catalog_entry.dropped .image-decor::after {
+.b-catalog_entry:is(.planned,.watching,.completed,.rewatching,.on_hold,.dropped) .image-decor::after {
     width: 24px;
     line-height: 24px;
     right: 0px;
@@ -144,12 +134,7 @@
     background: none;
 }
 
-.b-catalog_entry.completed .image-decor:before,
-.b-catalog_entry.dropped .image-decor:before,
-.b-catalog_entry.watching .image-decor:before,
-.b-catalog_entry.on_hold .image-decor:before,
-.b-catalog_entry.planned .image-decor:before,
-.b-catalog_entry.rewatching .image-decor:before {
+.b-catalog_entry:is(.completed,.dropped,.watching,.on_hold,.planned,.rewatching) .image-decor:before {
     content: "";
     display: block;
     right: 0px;

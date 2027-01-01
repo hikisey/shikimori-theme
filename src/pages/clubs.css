@@ -2,13 +2,13 @@
    клубы */
 
 .b-clubs-menu .admin .b-user {
-    transition: 1s ease-out, -webkit-1s ease-out, var(--sg-no-layout);
+    transition: transform var(--avatar-motion), color var(--avatar-motion);
     text-decoration: none !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
     .b-clubs-menu .admin .b-user:hover {
-        transform: scale(1.2);
+        transform: scale(1.12);
         border-color: rgba(var(--accent), 1);
         color: rgba(var(--accent), 1);
         text-decoration: none !important;
@@ -57,7 +57,7 @@
     }
     .b-club .logo:hover {
         border: 2px solid rgba(var(--accent), 1);
-        transform: scale(1.3);
+        transform: scale(1.12);
     }
 }
 
@@ -95,7 +95,7 @@
 }
 
 .b-club .name-logo .name {
-    transition: 1s ease;
+    transition: color var(--avatar-motion), background-color var(--avatar-motion), box-shadow var(--avatar-motion);
 }
 
 @media (hover: hover) and (pointer: fine) {

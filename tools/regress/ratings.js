@@ -46,9 +46,13 @@ async function check(browser, domain, width) {
       const pattern = '**/scores_stats*';
       let release;
       const gate = new Promise(resolve => { release = resolve; });
-      let held;
-      const hold = route => (held = gate.then(() => route.continue()));
-      await page.route(pattern, hold, { times: 1 });
+      const held = [];
+      const hold = route => {
+        const wait = gate.then(() => route.continue());
+        held.push(wait);
+        return wait;
+      };
+      await page.route(pattern, hold);
       try {
         const request = page.waitForRequest(pattern, { timeout: 8000 });
         await page.locator('.b-scores_stats-view.is-age').click({ timeout: 8000 });
@@ -58,11 +62,19 @@ async function check(browser, domain, width) {
         const gap = await loading.evaluate(el =>
           el.clientHeight - el.querySelector('.b-scores_pie').offsetHeight);
         assert.ok(gap >= 0, `При загрузке возраста обрезано ${-gap}px диаграммы`);
+        // Если перейти на пол до ответа, старая легенда всё ещё содержит 10 строк.
+        await page.locator('.b-scores_stats-view.is-sex').click();
+        await page.locator('.b-scores_stats-view.is-sex.is-active').waitFor();
+        const sexGap = await loading.evaluate(el =>
+          el.clientHeight - el.querySelector('.b-scores_pie').offsetHeight);
+        assert.ok(sexGap >= 0, `При загрузке пола обрезано ${-sexGap}px диаграммы`);
       } finally {
         release();
-        await held;
+        await Promise.all(held);
         await page.unroute(pattern, hold);
       }
+      await page.locator('.b-scores_stats-pie:not(.is-loading) .donut svg').waitFor();
+      await page.locator('.b-scores_stats-view.is-age').click();
       await toggle.waitFor({ state: 'visible', timeout: 8000 });
       await buttons.first().click();
       await toggle.waitFor({ state: 'hidden', timeout: 8000 });

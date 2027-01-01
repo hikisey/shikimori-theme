@@ -919,7 +919,7 @@ a.name[href*="/morr"] {
 .b-oauth_application .name-logo .name {
     color: rgba(var(--accent), 1);
     text-decoration: none !important;
-    transition: 1s ease;
+    transition: color var(--avatar-motion);
 }
 
 .b-oauth_application .name-logo:hover .name {
@@ -1085,7 +1085,7 @@ header.head .misc {
 .name-logo .logo {
     border-radius: 50%;
     border: 2px solid rgba(var(--glass), 0.6);
-    transition: 0s ease, transform 1s ease, border-color 1s ease;
+    transition: transform var(--avatar-motion), border-color var(--avatar-motion);
 }
 
 .b-comment {

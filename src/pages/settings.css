@@ -61,53 +61,34 @@ a.start.b-button,
     color: rgba(var(--link), 1) !important;
 }
 
-.profile-actions .mail::before,
-.profile-actions .talk::before,
-.profile-actions .fav-remove::before,
-.profile-actions .ban::before,
-.profile-actions .fav-add::before,
-.profile-actions .settings::before,
-.profile-actions .ignore-add::before,
-.profile-actions .ignore-remove::before {
+/* Область наведения принадлежит неподвижной ссылке, а не растущей иконке. */
+.profile-actions > a[class]::before {
+    pointer-events: none;
     color: rgba(var(--text), 0.6) !important;
-    transition: var(--ease-fast), var(--sg-no-layout);
+    transition: transform var(--avatar-motion), color var(--avatar-motion);
+    font: normal 14px/1 FontAwesome;
     font-size: 24px !important;
-}
-
-.profile-actions .ignore-remove::before,
-.profile-actions .fav-remove::before {
-    color: #ffc24eab !important;
-    transition: var(--ease-fast), var(--sg-no-layout);
-    font-size: 24px !important;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .profile-actions .mail:hover::before,
-    .profile-actions .talk:hover::before,
-    .profile-actions .fav-remove:hover::before,
-    .profile-actions .ban:hover::before,
-    .profile-actions .fav-add:hover::before,
-    .profile-actions .settings:hover::before,
-    .profile-actions .ignore-add:hover::before,
-    .profile-actions .ignore-remove:hover::before {
-        color: rgba(var(--accent), 1) !important;
-        transform: scale(1.3);
-    }
-}
-
-.profile-actions .mail:before,
-.profile-actions .talk:before,
-.profile-actions .settings:before,
-.profile-actions .ban:before,
-.profile-actions .fav-add::before,
-.profile-actions .fav-remove::before,
-.profile-actions .ignore-add:before,
-.profile-actions .ignore-remove:before {
-    transition: 0s ease, -webkit-0s ease, transform 0.2s, ease color .2s;
-    font: normal normal normal 14px/1 FontAwesome;
-    font-size: inherit;
     text-rendering: auto;
     -webkit-font-smoothing: antialiased;
+}
+
+.profile-actions a.ignore-remove::before,
+.profile-actions a.fav-remove::before {
+    color: #ffc24eab !important;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+    .profile-actions > a[class] {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 38px;
+        border-radius: 0;
+    }
+    .profile-actions > a[class]:hover::before {
+        color: rgba(var(--accent), 1) !important;
+        transform: scale(1.15);
+    }
 }
 
 .profile-actions .ignore-add:before {

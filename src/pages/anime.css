@@ -53,18 +53,8 @@
 	color: #d8f8f6;
 }
 
-.b-add_to_list.planned.expanded .trigger,
-.b-add_to_list.planned .trigger,
-.b-add_to_list.completed.expanded .trigger,
-.b-add_to_list.completed .trigger,
-.b-add_to_list.dropped.expanded .trigger,
-.b-add_to_list.dropped .trigger,
-.b-add_to_list.on_hold.expanded .trigger,
-.b-add_to_list.on_hold .trigger,
-.b-add_to_list.watching.expanded .trigger,
-.b-add_to_list.watching .trigger,
-.b-add_to_list.rewatching.expanded .trigger,
-.b-add_to_list.rewatching .trigger {
+.b-add_to_list:is(.planned,.completed,.dropped,.on_hold,.watching,.rewatching).expanded .trigger,
+.b-add_to_list:is(.planned,.completed,.dropped,.on_hold,.watching,.rewatching) .trigger {
 	border: 2px solid #cfe0ec26;
 	box-shadow: var(--plate-shadow) !important;
 	border-radius: 6px;
@@ -93,15 +83,11 @@
 }
 
 /* цвет кнопки троеточие у описания аниме */
-.p-animes-show .other-names.click-loader span,
-.p-mangas-show .other-names.click-loader span,
-.p-ranobe-show .other-names.click-loader span {
+:is(.p-animes-show,.p-mangas-show,.p-ranobe-show) .other-names.click-loader span {
 	display: none;
 }
 
-.p-animes-show .other-names.other-names.click-loader,
-.p-mangas-show .other-names.other-names.click-loader,
-.p-ranobe-show .other-names.other-names.click-loader {
+:is(.p-animes-show,.p-mangas-show,.p-ranobe-show) .other-names.other-names.click-loader {
 	background: none;
 	color: rgba(var(--accent), 1);
 	border: none !important;
@@ -110,17 +96,13 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-	.p-animes-show .other-names.click-loader:hover,
-	.p-mangas-show .other-names.click-loader:hover,
-	.p-ranobe-show .other-names.click-loader:hover {
+	:is(.p-animes-show,.p-mangas-show,.p-ranobe-show) .other-names.click-loader:hover {
 		background: none;
 		color: rgb(var(--text-strong));
 	}
 }
 
-.p-animes-show .other-names.click-loader:before,
-.p-mangas-show .other-names.click-loader:before,
-.p-ranobe-show .other-names.click-loader:before {
+:is(.p-animes-show,.p-mangas-show,.p-ranobe-show) .other-names.click-loader:before {
 	content: "показать";
 	font-size: 12px;
 	display: block;
@@ -132,9 +114,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-	.p-animes-show .other-names.click-loader:hover:before,
-	.p-mangas-show .other-names.click-loader:hover:before,
-	.p-ranobe-show .other-names.click-loader:hover:before {
+	:is(.p-animes-show,.p-mangas-show,.p-ranobe-show) .other-names.click-loader:hover:before {
 		background-color: var(--accent-hover);
 	}
 }
@@ -449,9 +429,7 @@ body.p-db_entries-works .subheadline .misc-links {
 	color: rgba(var(--text-2), var(--hundred));
 }
 
-.p-animes-show .c-info-right .watch-online .b-link_button,
-.p-mangas-show .c-info-right .watch-online .b-link_button,
-.p-ranobe-show .c-info-right .watch-online .b-link_button {
+:is(.p-animes-show,.p-mangas-show,.p-ranobe-show) .c-info-right .watch-online .b-link_button {
 	max-width: 200px;
 	width: 100%;
 	justify-content: center;
@@ -844,20 +822,14 @@ a.b-db_entry-variant-list_item .b-link.b-link:hover {
 
 .p-db_entries-show .cc.m0 > .c-videos > :is(.cc, .b-scroll) > .b-video .marker::before { color: rgb(var(--text-strong)) !important; }
 
-.p-db_entries-show .cc.m0 > .c-screenshots > :is(.cc, .b-scroll) > .c-screenshot,
-.p-db_entries-show .cc.m0 > .c-videos > :is(.cc, .b-scroll) > .b-video {
-	transform-origin: 50% 100%;
-}
-
 @media (hover: hover) and (pointer: fine) {
 	/* Штатное затемнение превью просвечивает цветом подложки темы. */
-	.p-db_entries-show .c-videos .b-video:hover .video-link img {
+	.p-db_entries-show .c-screenshots .c-screenshot:hover img {
+		filter: brightness(1);
 		opacity: 1;
 	}
-	/* v1.2.22: кадр не сдвигается вверх, а чуть растёт от нижнего края — нижняя кромка стоит
-	   на месте, и курсор у неё больше не выпадает из кадра (раньше наведение мигало) */
-	.p-db_entries-show .cc.m0 > .c-screenshots > :is(.cc, .b-scroll) > .c-screenshot:hover {
-		transform: scale(1.03);
+	.p-db_entries-show .c-videos .b-video:hover .video-link img {
+		opacity: 1;
 	}
 	.p-db_entries-show .cc.m0 > .c-screenshots > :is(.cc, .b-scroll) > .c-screenshot:hover,
 	.p-db_entries-show .cc.m0 > .c-videos > :is(.cc, .b-scroll) > .b-video:hover {
@@ -869,9 +841,14 @@ a.b-db_entry-variant-list_item .b-link.b-link:hover {
    Рисуем кадр в исходном размере без промежуточного растяжения до 496px.
    Проценты сохраняют пропорции и в узкой ленте. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	/* Кадр и видео: увеличивается только картинка в неподвижной рамке. */
+	.p-db_entries-show .c-screenshots .c-screenshot img {
+		transition: transform var(--card-zoom-time) var(--sg-zoom-ease), filter var(--ease-fast), opacity var(--ease-fast) !important;
+	}
 	.p-db_entries-show .c-videos .b-video .video-link img {
 		transition: transform var(--card-zoom-time) var(--sg-zoom-ease);
 	}
+	.p-db_entries-show .c-screenshots .c-screenshot:hover img,
 	.p-db_entries-show .c-videos .b-video:hover .video-link img {
 		transform: scale(1.03);
 	}
@@ -1125,12 +1102,12 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 #players .player-dropdown,
 .players-loader .player-dropdown { display: none !important; }
 
-/* «Связанное» на странице аниме/манги, 768–1199px: колонка сужается до ~360–420px, и вкладки
-   «Напрямую / Хронология / Франшиза» (сайт ставит их position: absolute справа в строке заголовка)
-   наезжали на слово «Связанное». Как на телефоне: вкладки строкой над заголовком, справа. */
-@media screen and (min-width: 768px) and (max-width: 1199px) {
+/* С «Фанатскими играми» даже на широком экране заголовок не помещается. */
+@media screen {
 	.cc-related-authors > .c-column > .b-options-floated {
 		position: static;
+		flex-wrap: wrap;
+		height: auto;
 		margin: 0 0 5px;
 	}
 }
@@ -1335,11 +1312,12 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 /* У уже добавленного тайтла сайт разделяет .trigger-arrow (выбор статуса)
    и .edit-trigger (форма). Значок стрелки рисуем справа за границей первой
    области, клики сквозь него попадают в редактор. Добавление не меняем. */
-.p-db_entries-show[data-faye_url*=".rip"] .c-image .b-add_to_list .trigger:has(> .edit-trigger) {
+.p-db_entries-show .c-image .b-add_to_list .trigger:has(> .edit-trigger) {
 	--sg-edit-width: 38px;
 	position: relative;
+	padding-inline: 0;
 }
-.p-db_entries-show[data-faye_url*=".rip"] .c-image .trigger:has(> .edit-trigger) > .trigger-arrow {
+.p-db_entries-show .c-image .trigger:has(> .edit-trigger) > .trigger-arrow {
 	position: absolute;
 	inset: 0 var(--sg-edit-width) 0 0;
 	width: auto;
@@ -1348,7 +1326,7 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 	z-index: 1;
 	border-radius: 5px 0 0 5px;
 }
-.p-db_entries-show[data-faye_url*=".rip"] .c-image .trigger:has(> .edit-trigger) > .trigger-arrow::before {
+.p-db_entries-show .c-image .trigger:has(> .edit-trigger) > .trigger-arrow::before {
 	position: absolute;
 	inset: 0 auto 0 100%;
 	display: grid;
@@ -1359,18 +1337,18 @@ img.studio-logo:is([src*="/studios/original/11."], [src*="/studios/original/44."
 	border-left: 1px solid rgba(var(--text), .25);
 	pointer-events: none;
 }
-.p-db_entries-show[data-faye_url*=".rip"] .c-image .trigger > .edit-trigger {
+.p-db_entries-show .c-image .trigger > .edit-trigger {
 	padding-right: var(--sg-edit-width);
 	cursor: pointer;
 }
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
-	.p-db_entries-show[data-faye_url*=".rip"] .c-image .trigger:has(> .edit-trigger) > .trigger-arrow:hover {
+	.p-db_entries-show .c-image .trigger:has(> .edit-trigger) > .trigger-arrow:hover {
 		background: rgba(var(--text), .09);
 	}
-	.p-db_entries-show[data-faye_url*=".rip"] .c-image .trigger > .edit-trigger:hover {
+	.p-db_entries-show .c-image .trigger > .edit-trigger:hover {
 		background: linear-gradient(to left, rgba(var(--text), .14) var(--sg-edit-width), transparent var(--sg-edit-width));
 	}
-	.p-db_entries-show[data-faye_url*=".rip"][data-locale="ru"] .c-image .trigger > .edit-trigger:hover::after {
+	.p-db_entries-show[data-locale="ru"] .c-image .trigger > .edit-trigger:hover::after {
 		content: "Изменить запись";
 		position: absolute;
 		bottom: calc(100% + 6px);

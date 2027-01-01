@@ -26,7 +26,7 @@
     /* 1. нажатие: кнопка чуть «проседает» под пальцем (0.08 с) и пружинит
        обратно (0.32 с, лёгкий перелёт). свойство scale отдельно от transform —
        не спорит с transform, который кнопкам задают другие правила. */
-    html body .b-subposter-action {
+    html body .b-subposter-action::before {
         transition: color .15s, opacity .15s,
                     scale .32s cubic-bezier(.34, 1.56, .64, 1);
     }
@@ -39,7 +39,8 @@
     html body .l-top_menu-v2 .menu-icon:not(#u):active {
         transition: scale .08s ease-out !important;
     }
-    html body :is(.b-button, input[type="submit"], .comments-loader, .b-subposter-action, .l-top_menu-v2 .menu-icon):active {
+    html body .b-subposter-action:active::before,
+    html body :is(.b-button, input[type="submit"], .comments-loader, .l-top_menu-v2 .menu-icon):active {
         scale: .95;
         transition: scale .08s ease-out;
     }

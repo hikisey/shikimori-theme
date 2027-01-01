@@ -3,7 +3,7 @@
 
 .b-user.named_avatar .name {
     color: rgba(var(--text-strong), 1);
-    transition: 1s ease-out, -webkit-1s ease-out, var(--sg-no-layout);
+    transition: color var(--avatar-motion);
     text-decoration: none !important;
     margin: auto;
 }
@@ -157,19 +157,4 @@
 .b-user16:hover a:hover {
     text-decoration: none !important;
     color: rgba(var(--link), 1);
-}
-
-/* v2.0.4: общая длительность наведения для сеток маленьких аватарок
-   (друзья и клубы в профиле, участники клуба, «в избранном у») */
-@media (hover: hover) and (pointer: fine) {
-    html body {
-        --sg-avatar-hover-dur: 0.22s;
-    }
-    html body.p-profiles-show .cc-friends .b-user img,
-    html body.p-profiles-show .b-clubs .b-club .logo,
-    html body .b-clubs-menu .members .b-user img,
-    html body .b-clubs-menu .admin .b-user img,
-    html body .b-favoured .b-user.avatar img {
-        transition: transform var(--sg-avatar-hover-dur) ease, border-color var(--sg-avatar-hover-dur) ease;
-    }
 }

@@ -92,7 +92,10 @@
     /* Нажатие переключателей в списке аниме и итогах года. */
     --sg-press-ease: cubic-bezier(.3, .7, .4, 1);
     --sg-press: translateY(1px) scale(.94);
+    --sg-press-in: transform .1s var(--sg-press-ease);
+    --sg-press-out: transform .24s var(--sg-press-ease);
     --ease-fast: 0.2s ease;
+    --avatar-motion: .24s cubic-bezier(.25, .65, .3, 1);
     --ease-base: 0.3s ease;
 
     /* После общего transition отключаем переходы размеров и отступов.

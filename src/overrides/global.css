@@ -34,7 +34,24 @@ html {
     background: none !important;
     box-shadow: none !important;
 }
-.mfp-image-holder .mfp-bottom-bar { display: none !important; }
+@media screen {
+    .mfp-image-holder .mfp-title { display: none; }
+    .mfp-image-holder .mfp-bottom-bar {
+        position: fixed;
+        top: auto;
+        bottom: 12px;
+        pointer-events: none;
+    }
+    .mfp-bottom-bar .mfp-counter:not(:empty) {
+        position: static;
+        width: fit-content;
+        margin: auto;
+        padding: 5px 10px;
+        background: var(--drop-bg);
+        color: rgb(var(--text-strong));
+        border-radius: var(--field-radius);
+    }
+}
 .mfp-image-holder img.mfp-img { padding: 0 !important; }
 
 /* ── весь сайт: «Уменьшение движения», должно остаться последним ── */
@@ -43,6 +60,13 @@ html {
    обои не наезжают. Крутилки загрузки и карусель истории на телефоне
    работают как обычно. Если настройка выключена, блок ничего не стоит. */
 @media (prefers-reduced-motion: reduce) {
+    .profile-actions > a[class]::before,
+    .b-clubs-menu .admin .b-user,
+    .b-club .logo,
+    .b-user.avatar img {
+        transform: none !important;
+        transition: none !important;
+    }
     *,
     *::before,
     *::after {

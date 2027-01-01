@@ -209,7 +209,6 @@
 
 .profile-actions .ban:before {
 	content: "\f06a";
-	line-height: 38px !important;
 }
 
 .profile-actions .fav-add::before {

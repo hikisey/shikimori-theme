@@ -1,5 +1,11 @@
-/* shiki glass v2.4.7 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.4.8 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p4: ""; }
+
+.p-year_reviews .b-year_review {
+	--yr-line: var(--plate-line);
+	--yr-panel: var(--plate-bg-strong);
+	--yr-grad: linear-gradient(135deg, color-mix(in srgb, var(--accent-dim) 80%, var(--glass-deep)) 0%, color-mix(in srgb, rgb(var(--accent)) 55%, var(--glass-deep)) 100%);
+}
 
 .p-year_reviews .b-year_review .b-yr_hero {
 	background: radial-gradient(120% 140% at 50% 0%, rgba(var(--accent), .16) 0%, transparent 60%), var(--yr-panel);
@@ -139,7 +145,7 @@ html:root { --sg-p4: ""; }
 
 .p-year_reviews .b-year_review .b-yr_switch-option {
 	color: rgba(var(--text-2), 1);
-	transition: transform .24s var(--sg-press-ease), color .25s;
+	transition: var(--sg-press-out), color .25s;
 }
 
 .p-year_reviews .b-year_review .b-yr_switch-option.is-active {
@@ -150,7 +156,7 @@ html:root { --sg-p4: ""; }
 	transform: var(--sg-press) !important;
 	filter: none !important;
 	box-shadow: none !important;
-	transition: transform .1s var(--sg-press-ease), color .25s;
+	transition: var(--sg-press-in), color .25s;
 }
 
 .p-year_reviews .b-year_review .b-yr_rated-item + .b-yr_rated-item {
@@ -2054,7 +2060,7 @@ div.Ssylki-anime:hover .Text-2 {
 
 :root {
 	--theme-name: "shiki glass";
-	--theme-version: "2.4.7";
+	--theme-version: "2.4.8";
 }
 
 .l-footer:before {
@@ -2928,7 +2934,7 @@ a.name[href*="/morr"] {
 .b-oauth_application .name-logo .name {
 	color: rgba(var(--accent), 1);
 	text-decoration: none !important;
-	transition: 1s ease;
+	transition: color var(--avatar-motion);
 }
 
 .b-oauth_application .name-logo:hover .name {
@@ -3084,7 +3090,7 @@ header.head .misc {
 .name-logo .logo {
 	border-radius: 50%;
 	border: 2px solid rgba(var(--glass), 0.6);
-	transition: 0s ease, transform 1s ease, border-color 1s ease;
+	transition: transform var(--avatar-motion), border-color var(--avatar-motion);
 }
 
 .b-comment {
@@ -4206,43 +4212,18 @@ body.p-achievements.p-profiles .b-anime_status_tag.episode,
 		width: 100%;
 	}
 	.c-history .subheadline a {
-		font-size: 0;
-		width: auto;
-		height: auto;
-		position: absolute;
-		left: 0;
-		top: auto;
-		display: flex;
-		background: none;
-		margin: 0;
-		bottom: 0;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		display: grid;
+		place-items: center;
 		padding: 0;
-		opacity: 0;
-		visibility: visible;
-		transition: var(--ease-fast), margin 0s, padding 0s, opacity 0s, font-size 0s, width 0s, height 0s, top 0s, bottom 0s, line-height 0s, min-height 0s;
+		font-size: 12px;
+		background: var(--plate-bg);
+		border-radius: var(--plate-radius);
+		color: rgb(var(--text-strong));
 	}
-	.c-history .subheadline a:after,
-    .c-history .subheadline::before {
-		background: var(--plate-bg) !important;
-		content: "\f187";
-		font: normal normal normal 14px/1 FontAwesome;
-		font-size: 20px;
-		text-rendering: auto;
-		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
-		width: 44px;
-		height: 44px;
-		text-align: center;
-		line-height: 60px;
-		position: absolute;
-		border-radius: 50%;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		bottom: 0 ;
-		box-shadow: 0 2px 4px 1px rgba(var(--shade), 0.4) !important;
-		margin: 0;
-	}
+	.c-history .subheadline a:after { content: none; }
 }
 
 @media screen and (max-width: 599px) {
@@ -4567,18 +4548,12 @@ div.Ssylki-Characters:hover .b-link {
 }
 .mfp-container {
 	opacity: 0;
-	transition: opacity .36s ease;
+	transition: opacity var(--ease-fast);
 }
 .mfp-image-holder img.mfp-img {
 	border-radius: var(--plate-radius-lg) !important;
-	transform: scale(.85);
-	transform-origin: 50% 50%;
-	opacity: 0;
-	transition: transform .42s cubic-bezier(.2, .75, .2, 1), opacity .36s ease;
-}
-.mfp-wrap.mfp-removing .mfp-image-holder img.mfp-img {
-	transform: scale(.85);
-	opacity: 0;
+	transform: scale(.97);
+	transition: transform .24s var(--ease-out);
 }
 @media (prefers-reduced-motion: reduce) {
 	.mfp-container,
@@ -5717,10 +5692,34 @@ html {
 	background: none !important;
 	box-shadow: none !important;
 }
-.mfp-image-holder .mfp-bottom-bar { display: none !important; }
+@media screen {
+	.mfp-image-holder .mfp-title { display: none; }
+	.mfp-image-holder .mfp-bottom-bar {
+		position: fixed;
+		top: auto;
+		bottom: 12px;
+		pointer-events: none;
+	}
+	.mfp-bottom-bar .mfp-counter:not(:empty) {
+		position: static;
+		width: fit-content;
+		margin: auto;
+		padding: 5px 10px;
+		background: var(--drop-bg);
+		color: rgb(var(--text-strong));
+		border-radius: var(--field-radius);
+	}
+}
 .mfp-image-holder img.mfp-img { padding: 0 !important; }
 
 @media (prefers-reduced-motion: reduce) {
+	.profile-actions > a[class]::before,
+    .b-clubs-menu .admin .b-user,
+    .b-club .logo,
+    .b-user.avatar img {
+		transform: none !important;
+		transition: none !important;
+	}
 	*,
     *::before,
     *::after {

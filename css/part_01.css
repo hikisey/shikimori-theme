@@ -1,4 +1,4 @@
-/* shiki glass v2.4.7 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
+/* shiki glass v2.4.8 — тема и обновления: https://github.com/Hikisey/shikimori-theme */
 html:root { --sg-p1: ""; }
 
 html {
@@ -13,14 +13,14 @@ html {
 
         --bg-color: var(--page-bg, 75, 95, 123);
 		--bg-color-mobile: var(--page-bg-mobile, 62, 74, 92);
-		--bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.7/themes/moon/bg.webp");
-		--bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.7/themes/moon/bg_m.webp");
+		--bg-image: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.8/themes/moon/bg.webp");
+		--bg-image-mobile: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.8/themes/moon/bg_m.webp");
 		--bg-zoom: 1.08;
 		--bg-blur: 0px;
 		--bg-blur-mobile: 1.5px;
 		--bg-dim: .4;
 		--bg-brightness-mobile: .9;
-		--profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.7/themes/moon/banner.webp");
+		--profile-banner: url("https://raw.githubusercontent.com/Hikisey/shikimori-theme/v2.4.8/themes/moon/banner.webp");
 		--profile-banner-height: 300px;
 		--profile-banner-height-mobile: 170px;
 		--profile-banner-position: center;
@@ -275,7 +275,10 @@ html[data-color-mode=light] {
 	--sg-zoom-ease: cubic-bezier(.36, 0, .36, .94);
 	--sg-press-ease: cubic-bezier(.3, .7, .4, 1);
 	--sg-press: translateY(1px) scale(.94);
+	--sg-press-in: transform .1s var(--sg-press-ease);
+	--sg-press-out: transform .24s var(--sg-press-ease);
 	--ease-fast: 0.2s ease;
+	--avatar-motion: .24s cubic-bezier(.25, .65, .3, 1);
 	--ease-base: 0.3s ease;
 
     --sg-no-layout: width 0s, margin 0s, padding 0s, font-size 0s, height 0s, top 0s, left 0s, line-height 0s, min-height 0s;
@@ -3256,9 +3259,9 @@ html body .b-to-top.active .arrow::before {
 }
 
 .tooltip-inner {
-	background: none repeat scroll 0 0 var(--tip-bg);
-	border: none;
-	color: inherit;
+	background: var(--drop-bg);
+	border: 1px solid var(--plate-line);
+	color: rgb(var(--text));
 	box-shadow: var(--tip-shadow);
 	border-radius: var(--tip-radius);
 }
@@ -3273,7 +3276,8 @@ html body .b-to-top.active .arrow::before {
 
 .tooltip-inner .close {
 	color: rgba(var(--accent), 1);
-	background: none;
+	background: var(--opt-hover);
+	border-radius: var(--field-radius);
 }
 
 .tooltip-inner .close:hover {
@@ -3354,35 +3358,25 @@ html body .b-to-top.active .arrow::before {
 	color: rgba(var(--text-2), var(--hundred)) !important;
 }
 
-.tooltip-arrow:before {
-	font: normal normal normal 14px/1 FontAwesome;
-	text-rendering: auto;
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
-	content: '\f0d9';
-	position: relative;
-	font-size: 66px;
-	color: color-mix(in srgb, var(--glass-popup) 50%, transparent);
-	right: 2px;
-	top: 3px;
-}
-
 .tooltip-arrow,
 .tooltip-left .tooltip-arrow {
 	background: none;
+	pointer-events: none !important;
 }
-
-.tooltip-left .tooltip-arrow:before {
-	font: normal normal normal 14px/1 FontAwesome;
-	text-rendering: auto;
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
-	content: '\f0da';
-	position: relative;
-	font-size: 66px;
-	color: color-mix(in srgb, var(--glass-popup) 50%, transparent);
-	right: 0;
-	top: 3px;
+.tooltip-arrow::before {
+	content: "";
+	position: absolute;
+	inset: 6px -1px auto auto;
+	border: 8px solid transparent;
+	border-right-color: var(--drop-bg);
+}
+.tooltip-left .tooltip-arrow::before {
+	left: -1px;
+	right: auto;
+	rotate: 180deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.tooltip .tooltip-inner { animation: sg-rise .16s var(--ease-out); }
 }
 
 @media screen and (max-width: 1023px) {
@@ -3709,7 +3703,7 @@ header.head :is(h1, h2) {
 
 .b-user.named_avatar .name {
 	color: rgba(var(--text-strong), 1);
-	transition: 1s ease-out, -webkit-1s ease-out, var(--sg-no-layout);
+	transition: color var(--avatar-motion);
 	text-decoration: none !important;
 	margin: auto;
 }
@@ -3856,19 +3850,6 @@ header.head :is(h1, h2) {
 .b-user16:hover a:hover {
 	text-decoration: none !important;
 	color: rgba(var(--link), 1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-	html body {
-		--sg-avatar-hover-dur: 0.22s;
-	}
-	html body.p-profiles-show .cc-friends .b-user img,
-    html body.p-profiles-show .b-clubs .b-club .logo,
-    html body .b-clubs-menu .members .b-user img,
-    html body .b-clubs-menu .admin .b-user img,
-    html body .b-favoured .b-user.avatar img {
-		transition: transform var(--sg-avatar-hover-dur) ease, border-color var(--sg-avatar-hover-dur) ease;
-	}
 }
 
 .b-link_button {
@@ -4896,7 +4877,7 @@ aside.buttons :is(.item-share, .item-ban, .item-abuse, .item-spoiler, .item-cens
 }
 
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
-	.b-image img:hover {
+	.b-image:not(.c-screenshot) img:hover {
 		-webkit-filter: brightness(1);
 		opacity: 1;
 		transform: scale(1.03);
@@ -4913,12 +4894,7 @@ aside.buttons :is(.item-share, .item-ban, .item-abuse, .item-spoiler, .item-cens
 	display: none;
 }
 
-.b-catalog_entry.planned .image-decor::before,
-.b-catalog_entry.watching .image-decor::before,
-.b-catalog_entry.completed .image-decor::before,
-.b-catalog_entry.rewatching .image-decor::before,
-.b-catalog_entry.on_hold .image-decor::before,
-.b-catalog_entry.dropped .image-decor::before {
+.b-catalog_entry:is(.planned,.watching,.completed,.rewatching,.on_hold,.dropped) .image-decor::before {
 	display: none;
 }
 
@@ -4945,12 +4921,7 @@ aside.buttons :is(.item-share, .item-ban, .item-abuse, .item-spoiler, .item-cens
 	padding-bottom: 39%;
 }
 
-.b-catalog_entry.planned .image-decor::after,
-.b-catalog_entry.watching .image-decor::after,
-.b-catalog_entry.completed .image-decor::after,
-.b-catalog_entry.rewatching .image-decor::after,
-.b-catalog_entry.on_hold .image-decor::after,
-.b-catalog_entry.dropped .image-decor::after {
+.b-catalog_entry:is(.planned,.watching,.completed,.rewatching,.on_hold,.dropped) .image-decor::after {
 	width: 24px;
 	line-height: 24px;
 	right: 0px;
@@ -4959,12 +4930,7 @@ aside.buttons :is(.item-share, .item-ban, .item-abuse, .item-spoiler, .item-cens
 	background: none;
 }
 
-.b-catalog_entry.completed .image-decor:before,
-.b-catalog_entry.dropped .image-decor:before,
-.b-catalog_entry.watching .image-decor:before,
-.b-catalog_entry.on_hold .image-decor:before,
-.b-catalog_entry.planned .image-decor:before,
-.b-catalog_entry.rewatching .image-decor:before {
+.b-catalog_entry:is(.completed,.dropped,.watching,.on_hold,.planned,.rewatching) .image-decor:before {
 	content: "";
 	display: block;
 	right: 0px;

@@ -531,25 +531,15 @@
 		top: auto !important;
 		left: auto !important;
 		right: 0.18rem !important;
-		width: 44px;
+		flex: 0 0 92px;
 		padding: 0;
 		height: 44px;
 		margin: 0 0 0 5px !important;
 		overflow: visible;
 		transition: none;
-		visibility: hidden;
-		font-size: 0;
 	}
 	.c-history .subheadline > a:before {
 		display: none;
-	}
-	.c-history .subheadline.subheadline::before {
-		content: "\f187";
-		visibility: visible;
-	}
-	.c-history .subheadline:hover::before {
-		color: rgba(var(--accent), var(--hundred));
-		transition: var(--ease-fast), margin 0s, padding 0s, opacity 0s, color 0.2s, font-size 0s, width 0s, height 0s, top 0s, bottom 0s, line-height 0s, min-height 0s;
 	}
 	.p-profiles .profile-head .c-history .image-name .title {
 		padding-right: 14px;

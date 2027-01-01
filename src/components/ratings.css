@@ -90,11 +90,6 @@
 /* Метка .is-visible приходит после ответа сервера. Место под переключатель
    выделяем вместе с графиком, чтобы панель не ехала в два приёма. */
 .b-scores_stats:has(.is-age.is-active) { --sg-unknown: 32px; }
-/* Пока загружается возраст, сайт оставляет прежнее кольцо с легендой.
-   Даём ему обе строки до замены данных: 100px графика + место под метку. */
-.b-scores_stats:has(.is-age.is-active) > .b-scores_stats-pie.is-loading {
-	grid-row-end: 6;
-}
 /* В узком сайдбаре подпись переключателя занимает две строки. */
 @media screen and (min-width: 768px) and (max-width: 900px),
        screen and (min-width: 1024px) and (max-width: 1160px),
@@ -103,6 +98,12 @@
 }
 .b-scores_stats:has(.is-pie.is-active) { --sg-chart: 130px; }
 .b-scores_stats:has(:is(.is-age,.is-sex).is-active) { --sg-chart: 100px; }
+/* При быстром переключении видимая легенда ещё относится к оценкам.
+   Сохраняем её высоту и при переходе через возраст на пол. */
+.b-scores_stats:has(.is-loading .legend li:nth-child(10)) {
+	--sg-chart: 130px;
+	--sg-unknown: 0px;
+}
 .b-scores_stats :is(.b-scores_stats-tool,.b-scores_stats-view){
 	color:rgb(var(--text-2));
 	transition:background-color var(--ease-fast),color var(--ease-fast),box-shadow var(--ease-fast),scale var(--press-d,.32s) var(--press-e,cubic-bezier(.34,1.56,.64,1));
@@ -331,9 +332,6 @@
 		--press-e: ease-out;
 		scale: .9;
 	}
-	.b-scores_compare .b-scores_chart .bar {
-		animation: shiki-score-bar .42s var(--ease-out) var(--sc-d,0s) backwards;
-	}
 	#rates_statuses_stats .line {
 		animation: sg-rise .5s var(--ease-out) var(--sc-d,0s) backwards;
 	}
@@ -342,15 +340,15 @@
 	#rates_statuses_stats .bar {
 		animation: shiki-score-bar .7s var(--ease-out) var(--sc-d,0s) backwards;
 	}
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(2) { --sc-d: .03s; }
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(3) { --sc-d: .06s; }
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(4) { --sc-d: .09s; }
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(5) { --sc-d: .12s; }
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(6) { --sc-d: .15s; }
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(7) { --sc-d: .18s; }
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(8) { --sc-d: .21s; }
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(9) { --sc-d: .24s; }
-	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li,.b-scores_compare .b-scores_chart .line):nth-child(10) { --sc-d: .27s; }
+	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li):nth-child(2) { --sc-d: .03s; }
+	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li):nth-child(3) { --sc-d: .06s; }
+	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li):nth-child(4) { --sc-d: .09s; }
+	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li):nth-child(5) { --sc-d: .12s; }
+	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li):nth-child(6) { --sc-d: .15s; }
+	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li):nth-child(7) { --sc-d: .18s; }
+	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li):nth-child(8) { --sc-d: .21s; }
+	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li):nth-child(9) { --sc-d: .24s; }
+	:is(#rates_statuses_stats .line,#rates_scores_stats .line,.b-scores_stats-pie .legend li):nth-child(10) { --sc-d: .27s; }
 	.b-scores_stats .b-scores_stats-pie:not(.is-loading) .b-scores_pie { animation: sg-pop .28s var(--ease-out) backwards; }
 	.b-scores_stats .b-scores_stats-pie:not(.is-loading) .b-scores_pie .donut svg {
 		animation: shiki-pie-ring .45s var(--ease-out) backwards;
@@ -361,9 +359,7 @@
 	.b-scores_stats .b-scores_stats-pie:not(.is-loading) .b-scores_pie .legend li {
 		animation: sg-rise .3s var(--ease-out) var(--sc-d,0s) backwards;
 	}
-	.b-scores_compare .compare-card { animation: sg-rise .3s var(--ease-out) backwards; }
-	.b-scores_compare .compare-card:nth-child(2) { animation-delay: .06s; }
-	.b-scores_compare .compare-card:nth-child(3) { animation-delay: .12s; }
+	.b-modal.is-scores_compare > .inner { animation: sg-rise .24s var(--ease-out); }
 }
 /* Средний серый остаётся заметным и на белом, и на чёрном фоне.
    Штатное высветление превращало сектор «не указан» в белый. */
